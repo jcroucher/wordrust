@@ -1,0 +1,39 @@
+[package]
+name = "cms-theme"
+description = "The minijinja theme engine and the public page renderer."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+cms-core = { path = "../cms-core" }
+cms-richtext = { path = "../cms-richtext" }
+ammonia.workspace = true
+cms-schema = { path = "../cms-schema" }
+minijinja = { workspace = true, features = ["fuel", "json", "serde"] }
+moka = { workspace = true, features = ["sync"] }
+axum.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+uuid.workspace = true
+chrono.workspace = true
+sqlx.workspace = true
+tracing.workspace = true
+anyhow.workspace = true
+url.workspace = true
+sha2.workspace = true
+base64.workspace = true
+rand.workspace = true
+
+[dev-dependencies]
+# Converted themes are rendered in tests/converted.rs (M7).
+cms-themeconv = { path = "../cms-themeconv" }
+tempfile.workspace = true
+tracing-subscriber.workspace = true
+regex.workspace = true
+tokio.workspace = true
+tower.workspace = true
+http-body-util = "0.1"
+image.workspace = true

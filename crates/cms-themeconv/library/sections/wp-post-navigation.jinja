@@ -1,0 +1,10 @@
+{#- schema
+name = "Back to the posts"
+description = "A link back to the list of posts. (WordPress's previous and next post links aren't converted yet.)"
+cache = "public"
+pages = false
+
+[settings]
+label = { type = "text", label = "Link text", default = "← All posts", max = 80 }
+-#}
+<nav class="wp-post-navigation" data-cms-id="{{ section.cms_id }}" aria-label="Posts"><a href="/">{{ section.settings.label }}</a></nav>

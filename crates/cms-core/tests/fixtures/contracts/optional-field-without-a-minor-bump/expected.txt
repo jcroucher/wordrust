@@ -1,0 +1,2 @@
+BREAKING  events.rsvp@1: optional field `note` added without a minor bump (set minor = 1)
+result: breaking

@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en">
+<body style="font-family: system-ui, sans-serif; line-height: 1.5; color: #1a1a1a;">
+  <p>Hello {{ display_name }},</p>
+  <p>{{ invited_by }} invited you to {{ site.title }} as {{ role }}. To accept, choose a password within {{ expires_in_days }} days:</p>
+  <p><a href="{{ url }}">Accept the invitation</a></p>
+</body>
+</html>

@@ -1,0 +1,13 @@
+id = "ledger"
+name = "Ledger"
+version = "1.0.0"
+description = "A bold, editorial theme: a dark masthead, sans-serif type and post cards."
+license = "Apache-2.0"
+
+# Same section contracts as the default theme, so content, page templates and
+# menus carry over when switching.
+[menus]
+primary = "Main navigation"
+
+[assets]
+islands = ["islands/nav.js"]

@@ -1,0 +1,13 @@
+<title>{{ seo.title }}</title>
+{% if seo.description %}<meta name="description" content="{{ seo.description }}">
+{% endif %}{% if seo.canonical %}<link rel="canonical" href="{{ seo.canonical | url }}">
+{% endif %}{% if seo.noindex %}<meta name="robots" content="noindex">
+{% endif %}<meta property="og:title" content="{{ seo.title }}">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:type" content="{{ seo.type }}">
+{% if seo.canonical %}<meta property="og:url" content="{{ seo.canonical | url }}">
+{% endif %}{% if seo.description %}<meta property="og:description" content="{{ seo.description }}">
+{% endif %}{% if seo.image %}<meta property="og:image" content="{{ seo.image | url }}">
+<meta name="twitter:card" content="summary_large_image">
+{% endif %}<link rel="alternate" type="application/rss+xml" title="{{ site.title }} (RSS)" href="/feed">
+<link rel="alternate" type="application/atom+xml" title="{{ site.title }} (Atom)" href="/feed/atom">

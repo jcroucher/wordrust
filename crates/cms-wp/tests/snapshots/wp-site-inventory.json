@@ -1,0 +1,792 @@
+{
+  "source": {
+    "kind": "wxr",
+    "title": "Fixture Site",
+    "site_url": "https://fixture.example.test",
+    "wxr_version": "1.2",
+    "wordpress_version": "7.1.3",
+    "language": "en-US"
+  },
+  "post_types": {
+    "attachment": {
+      "total": 10,
+      "by_status": {
+        "inherit": 10
+      },
+      "hierarchical": false,
+      "builtin": true
+    },
+    "nav_menu_item": {
+      "total": 12,
+      "by_status": {
+        "publish": 12
+      },
+      "hierarchical": true,
+      "builtin": true
+    },
+    "page": {
+      "total": 52,
+      "by_status": {
+        "draft": 1,
+        "private": 1,
+        "publish": 50
+      },
+      "hierarchical": true,
+      "builtin": true
+    },
+    "post": {
+      "total": 205,
+      "by_status": {
+        "draft": 1,
+        "future": 1,
+        "pending": 1,
+        "private": 1,
+        "publish": 200,
+        "trash": 1
+      },
+      "hierarchical": false,
+      "builtin": true
+    },
+    "wp_block": {
+      "total": 1,
+      "by_status": {
+        "publish": 1
+      },
+      "hierarchical": false,
+      "builtin": true
+    }
+  },
+  "taxonomies": {
+    "category": {
+      "terms": 7,
+      "hierarchical": true,
+      "builtin": true,
+      "assignments": 205,
+      "used_by": {
+        "post": 205
+      },
+      "term_meta_keys": []
+    },
+    "nav_menu": {
+      "terms": 2,
+      "hierarchical": false,
+      "builtin": true,
+      "assignments": 12,
+      "used_by": {
+        "nav_menu_item": 12
+      },
+      "term_meta_keys": []
+    },
+    "post_tag": {
+      "terms": 13,
+      "hierarchical": false,
+      "builtin": true,
+      "assignments": 297,
+      "used_by": {
+        "post": 297
+      },
+      "term_meta_keys": []
+    }
+  },
+  "fields": {
+    "attachment": {
+      "_wp_attached_file": {
+        "rows": 10,
+        "items": 10,
+        "distinct": 10,
+        "distinct_capped": false,
+        "kind": "text",
+        "multiple": false,
+        "owner": "WordPress",
+        "internal": true,
+        "sample": null
+      },
+      "_wp_attachment_image_alt": {
+        "rows": 8,
+        "items": 8,
+        "distinct": 8,
+        "distinct_capped": false,
+        "kind": "text",
+        "multiple": false,
+        "owner": "WordPress",
+        "internal": true,
+        "sample": null
+      },
+      "_wp_attachment_metadata": {
+        "rows": 10,
+        "items": 10,
+        "distinct": 10,
+        "distinct_capped": false,
+        "kind": "serialized",
+        "multiple": false,
+        "owner": "WordPress",
+        "internal": true,
+        "sample": null
+      }
+    },
+    "nav_menu_item": {
+      "_menu_item_classes": {
+        "rows": 12,
+        "items": 12,
+        "distinct": 1,
+        "distinct_capped": false,
+        "kind": "serialized",
+        "multiple": false,
+        "owner": "WordPress",
+        "internal": false,
+        "sample": null
+      },
+      "_menu_item_menu_item_parent": {
+        "rows": 12,
+        "items": 12,
+        "distinct": 2,
+        "distinct_capped": false,
+        "kind": "int",
+        "multiple": false,
+        "owner": "WordPress",
+        "internal": false,
+        "sample": null
+      },
+      "_menu_item_object": {
+        "rows": 12,
+        "items": 12,
+        "distinct": 3,
+        "distinct_capped": false,
+        "kind": "text",
+        "multiple": false,
+        "owner": "WordPress",
+        "internal": false,
+        "sample": null
+      },
+      "_menu_item_object_id": {
+        "rows": 12,
+        "items": 12,
+        "distinct": 12,
+        "distinct_capped": false,
+        "kind": "int",
+        "multiple": false,
+        "owner": "WordPress",
+        "internal": false,
+        "sample": null
+      },
+      "_menu_item_target": {
+        "rows": 12,
+        "items": 12,
+        "distinct": 1,
+        "distinct_capped": false,
+        "kind": "empty",
+        "multiple": false,
+        "owner": "WordPress",
+        "internal": false,
+        "sample": null
+      },
+      "_menu_item_type": {
+        "rows": 12,
+        "items": 12,
+        "distinct": 3,
+        "distinct_capped": false,
+        "kind": "text",
+        "multiple": false,
+        "owner": "WordPress",
+        "internal": false,
+        "sample": null
+      },
+      "_menu_item_url": {
+        "rows": 12,
+        "items": 12,
+        "distinct": 3,
+        "distinct_capped": false,
+        "kind": "url",
+        "multiple": false,
+        "owner": "WordPress",
+        "internal": false,
+        "sample": null
+      },
+      "_menu_item_xfn": {
+        "rows": 12,
+        "items": 12,
+        "distinct": 1,
+        "distinct_capped": false,
+        "kind": "empty",
+        "multiple": false,
+        "owner": "WordPress",
+        "internal": false,
+        "sample": null
+      }
+    },
+    "page": {
+      "_thumbnail_id": {
+        "rows": 1,
+        "items": 1,
+        "distinct": 1,
+        "distinct_capped": false,
+        "kind": "id-ref",
+        "multiple": false,
+        "owner": "WordPress",
+        "internal": false,
+        "sample": null
+      },
+      "_wp_page_template": {
+        "rows": 1,
+        "items": 1,
+        "distinct": 1,
+        "distinct_capped": false,
+        "kind": "text",
+        "multiple": false,
+        "owner": "WordPress",
+        "internal": false,
+        "sample": null
+      },
+      "_yoast_wpseo_metadesc": {
+        "rows": 1,
+        "items": 1,
+        "distinct": 1,
+        "distinct_capped": false,
+        "kind": "text",
+        "multiple": false,
+        "owner": "Yoast SEO",
+        "internal": false,
+        "sample": "Who we are and what we value."
+      },
+      "_yoast_wpseo_title": {
+        "rows": 1,
+        "items": 1,
+        "distinct": 1,
+        "distinct_capped": false,
+        "kind": "text",
+        "multiple": false,
+        "owner": "Yoast SEO",
+        "internal": false,
+        "sample": "About Us | Fixture Site"
+      }
+    },
+    "post": {
+      "_encloseme": {
+        "rows": 201,
+        "items": 201,
+        "distinct": 1,
+        "distinct_capped": false,
+        "kind": "bool",
+        "multiple": false,
+        "owner": "WordPress",
+        "internal": true,
+        "sample": null
+      },
+      "_fixture_broken_length": {
+        "rows": 1,
+        "items": 1,
+        "distinct": 1,
+        "distinct_capped": false,
+        "kind": "serialized",
+        "multiple": false,
+        "owner": null,
+        "internal": false,
+        "sample": "a:1:{s:3:\"url\";s:30:\"https://fixture.example.test/x/\";}"
+      },
+      "_fixture_double_serialized": {
+        "rows": 1,
+        "items": 1,
+        "distinct": 1,
+        "distinct_capped": false,
+        "kind": "text",
+        "multiple": false,
+        "owner": null,
+        "internal": false,
+        "sample": "s:18:\"a:1:{s:1:\"x\";i:1;}\";"
+      },
+      "_fixture_foreign_object": {
+        "rows": 1,
+        "items": 1,
+        "distinct": 1,
+        "distinct_capped": false,
+        "kind": "serialized",
+        "multiple": false,
+        "owner": null,
+        "internal": false,
+        "sample": "O:11:\"Acme_Widget\":1:{s:5:\"title\";s:5:\"Hello\";}"
+      },
+      "_fixture_serialized": {
+        "rows": 1,
+        "items": 1,
+        "distinct": 1,
+        "distinct_capped": false,
+        "kind": "serialized",
+        "multiple": false,
+        "owner": null,
+        "internal": false,
+        "sample": "a:6:{s:5:\"title\";s:14:\"Ünïcode 🦀\";s:1:\"n\";i:3;s:5:\"float\";d:1.5;s:4:\"flag\";b:1;s…"
+      },
+      "_fixture_stdclass": {
+        "rows": 1,
+        "items": 1,
+        "distinct": 1,
+        "distinct_capped": false,
+        "kind": "serialized",
+        "multiple": false,
+        "owner": null,
+        "internal": false,
+        "sample": "O:8:\"stdClass\":2:{s:6:\"colour\";s:3:\"red\";s:4:\"size\";i:2;}"
+      },
+      "_pingme": {
+        "rows": 201,
+        "items": 201,
+        "distinct": 1,
+        "distinct_capped": false,
+        "kind": "bool",
+        "multiple": false,
+        "owner": "WordPress",
+        "internal": true,
+        "sample": null
+      },
+      "_thumbnail_id": {
+        "rows": 37,
+        "items": 37,
+        "distinct": 7,
+        "distinct_capped": false,
+        "kind": "id-ref",
+        "multiple": false,
+        "owner": "WordPress",
+        "internal": false,
+        "sample": null
+      },
+      "_wp_desired_post_slug": {
+        "rows": 1,
+        "items": 1,
+        "distinct": 1,
+        "distinct_capped": false,
+        "kind": "text",
+        "multiple": false,
+        "owner": "WordPress",
+        "internal": true,
+        "sample": null
+      },
+      "_wp_trash_meta_status": {
+        "rows": 1,
+        "items": 1,
+        "distinct": 1,
+        "distinct_capped": false,
+        "kind": "text",
+        "multiple": false,
+        "owner": "WordPress",
+        "internal": true,
+        "sample": null
+      },
+      "_wp_trash_meta_time": {
+        "rows": 1,
+        "items": 1,
+        "distinct": 1,
+        "distinct_capped": false,
+        "kind": "int",
+        "multiple": false,
+        "owner": "WordPress",
+        "internal": true,
+        "sample": null
+      },
+      "_yoast_wpseo_metadesc": {
+        "rows": 1,
+        "items": 1,
+        "distinct": 1,
+        "distinct_capped": false,
+        "kind": "text",
+        "multiple": false,
+        "owner": "Yoast SEO",
+        "internal": false,
+        "sample": "Meta description from Yoast."
+      },
+      "_yoast_wpseo_title": {
+        "rows": 1,
+        "items": 1,
+        "distinct": 1,
+        "distinct_capped": false,
+        "kind": "text",
+        "multiple": false,
+        "owner": "Yoast SEO",
+        "internal": false,
+        "sample": "SEO Title From Yoast"
+      },
+      "custom_rating": {
+        "rows": 1,
+        "items": 1,
+        "distinct": 1,
+        "distinct_capped": false,
+        "kind": "int",
+        "multiple": false,
+        "owner": null,
+        "internal": false,
+        "sample": "5"
+      },
+      "rank_math_description": {
+        "rows": 1,
+        "items": 1,
+        "distinct": 1,
+        "distinct_capped": false,
+        "kind": "text",
+        "multiple": false,
+        "owner": "Rank Math",
+        "internal": false,
+        "sample": "Meta description from Rank Math."
+      },
+      "rank_math_title": {
+        "rows": 1,
+        "items": 1,
+        "distinct": 1,
+        "distinct_capped": false,
+        "kind": "text",
+        "multiple": false,
+        "owner": "Rank Math",
+        "internal": false,
+        "sample": "SEO Title From Rank Math"
+      }
+    },
+    "wp_block": {}
+  },
+  "authors": 4,
+  "comments": {
+    "total": 4,
+    "by_status": {
+      "0": 1,
+      "1": 3
+    }
+  },
+  "media": {
+    "attachments": 10,
+    "by_extension": {
+      "jpg": 8,
+      "pdf": 1,
+      "png": 1
+    },
+    "scaled": 2,
+    "offloaded": 0,
+    "hosts": {
+      "fixture.example.test": 10
+    }
+  },
+  "blocks": {
+    "acme/events-list": {
+      "uses": 2,
+      "items": 2,
+      "support": "unsupported",
+      "empty_saved_html": 2
+    },
+    "acme/newsletter-signup": {
+      "uses": 1,
+      "items": 1,
+      "support": "unsupported",
+      "empty_saved_html": 1
+    },
+    "acme/pricing-table": {
+      "uses": 1,
+      "items": 1,
+      "support": "unsupported",
+      "empty_saved_html": 0
+    },
+    "core/archives": {
+      "uses": 2,
+      "items": 2,
+      "support": "dropped",
+      "empty_saved_html": 2
+    },
+    "core/block": {
+      "uses": 3,
+      "items": 3,
+      "support": "converted",
+      "empty_saved_html": 3
+    },
+    "core/button": {
+      "uses": 1,
+      "items": 1,
+      "support": "converted",
+      "empty_saved_html": 0
+    },
+    "core/buttons": {
+      "uses": 1,
+      "items": 1,
+      "support": "converted",
+      "empty_saved_html": 0
+    },
+    "core/calendar": {
+      "uses": 1,
+      "items": 1,
+      "support": "dropped",
+      "empty_saved_html": 1
+    },
+    "core/categories": {
+      "uses": 1,
+      "items": 1,
+      "support": "section",
+      "empty_saved_html": 1
+    },
+    "core/code": {
+      "uses": 1,
+      "items": 1,
+      "support": "converted",
+      "empty_saved_html": 0
+    },
+    "core/column": {
+      "uses": 2,
+      "items": 1,
+      "support": "converted",
+      "empty_saved_html": 0
+    },
+    "core/columns": {
+      "uses": 1,
+      "items": 1,
+      "support": "converted",
+      "empty_saved_html": 0
+    },
+    "core/embed": {
+      "uses": 1,
+      "items": 1,
+      "support": "converted",
+      "empty_saved_html": 0
+    },
+    "core/file": {
+      "uses": 1,
+      "items": 1,
+      "support": "converted",
+      "empty_saved_html": 0
+    },
+    "core/gallery": {
+      "uses": 1,
+      "items": 1,
+      "support": "converted",
+      "empty_saved_html": 0
+    },
+    "core/group": {
+      "uses": 1,
+      "items": 1,
+      "support": "converted",
+      "empty_saved_html": 0
+    },
+    "core/heading": {
+      "uses": 69,
+      "items": 68,
+      "support": "converted",
+      "empty_saved_html": 0
+    },
+    "core/html": {
+      "uses": 1,
+      "items": 1,
+      "support": "kept-as-html",
+      "empty_saved_html": 0
+    },
+    "core/image": {
+      "uses": 56,
+      "items": 51,
+      "support": "converted",
+      "empty_saved_html": 0
+    },
+    "core/latest-comments": {
+      "uses": 1,
+      "items": 1,
+      "support": "dropped",
+      "empty_saved_html": 1
+    },
+    "core/latest-posts": {
+      "uses": 2,
+      "items": 2,
+      "support": "section",
+      "empty_saved_html": 2
+    },
+    "core/list": {
+      "uses": 47,
+      "items": 47,
+      "support": "converted",
+      "empty_saved_html": 0
+    },
+    "core/list-item": {
+      "uses": 156,
+      "items": 47,
+      "support": "converted",
+      "empty_saved_html": 0
+    },
+    "core/more": {
+      "uses": 1,
+      "items": 1,
+      "support": "dropped",
+      "empty_saved_html": 0
+    },
+    "core/nextpage": {
+      "uses": 1,
+      "items": 1,
+      "support": "dropped",
+      "empty_saved_html": 0
+    },
+    "core/paragraph": {
+      "uses": 301,
+      "items": 140,
+      "support": "converted",
+      "empty_saved_html": 0
+    },
+    "core/quote": {
+      "uses": 47,
+      "items": 47,
+      "support": "converted",
+      "empty_saved_html": 0
+    },
+    "core/rss": {
+      "uses": 1,
+      "items": 1,
+      "support": "unsupported",
+      "empty_saved_html": 1
+    },
+    "core/shortcode": {
+      "uses": 1,
+      "items": 1,
+      "support": "converted",
+      "empty_saved_html": 0
+    },
+    "core/tag-cloud": {
+      "uses": 1,
+      "items": 1,
+      "support": "section",
+      "empty_saved_html": 1
+    }
+  },
+  "classic_items": 116,
+  "shortcodes": {
+    "acme_button": {
+      "uses": 1,
+      "items": 1,
+      "support": "unsupported",
+      "owner": null
+    },
+    "acme_map": {
+      "uses": 7,
+      "items": 7,
+      "support": "unsupported",
+      "owner": null
+    },
+    "acme_tabs": {
+      "uses": 1,
+      "items": 1,
+      "support": "unsupported",
+      "owner": null
+    },
+    "audio": {
+      "uses": 1,
+      "items": 1,
+      "support": "converted",
+      "owner": "WordPress"
+    },
+    "caption": {
+      "uses": 17,
+      "items": 17,
+      "support": "converted",
+      "owner": "WordPress"
+    },
+    "contact-form-7": {
+      "uses": 2,
+      "items": 2,
+      "support": "converted",
+      "owner": "Contact Form 7"
+    },
+    "embed": {
+      "uses": 1,
+      "items": 1,
+      "support": "converted",
+      "owner": "WordPress"
+    },
+    "gallery": {
+      "uses": 2,
+      "items": 2,
+      "support": "converted",
+      "owner": "WordPress"
+    },
+    "unknown_widget": {
+      "uses": 2,
+      "items": 2,
+      "support": "unsupported",
+      "owner": null
+    },
+    "video": {
+      "uses": 1,
+      "items": 1,
+      "support": "converted",
+      "owner": "WordPress"
+    }
+  },
+  "plugins": {
+    "Contact Form 7": {
+      "evidence": [
+        "shortcode [contact-form-7]"
+      ],
+      "handling": "reported"
+    },
+    "Rank Math": {
+      "evidence": [
+        "meta rank_math_description",
+        "meta rank_math_title"
+      ],
+      "handling": "imported"
+    },
+    "Unknown plugin “acme”": {
+      "evidence": [
+        "block acme/events-list",
+        "block acme/newsletter-signup",
+        "block acme/pricing-table"
+      ],
+      "handling": "reported"
+    },
+    "Yoast SEO": {
+      "evidence": [
+        "meta _yoast_wpseo_metadesc",
+        "meta _yoast_wpseo_title"
+      ],
+      "handling": "imported"
+    }
+  },
+  "features": {
+    "menus": 2,
+    "menu_items": 12,
+    "sticky_posts": 3,
+    "password_protected": 1,
+    "reusable_blocks": 1
+  },
+  "data_quality": {
+    "zero_gmt_dates": [
+      {
+        "wp_id": 65,
+        "post_type": "page",
+        "status": "draft"
+      },
+      {
+        "wp_id": 77,
+        "post_type": "post",
+        "status": "publish"
+      },
+      {
+        "wp_id": 268,
+        "post_type": "post",
+        "status": "draft"
+      },
+      {
+        "wp_id": 269,
+        "post_type": "post",
+        "status": "pending"
+      }
+    ],
+    "mojibake": [
+      {
+        "wp_id": 74,
+        "post_type": "post",
+        "status": "publish"
+      }
+    ],
+    "broken_serialized": [
+      {
+        "wp_id": 76,
+        "key": "_fixture_broken_length",
+        "detail": "malformed serialized data at byte 51"
+      }
+    ],
+    "refused_objects": [
+      {
+        "wp_id": 76,
+        "key": "_fixture_foreign_object",
+        "detail": "PHP object `O:Acme_Widget`"
+      }
+    ]
+  },
+  "users": null
+}

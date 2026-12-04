@@ -1,0 +1,16 @@
+# Hidden from the agent; added to its module for the `hidden` check.
+
+[[scenario]]
+name = "eval: capacity holds under concurrency (50 RSVPs, 10 places)"
+users = [{ name = "evalu", count = 50 }]
+objects = [{ name = "evalev", type = "events.event", data = { title = "Popular", starts_at = "2027-01-15T09:30:00Z", capacity = 10, status = "published" } }]
+
+[[scenario.steps]]
+command = "events.rsvp@1"
+parallel_as = "evalu*"
+input = { event_id = "$evalev" }
+expect_ok = 10
+expect_errors = { event_full = 40 }
+
+[[scenario.steps]]
+count = { type = "events.rsvp", field = "event", value = "$evalev", equals = 10 }

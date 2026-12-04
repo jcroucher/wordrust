@@ -1,0 +1,8 @@
+{
+  "sections": [
+    { "id": "header", "type": "site-header" },
+    { "id": "entry", "type": "article-header" },
+    { "id": "body", "type": "richtext-body" },
+    { "id": "footer", "type": "site-footer" }
+  ]
+}

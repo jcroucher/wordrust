@@ -1,0 +1,101 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+edition = "2024"
+license = "Apache-2.0"
+rust-version = "1.98"
+version = "0.1.0"
+
+[workspace.dependencies]
+# Pins follow docs/PLAN.md §4 and the M0 spikes. Add new shared deps here.
+axum = { version = "0.8.9", features = ["multipart", "macros"] }
+tokio = { version = "1", features = ["full"] }
+tower = "0.5"
+tower-http = { version = "0.7", features = ["fs", "trace", "compression-gzip", "set-header"] }
+sqlx = { version = "=0.9.0", default-features = false, features = ["runtime-tokio", "postgres", "uuid", "chrono", "json", "macros", "migrate"] }
+minijinja = { version = "3.0.0", default-features = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = { version = "1", features = ["preserve_order"] }
+uuid = { version = "1", features = ["v7", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+thiserror = "2"
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+clap = { version = "4", features = ["derive", "env"] }
+ammonia = "4.2.3"
+lol_html = "3.0.1"
+html5ever = "0.40.1"
+quick-xml = "0.42"
+sha2 = "0.11"
+argon2 = "0.6"
+rand = "0.10"
+moka = { version = "0.12", features = ["future"] }
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "stream"] }
+zip = { version = "9", default-features = false, features = ["deflate"] }
+indexmap = { version = "2", features = ["serde"] }
+jsonschema = { version = "0.58.6", default-features = false }
+infer = "0.22"
+# media (E05): pure-Rust decoders/encoders (zune-jpeg, png, gif, image-webp),
+# SIMD resizing, and libwebp (C, BSD-3) for lossy WebP encoding only. AVIF
+# (ravif/rav1e) is behind cms-core's opt-in `avif` feature. See docs/ops/media.md.
+image = { version = "0.25.10", default-features = false, features = ["jpeg", "png", "gif", "webp"] }
+fast_image_resize = "6.1.0"
+webp = { version = "0.3.1", default-features = false }
+gif = "0.14.2"
+hex = "0.4"
+regex = "1"
+url = "2"
+tempfile = "3"
+insta = "1.49"
+postgres = "0.19"
+# site repo (E01-05). Vendored libgit2, no https/ssh: remotes come later (E9c).
+git2 = { version = "0.21", default-features = false, features = ["vendored-libgit2"] }
+
+# email (E09b): SMTP over rustls (aws-lc-rs, like reqwest), no native-tls.
+lettre = { version = "0.11.23", default-features = false, features = ["builder", "smtp-transport", "hostname", "tokio1-rustls", "aws-lc-rs", "rustls-platform-verifier"] }
+
+# cms-wp / cms-richtext
+markup5ever_rcdom = "0.39.0"
+bcrypt = "0.19.3"
+hmac = "0.13.0"
+base64 = "0.23.1"
+md-5 = "0.11.0"
+proptest = "1.12.0"
+# Peak-RSS measurement in tests (cms-wp WXR memory bound).
+libc = "0.2.190"
+
+# extension system (payload codec decided in S1)
+minicbor-serde = { version = "=0.7.1", features = ["alloc"] }
+arc-swap = "1.9.2"
+cron = "0.17.0"
+
+# AI agent (E12): cms-llm streams provider responses.
+futures-util = "0.3"
+
+# MCP server (E13; S5 verified 3.5.1 on axum 0.8). Clients only in tests.
+# E13-07: the OAuth authorization server behind `cms_core::oauth` (ADR-010).
+oauth-as = { version = "=1.0.0", default-features = false, features = ["cimd"] }
+rmcp = { version = "=3.12.1", default-features = false, features = ["server", "transport-streamable-http-server", "elicitation"] }
+
+# module host and guest SDK (E09; Wasmtime pinned to the 48.x LTS line, PLAN §21)
+wasmtime = { version = "=48.0.10", default-features = false, features = ["runtime", "cranelift", "component-model", "async", "pooling-allocator", "parallel-compilation", "coredump"] }
+wasmtime-wasi = "=48.0.10"
+wit-bindgen = "=0.62.0"
+syn = { version = "2", features = ["full"] }
+quote = "1"
+proc-macro2 = "1"
+
+# Disk: ~120 test binaries each link every dependency, so full debug info
+# put well over 100 GB in target/debug. Our own crates keep file:line in
+# backtraces; dependencies carry none. For a debugger session, set
+# CARGO_PROFILE_DEV_DEBUG=true.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+opt-level = 1
+debug = false

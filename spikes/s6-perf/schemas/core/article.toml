@@ -1,0 +1,15 @@
+# S6 article type (core.article); events.* and core.tag come from spikes/s2-schema/fixtures/v1.
+id = "core.article"
+version = 1
+class = "editorial"
+label = { one = "Article", many = "Articles" }
+description = "A news article."
+permissions = { read = "public:published", write = "content.manage" }
+routes = { public = "/news/{slug}" }
+
+[fields]
+title   = { type = "text", required = true, max = 200, searchable = true }
+slug    = { type = "slug", from = "title", unique = true }
+excerpt = { type = "text", max = 500 }
+body    = { type = "richtext" }
+tags    = { type = "terms", taxonomy = "core.tag" }

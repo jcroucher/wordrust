@@ -1,0 +1,49 @@
+[package]
+name = "builder"
+description = "The builder service: owns the site repo, runs change requests' worktrees, sandbox jobs, previews, the checks gate and merges."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[[bin]]
+name = "builder"
+path = "src/main.rs"
+
+[dependencies]
+cms-core = { path = "../cms-core" }
+cms-plugconv = { path = "../cms-plugconv" }
+cms-schema = { path = "../cms-schema" }
+cms-release = { path = "../cms-release" }
+cms-theme = { path = "../cms-theme" }
+cms-themeconv = { path = "../cms-themeconv" }
+cms-llm = { path = "../cms-llm" }
+anyhow.workspace = true
+axum.workspace = true
+chrono.workspace = true
+clap.workspace = true
+git2.workspace = true
+hex.workspace = true
+libc = "0.2"
+regex.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+jsonschema.workspace = true
+sha2.workspace = true
+sqlx.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+toml.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+uuid.workspace = true
+walkdir = "2.5"
+
+[dev-dependencies]
+cms-deploy = { path = "../cms-deploy" }
+zip.workspace = true
+http-body-util = "0.1"
+tower.workspace = true
+serde_norway = "0.9.42"
+tempfile.workspace = true

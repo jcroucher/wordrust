@@ -1,0 +1,86 @@
+[package]
+name = "cms-core"
+description = "The wordrust server library: config, database, auth, objects, routes, media, REST API."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[features]
+# AVIF image variants via ravif/rav1e (pure Rust, no asm). Off by default: rav1e
+# pulls `paste` (RUSTSEC-2024-0436, unmaintained) and, under cfg(fuzzing),
+# libfuzzer-sys (NCSA), which deny.toml doesn't allow. See docs/ops/media.md.
+avif = ["image/avif", "image/rayon"]
+# Also accept the simulated `cms@2` contract (E09-13; tests and CI only).
+wit-v2-preview = []
+
+[dependencies]
+cms-schema = { path = "../cms-schema" }
+cms-commerce = { path = "../cms-commerce" }
+cms-wp = { path = "../cms-wp" }
+cms-plugconv = { path = "../cms-plugconv" }
+cms-richtext = { path = "../cms-richtext" }
+cms-release = { path = "../cms-release" }
+axum.workspace = true
+tokio.workspace = true
+tower.workspace = true
+tower-http.workspace = true
+sqlx.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+indexmap.workspace = true
+uuid.workspace = true
+chrono.workspace = true
+thiserror.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+# The admin's log view captures recent events through a layer (E07-10).
+tracing-subscriber.workspace = true
+argon2.workspace = true
+rand.workspace = true
+sha2.workspace = true
+hex.workspace = true
+infer.workspace = true
+imagesize = "0.15"
+image.workspace = true
+fast_image_resize.workspace = true
+webp.workspace = true
+gif.workspace = true
+quick-xml.workspace = true
+proptest.workspace = true
+reqwest.workspace = true
+zip.workspace = true
+url.workspace = true
+regex.workspace = true
+git2.workspace = true
+minicbor-serde.workspace = true
+arc-swap.workspace = true
+moka = { workspace = true, features = ["sync"] }
+cron.workspace = true
+hmac.workspace = true
+# Encrypts write-only setting values with the master key (E07-08).
+chacha20 = "0.10"
+# statvfs: free space under the data root (E07-10); geteuid() for `cms
+# import` run as root (ops::fix_ownership).
+libc = "0.2"
+base64.workspace = true
+lol_html.workspace = true
+oauth-as.workspace = true
+rmcp.workspace = true
+lettre.workspace = true
+minijinja = { workspace = true, features = ["serde", "fuel"] }
+futures-util.workspace = true
+# The parity crawler reads in-process responses (import::parity).
+http-body-util = "0.1"
+
+[dev-dependencies]
+insta.workspace = true
+tracing-subscriber.workspace = true
+jsonschema.workspace = true
+anyhow.workspace = true
+tempfile.workspace = true
+quick-xml.workspace = true
+rmcp = { workspace = true, features = ["client", "transport-streamable-http-client-reqwest"] }
+# E13-09: the crate's storage conformance harness, run against our Postgres store.
+oauth-as = { workspace = true, features = ["test-util"] }

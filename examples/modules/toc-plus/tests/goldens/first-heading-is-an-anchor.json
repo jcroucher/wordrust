@@ -1,0 +1,29 @@
+{
+  "as": "anonymous",
+  "cron": {
+    "scheduled": [],
+    "unscheduled": []
+  },
+  "db": {},
+  "egress": [],
+  "http": {
+    "body": [
+      "<span id=\"getting-there\">Getting there</span>"
+    ],
+    "headers": {
+      "content-type": "text/html; charset=UTF-8"
+    },
+    "select": "#getting-there",
+    "status": 200
+  },
+  "id": "first-heading-is-an-anchor",
+  "mail": [],
+  "record": [
+    "http"
+  ],
+  "request": {
+    "method": "GET",
+    "path": "/long-page/"
+  },
+  "select": "#getting-there"
+}

@@ -1,0 +1,40 @@
+[package]
+name = "cms-host"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+description = "The Wasmtime module host: runs site modules (wasm32-wasip2 components) against the cms@1 contract."
+
+[features]
+# Also host modules built against the simulated `cms@2` WIT in
+# wit-preview-v2/ (E09-13). Tests and the CI cross-version job only.
+wit-v2-preview = ["cms-core/wit-v2-preview"]
+
+[dependencies]
+cms-core = { path = "../cms-core" }
+cms-sdk = { path = "../cms-sdk" }
+cms-schema = { path = "../cms-schema" }
+wasmtime.workspace = true
+wasmtime-wasi.workspace = true
+wasmtime-wasi-io = "=48.0.10"
+tokio.workspace = true
+axum.workspace = true
+sqlx.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+uuid.workspace = true
+chrono.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+sha2.workspace = true
+hmac.workspace = true
+rand.workspace = true
+hex.workspace = true
+toml.workspace = true
+
+[dev-dependencies]
+cms-theme = { path = "../cms-theme" }
+tracing-subscriber.workspace = true
+tempfile.workspace = true

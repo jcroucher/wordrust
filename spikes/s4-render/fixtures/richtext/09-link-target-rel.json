@@ -1,0 +1,24 @@
+{
+ "type": "doc",
+ "content": [
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "ext",
+     "marks": [
+      {
+       "type": "link",
+       "attrs": {
+        "href": "https://example.com/a?b=1&c=2",
+        "target": "_blank",
+        "rel": "noopener"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

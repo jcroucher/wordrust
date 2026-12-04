@@ -1,0 +1,26 @@
+# Runtime state (never commit)
+/data/
+.env
+.env.*
+*.sql
+# …but core migrations are source.
+!crates/*/migrations/*.sql
+# …and so is the WordPress fixture's dump (generated, no real data).
+!fixtures/wp-site/site.sql
+!fixtures/wp-plugins/site.sql
+!fixtures/woo-store/store-hpos.sql
+!fixtures/woo-store/store-legacy.sql
+# …and the preview database's init script (deploy/compose.yml).
+!deploy/pg-preview-init.sql
+*.dump
+
+# Build output
+target/
+node_modules/
+dist/
+
+# OS / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/

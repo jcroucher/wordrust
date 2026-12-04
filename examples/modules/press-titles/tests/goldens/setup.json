@@ -1,0 +1,7 @@
+{
+  "site": { "title": "Harbour", "tagline": "" },
+  "objects": [
+    { "type": "core.page", "title": "Opening night", "slug": "opening-night", "text": "Doors at seven." },
+    { "type": "core.page", "title": "Tickets", "slug": "tickets", "text": "At the door." }
+  ]
+}

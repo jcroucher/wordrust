@@ -1,0 +1,8 @@
+{#- schema
+name = "Rich text"
+cache = "public"
+
+[settings]
+body = { type = "richtext" }
+-#}
+<div class="prose" data-cms-id="{{ section.cms_id }}">{{ section.settings.body | richtext }}</div>

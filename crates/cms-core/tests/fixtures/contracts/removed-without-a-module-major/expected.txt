@@ -1,0 +1,2 @@
+BREAKING  events.upcoming@1: removing a contract needs a new major version of events
+result: breaking

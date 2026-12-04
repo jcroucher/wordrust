@@ -1,0 +1,40 @@
+{#- schema
+name = "Post list"
+description = "Posts, newest first, with pagination. On an archive, only that term's posts. Converted from the theme's query loop."
+cache = "public"
+pages = false
+
+[queries.posts]
+name = "content.latest@1"
+args = { type = "core.article", sticky = true, limit = { setting = "per_page" }, page = { context = "page_number" }, term = { context = "term_id" }, path = { context = "path" } }
+
+[settings]
+per_page = { type = "range", label = "Posts per page", min = 1, max = 50, default = 10 }
+show_date = { type = "bool", label = "Show the date", default = true }
+show_excerpt = { type = "bool", label = "Show the excerpt", default = true }
+columns = { type = "select", label = "Columns", options = ["1", "2", "3"], default = "1" }
+-#}
+{%- set posts = queries.posts -%}
+<section class="wp-query" data-cms-id="{{ section.cms_id }}" aria-label="Posts">
+  {% if posts["items"] %}
+  <ol class="wp-query__list t-cols-{{ section.settings.columns }}">
+    {% for item in posts["items"] %}
+    <li>
+      <article class="wp-query__item">
+        <h2 class="wp-post-title"><a href="{{ item.path | url }}">{{ item.title or "(no title)" }}</a></h2>
+        {% if section.settings.show_excerpt and item.excerpt %}<p class="wp-query__excerpt">{{ item.excerpt }}</p>{% endif %}
+        {% if section.settings.show_date and item.published_at %}<p class="wp-post-date"><time datetime="{{ item.published_at }}">{{ item.published_at | date }}</time></p>{% endif %}
+      </article>
+    </li>
+    {% endfor %}
+  </ol>
+  {% else %}
+  <p class="wp-query__empty">Nothing has been published here yet.</p>
+  {% endif %}
+  {% if posts.prev_path or posts.next_path %}
+  <nav class="wp-pagination" aria-label="Pagination">
+    {% if posts.prev_path %}<a rel="prev" href="{{ posts.prev_path | url }}">← Newer posts</a>{% endif %}
+    {% if posts.next_path %}<a rel="next" href="{{ posts.next_path | url }}">Older posts →</a>{% endif %}
+  </nav>
+  {% endif %}
+</section>

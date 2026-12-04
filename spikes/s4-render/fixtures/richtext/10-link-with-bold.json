@@ -1,0 +1,25 @@
+{
+ "type": "doc",
+ "content": [
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "bold link",
+     "marks": [
+      {
+       "type": "bold"
+      },
+      {
+       "type": "link",
+       "attrs": {
+        "href": "/events"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

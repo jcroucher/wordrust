@@ -1,0 +1,50 @@
+---
+source: schema/tests/ddl.rs
+expression: "ddl::render(&ddl::create_type(t))"
+---
+CREATE TABLE obj_events_event (
+  id uuid PRIMARY KEY,
+  status text NOT NULL DEFAULT 'draft'
+    CHECK (status IN ('draft','pending','private','scheduled','published','archived','trash')),
+  locale text NOT NULL DEFAULT 'en',
+  translation_group uuid NOT NULL,
+  author_id uuid REFERENCES users(id) ON DELETE SET NULL,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  published_at timestamptz,
+  version integer NOT NULL DEFAULT 1,
+  title text NOT NULL,
+  slug text NOT NULL,
+  starts_at timestamptz NOT NULL,
+  ends_at timestamptz,
+  venue_id uuid REFERENCES obj_events_venue(id) ON DELETE RESTRICT,
+  capacity integer,
+  body jsonb,
+  ext jsonb NOT NULL DEFAULT '{}'::jsonb,
+  search_text text NOT NULL DEFAULT '',
+  search tsvector GENERATED ALWAYS AS (
+    setweight(to_tsvector('simple'::regconfig, coalesce(title, '')), 'A') ||
+    setweight(to_tsvector('simple'::regconfig, search_text), 'B')
+  ) STORED,
+  CONSTRAINT obj_events_event_title_check CHECK (char_length(title) <= 200),
+  CONSTRAINT obj_events_event_slug_check CHECK (slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'),
+  CONSTRAINT obj_events_event_ends_at_gte_starts_at CHECK (ends_at IS NULL OR starts_at IS NULL OR ends_at >= starts_at),
+  CONSTRAINT obj_events_event_capacity_check CHECK (capacity IS NULL OR (capacity >= 0)),
+  CONSTRAINT obj_events_event_locale_slug_key UNIQUE (locale, slug)
+  -- tags: rows in term_assignments
+  -- extra: ext->'extra'
+);
+
+CREATE INDEX obj_events_event_starts_at_idx ON obj_events_event (starts_at);
+
+CREATE INDEX obj_events_event_venue_id_idx ON obj_events_event (venue_id);
+
+CREATE INDEX obj_events_event_starts_at_status_idx ON obj_events_event (starts_at, status);
+
+CREATE INDEX obj_events_event_translation_group_idx ON obj_events_event (translation_group);
+
+CREATE INDEX obj_events_event_status_published_at_idx ON obj_events_event (status, published_at);
+
+CREATE INDEX obj_events_event_search_idx ON obj_events_event USING gin (search);
+
+COMMENT ON TABLE obj_events_event IS 'cms:type=events.event version=3';

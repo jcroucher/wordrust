@@ -1,0 +1,2 @@
+This is a test email sent by {{ sent_by }} from {{ site.title }} ({{ site.url }}).
+If you can read it, outgoing email works.

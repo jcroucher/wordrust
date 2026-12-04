@@ -1,0 +1,33 @@
+[package]
+name = "cms-wp"
+description = "Pure WordPress import logic: WXR, blocks, classic content, shortcodes, PHP unserialize, password hashes"
+version.workspace = true
+edition.workspace = true
+# Ports WordPress functions (wpautop, WP_Block_Parser, shortcodes, password
+# checks), so it carries WordPress's licence, not the workspace's. See NOTICE.
+license = "GPL-2.0-or-later"
+license-file = "COPYING"
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+cms-richtext = { path = "../cms-richtext" }
+quick-xml.workspace = true
+# markup5ever_rcdom 0.39 is built on html5ever 0.39; keep them in step.
+html5ever = "0.39"
+markup5ever_rcdom.workspace = true
+lol_html.workspace = true
+regex.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+thiserror.workspace = true
+bcrypt.workspace = true
+hmac.workspace = true
+sha2.workspace = true
+md-5.workspace = true
+base64.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+libc.workspace = true

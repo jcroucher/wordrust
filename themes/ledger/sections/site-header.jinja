@@ -1,0 +1,37 @@
+{#- schema
+name = "Site header"
+description = "A dark masthead: site title, tagline and the main navigation (the menu assigned to the primary location, else the top-level pages)."
+cache = "public"
+region = "header"
+
+[queries.nav]
+name = "navigation.menu@1"
+args = { location = "primary", limit = { setting = "nav_limit" } }
+
+[settings]
+show_tagline = { type = "bool", label = "Show tagline", default = true }
+nav_limit = { type = "range", label = "Pages in navigation (when no menu is assigned)", min = 0, max = 12, default = 6 }
+-#}
+<header class="site-header masthead" data-cms-id="{{ section.cms_id }}">
+  <div class="container">
+    <div class="masthead__brand">
+      <a class="site-title" href="/"{% if page.path == "/" %} aria-current="page"{% endif %}>{{ site.title }}</a>
+      {% if section.settings.show_tagline and site.tagline %}<p class="site-tagline">{{ site.tagline }}</p>{% endif %}
+    </div>
+    {% if queries.nav["items"] %}
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        {% for item in queries.nav["items"] recursive %}{% if item.path %}
+        <li><a href="{{ item.path | url }}"{% if item.path == page.path %} aria-current="page"{% endif %}>{{ item.title }}</a>
+          {% if item.children %}<ul class="site-nav__sub">{{ loop(item.children) }}</ul>{% endif %}
+        </li>
+        {% endif %}{% endfor %}
+      </ul>
+    </nav>
+    {% endif %}
+    <form role="search" aria-label="Site search" action="/search" method="get" class="masthead__search">
+      <label class="visually-hidden" for="{{ section.id }}-q">Search this site</label>
+      <input id="{{ section.id }}-q" type="search" name="q" placeholder="Search" maxlength="200">
+    </form>
+  </div>
+</header>

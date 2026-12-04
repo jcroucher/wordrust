@@ -1,0 +1,1 @@
+{"type": "doc", "content": [{"type": "blockquote", "content": [{"type": "paragraph", "content": [{"type": "text", "text": "line b&c a"}, {"type": "text", "text": "a", "marks": [{"type": "link", "attrs": {"href": "mailto:x@y.z", "rel": null}}]}]}, {"type": "image", "attrs": {"src": "/m/a.jpg"}}]}]}

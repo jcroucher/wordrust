@@ -1,0 +1,13 @@
+[package]
+name = "phases"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+description = "A test-only module that records its lifecycle phases as notes."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+cms-sdk = { path = "../../../crates/cms-sdk" }
+serde = { version = "1", features = ["derive"] }

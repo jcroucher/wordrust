@@ -1,0 +1,16 @@
+{#- schema
+name = "Latest articles"
+cache = "per-role"
+
+[queries.articles]
+name = "content.latest@1"
+args = { type = "core.article", limit = { setting = "count" } }
+
+[settings]
+heading = { type = "text", default = "Latest", max = 80 }
+count   = { type = "range", min = 1, max = 20, default = 5 }
+-#}
+<section class="articles" data-cms-id="{{ section.cms_id }}">
+  <h2>{{ section.settings.heading }}</h2>
+  {% for a in queries.articles.items %}<article><h3><a href="{{ a.url | url }}">{{ a.title }}</a></h3><p>{{ a.excerpt }}</p></article>{% endfor %}
+</section>

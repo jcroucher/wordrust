@@ -1,0 +1,10 @@
+# A taxonomy: rows live in the shared `terms` table, so no obj_ table is generated.
+id = "core.tag"
+version = 1
+class = "editorial"
+label = { one = "Tag", many = "Tags" }
+permissions = { read = "public", write = "content.manage" }
+taxonomy = { hierarchical = false }
+
+[fields]
+description = { type = "text", max = 500 }

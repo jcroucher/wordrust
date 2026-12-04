@@ -1,0 +1,17 @@
+{#- schema
+name = "Notice"
+description = "A heading and a short message, with a link home."
+# Shows the page title or listing as its own h1, so not for page bodies.
+pages = false
+cache = "public"
+
+[settings]
+heading = { type = "text", label = "Heading", default = "Page not found", max = 120 }
+message = { type = "text", label = "Message", default = "Sorry, there's nothing at this address. It may have moved.", max = 500 }
+link_label = { type = "text", label = "Link text", default = "Go to the home page", max = 80 }
+-#}
+<section class="notice container" data-cms-id="{{ section.cms_id }}">
+  <h1>{{ section.settings.heading }}</h1>
+  <p>{{ section.settings.message }}</p>
+  <p><a href="/">{{ section.settings.link_label }}</a></p>
+</section>

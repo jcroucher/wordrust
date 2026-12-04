@@ -1,0 +1,5 @@
+---
+source: crates/cms-richtext/tests/slice_nodes.rs
+expression: out.html
+---
+<p>inside</p><p><strong>x</strong></p><h1>no level</h1>

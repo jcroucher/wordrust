@@ -1,0 +1,6 @@
+Your order {{ number }} from {{ site.title }} has been sent.
+{%- if tracking %}
+
+Tracking: {{ tracking }}{% endif %}
+
+See your order: {{ url }}

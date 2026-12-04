@@ -1,0 +1,670 @@
+{
+  "core/archives": {
+    "input": "<!-- wp:archives -->\n<!-- /wp:archives -->",
+    "output": {
+      "doc": {
+        "content": [
+          {
+            "type": "paragraph"
+          }
+        ],
+        "type": "doc"
+      },
+      "warnings": [
+        "Dropped: block:core/archives"
+      ]
+    },
+    "support": "dropped"
+  },
+  "core/block": {
+    "input": "<!-- wp:block {\"ref\":5} /-->",
+    "output": {
+      "doc": {
+        "content": [
+          {
+            "content": [
+              {
+                "text": "Moving from WordPress? Talk to us.",
+                "type": "text"
+              }
+            ],
+            "type": "paragraph"
+          }
+        ],
+        "type": "doc"
+      },
+      "warnings": []
+    },
+    "support": "converted"
+  },
+  "core/button": {
+    "input": "<!-- wp:button -->\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"https://ex.test/contact/\">Get in touch</a></div>\n<!-- /wp:button -->",
+    "output": {
+      "doc": {
+        "content": [
+          {
+            "content": [
+              {
+                "marks": [
+                  {
+                    "attrs": {
+                      "href": "https://ex.test/contact/",
+                      "rel": null,
+                      "target": null
+                    },
+                    "type": "link"
+                  }
+                ],
+                "text": "Get in touch",
+                "type": "text"
+              }
+            ],
+            "type": "paragraph"
+          }
+        ],
+        "type": "doc"
+      },
+      "warnings": []
+    },
+    "support": "converted"
+  },
+  "core/buttons": {
+    "input": "<!-- wp:buttons -->\n<div class=\"wp-block-buttons\"><!-- wp:button -->\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"https://ex.test/contact/\">Get in touch</a></div>\n<!-- /wp:button --></div>\n<!-- /wp:buttons -->",
+    "output": {
+      "doc": {
+        "content": [
+          {
+            "content": [
+              {
+                "marks": [
+                  {
+                    "attrs": {
+                      "href": "https://ex.test/contact/",
+                      "rel": null,
+                      "target": null
+                    },
+                    "type": "link"
+                  }
+                ],
+                "text": "Get in touch",
+                "type": "text"
+              }
+            ],
+            "type": "paragraph"
+          }
+        ],
+        "type": "doc"
+      },
+      "warnings": []
+    },
+    "support": "converted"
+  },
+  "core/calendar": {
+    "input": "<!-- wp:calendar /-->",
+    "output": {
+      "doc": {
+        "content": [
+          {
+            "type": "paragraph"
+          }
+        ],
+        "type": "doc"
+      },
+      "warnings": [
+        "Dropped: block:core/calendar"
+      ]
+    },
+    "support": "dropped"
+  },
+  "core/categories": {
+    "input": "<!-- wp:categories {\"showPostCounts\":true} /-->",
+    "output": {
+      "doc": {
+        "content": [
+          {
+            "attrs": {
+              "block": "core/categories",
+              "section": "term-list",
+              "settings": {
+                "show_counts": true,
+                "style": "list",
+                "taxonomy": "core.category"
+              }
+            },
+            "type": "dynamicBlock"
+          }
+        ],
+        "type": "doc"
+      },
+      "warnings": []
+    },
+    "support": "section"
+  },
+  "core/code": {
+    "input": "<!-- wp:code -->\n<pre class=\"wp-block-code\"><code>fn main() {}</code></pre>\n<!-- /wp:code -->",
+    "output": {
+      "doc": {
+        "content": [
+          {
+            "attrs": {
+              "language": null
+            },
+            "content": [
+              {
+                "text": "fn main() {}",
+                "type": "text"
+              }
+            ],
+            "type": "codeBlock"
+          }
+        ],
+        "type": "doc"
+      },
+      "warnings": []
+    },
+    "support": "converted"
+  },
+  "core/column": {
+    "input": "<!-- wp:column -->\n<div class=\"wp-block-column\"><!-- wp:paragraph -->\n<p>One column</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:column -->",
+    "output": {
+      "doc": {
+        "content": [
+          {
+            "content": [
+              {
+                "text": "One column",
+                "type": "text"
+              }
+            ],
+            "type": "paragraph"
+          }
+        ],
+        "type": "doc"
+      },
+      "warnings": []
+    },
+    "support": "converted"
+  },
+  "core/columns": {
+    "input": "<!-- wp:columns -->\n<div class=\"wp-block-columns\"><!-- wp:column -->\n<div class=\"wp-block-column\"><!-- wp:paragraph -->\n<p>Left</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:column --></div>\n<!-- /wp:columns -->",
+    "output": {
+      "doc": {
+        "content": [
+          {
+            "content": [
+              {
+                "text": "Left",
+                "type": "text"
+              }
+            ],
+            "type": "paragraph"
+          }
+        ],
+        "type": "doc"
+      },
+      "warnings": []
+    },
+    "support": "converted"
+  },
+  "core/embed": {
+    "input": "<!-- wp:embed {\"url\":\"https://www.youtube.com/watch?v=dQw4w9WgXcQ\",\"type\":\"video\",\"providerNameSlug\":\"youtube\"} -->\n<figure class=\"wp-block-embed\"><div class=\"wp-block-embed__wrapper\">\nhttps://www.youtube.com/watch?v=dQw4w9WgXcQ\n</div></figure>\n<!-- /wp:embed -->",
+    "output": {
+      "doc": {
+        "content": [
+          {
+            "attrs": {
+              "provider": "youtube",
+              "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+            },
+            "type": "embed"
+          }
+        ],
+        "type": "doc"
+      },
+      "warnings": []
+    },
+    "support": "converted"
+  },
+  "core/file": {
+    "input": "<!-- wp:file {\"id\":9,\"href\":\"https://ex.test/wp-content/uploads/2023/09/brochure.pdf\"} -->\n<div class=\"wp-block-file\"><a href=\"https://ex.test/wp-content/uploads/2023/09/brochure.pdf\">Our brochure</a><a href=\"https://ex.test/wp-content/uploads/2023/09/brochure.pdf\" class=\"wp-block-file__button wp-element-button\" download>Download</a></div>\n<!-- /wp:file -->",
+    "output": {
+      "doc": {
+        "content": [
+          {
+            "content": [
+              {
+                "marks": [
+                  {
+                    "attrs": {
+                      "href": "https://ex.test/wp-content/uploads/2023/09/brochure.pdf",
+                      "rel": null,
+                      "target": null
+                    },
+                    "type": "link"
+                  }
+                ],
+                "text": "Our brochure",
+                "type": "text"
+              }
+            ],
+            "type": "paragraph"
+          }
+        ],
+        "type": "doc"
+      },
+      "warnings": []
+    },
+    "support": "converted"
+  },
+  "core/gallery": {
+    "input": "<!-- wp:gallery {\"linkTo\":\"none\"} -->\n<figure class=\"wp-block-gallery has-nested-images\"><!-- wp:image {\"id\":7} -->\n<figure class=\"wp-block-image\"><img src=\"https://ex.test/wp-content/uploads/2019/06/ferris.jpg\" alt=\"Ferris\" class=\"wp-image-7\"/></figure>\n<!-- /wp:image --></figure>\n<!-- /wp:gallery -->",
+    "output": {
+      "doc": {
+        "content": [
+          {
+            "attrs": {
+              "images": [
+                {
+                  "alt": "Ferris",
+                  "src": "https://ex.test/wp-content/uploads/2019/06/ferris.jpg",
+                  "wpId": 7
+                }
+              ]
+            },
+            "type": "gallery"
+          }
+        ],
+        "type": "doc"
+      },
+      "warnings": []
+    },
+    "support": "converted"
+  },
+  "core/group": {
+    "input": "<!-- wp:group {\"layout\":{\"type\":\"constrained\"}} -->\n<div class=\"wp-block-group\"><!-- wp:paragraph -->\n<p>Inside a group.</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:group -->",
+    "output": {
+      "doc": {
+        "content": [
+          {
+            "content": [
+              {
+                "text": "Inside a group.",
+                "type": "text"
+              }
+            ],
+            "type": "paragraph"
+          }
+        ],
+        "type": "doc"
+      },
+      "warnings": []
+    },
+    "support": "converted"
+  },
+  "core/heading": {
+    "input": "<!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">Migration</h3>\n<!-- /wp:heading -->",
+    "output": {
+      "doc": {
+        "content": [
+          {
+            "attrs": {
+              "level": 3
+            },
+            "content": [
+              {
+                "text": "Migration",
+                "type": "text"
+              }
+            ],
+            "type": "heading"
+          }
+        ],
+        "type": "doc"
+      },
+      "warnings": []
+    },
+    "support": "converted"
+  },
+  "core/html": {
+    "input": "<!-- wp:html -->\n<div class=\"callout\" onclick=\"alert(1)\"><script>alert('x')</script>Custom <b>HTML</b></div>\n<!-- /wp:html -->",
+    "output": {
+      "doc": {
+        "content": [
+          {
+            "attrs": {
+              "html": "\n<div class=\"callout\">Custom <b>HTML</b></div>\n",
+              "source": "block:core/html"
+            },
+            "type": "legacyHtml"
+          }
+        ],
+        "type": "doc"
+      },
+      "warnings": []
+    },
+    "support": "kept-as-html"
+  },
+  "core/image": {
+    "input": "<!-- wp:image {\"id\":7,\"sizeSlug\":\"medium\"} -->\n<figure class=\"wp-block-image size-medium\"><img src=\"https://ex.test/wp-content/uploads/2019/06/ferris-300x225.jpg\" alt=\"Ferris the crab\" class=\"wp-image-7\"/></figure>\n<!-- /wp:image -->",
+    "output": {
+      "doc": {
+        "content": [
+          {
+            "attrs": {
+              "alt": "Ferris the crab",
+              "src": "https://ex.test/wp-content/uploads/2019/06/ferris-300x225.jpg",
+              "wpId": 7
+            },
+            "type": "image"
+          }
+        ],
+        "type": "doc"
+      },
+      "warnings": []
+    },
+    "support": "converted"
+  },
+  "core/latest-comments": {
+    "input": "<!-- wp:latest-comments -->\n<!-- /wp:latest-comments -->",
+    "output": {
+      "doc": {
+        "content": [
+          {
+            "type": "paragraph"
+          }
+        ],
+        "type": "doc"
+      },
+      "warnings": [
+        "Dropped: block:core/latest-comments"
+      ]
+    },
+    "support": "dropped"
+  },
+  "core/latest-posts": {
+    "input": "<!-- wp:latest-posts {\"postsToShow\":3,\"displayPostDate\":true} /-->",
+    "output": {
+      "doc": {
+        "content": [
+          {
+            "attrs": {
+              "block": "core/latest-posts",
+              "section": "latest-posts",
+              "settings": {
+                "count": 3,
+                "show_dates": true
+              }
+            },
+            "type": "dynamicBlock"
+          }
+        ],
+        "type": "doc"
+      },
+      "warnings": []
+    },
+    "support": "section"
+  },
+  "core/list": {
+    "input": "<!-- wp:list {\"ordered\":true,\"start\":3} -->\n<ol start=\"3\" class=\"wp-block-list\"><!-- wp:list-item -->\n<li>Third</li>\n<!-- /wp:list-item --></ol>\n<!-- /wp:list -->",
+    "output": {
+      "doc": {
+        "content": [
+          {
+            "attrs": {
+              "start": 3
+            },
+            "content": [
+              {
+                "content": [
+                  {
+                    "content": [
+                      {
+                        "text": "Third",
+                        "type": "text"
+                      }
+                    ],
+                    "type": "paragraph"
+                  }
+                ],
+                "type": "listItem"
+              }
+            ],
+            "type": "orderedList"
+          }
+        ],
+        "type": "doc"
+      },
+      "warnings": []
+    },
+    "support": "converted"
+  },
+  "core/list-item": {
+    "input": "<!-- wp:list -->\n<ul class=\"wp-block-list\"><!-- wp:list-item -->\n<li>Speed</li>\n<!-- /wp:list-item --></ul>\n<!-- /wp:list -->",
+    "output": {
+      "doc": {
+        "content": [
+          {
+            "content": [
+              {
+                "content": [
+                  {
+                    "content": [
+                      {
+                        "text": "Speed",
+                        "type": "text"
+                      }
+                    ],
+                    "type": "paragraph"
+                  }
+                ],
+                "type": "listItem"
+              }
+            ],
+            "type": "bulletList"
+          }
+        ],
+        "type": "doc"
+      },
+      "warnings": []
+    },
+    "support": "converted"
+  },
+  "core/more": {
+    "input": "<!-- wp:paragraph -->\n<p>Intro.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:more -->\n<!--more-->\n<!-- /wp:more -->",
+    "output": {
+      "doc": {
+        "content": [
+          {
+            "content": [
+              {
+                "text": "Intro.",
+                "type": "text"
+              }
+            ],
+            "type": "paragraph"
+          }
+        ],
+        "type": "doc"
+      },
+      "warnings": [
+        "Dropped: block:core/more"
+      ]
+    },
+    "support": "dropped"
+  },
+  "core/nextpage": {
+    "input": "<!-- wp:nextpage -->\n<!--nextpage-->\n<!-- /wp:nextpage -->",
+    "output": {
+      "doc": {
+        "content": [
+          {
+            "type": "paragraph"
+          }
+        ],
+        "type": "doc"
+      },
+      "warnings": [
+        "Dropped: block:core/nextpage"
+      ]
+    },
+    "support": "dropped"
+  },
+  "core/paragraph": {
+    "input": "<!-- wp:paragraph -->\n<p>We build <strong>fast</strong> sites, <a href=\"https://ex.test/a/\">see</a>.</p>\n<!-- /wp:paragraph -->",
+    "output": {
+      "doc": {
+        "content": [
+          {
+            "content": [
+              {
+                "text": "We build ",
+                "type": "text"
+              },
+              {
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ],
+                "text": "fast",
+                "type": "text"
+              },
+              {
+                "text": " sites, ",
+                "type": "text"
+              },
+              {
+                "marks": [
+                  {
+                    "attrs": {
+                      "href": "https://ex.test/a/",
+                      "rel": null,
+                      "target": null
+                    },
+                    "type": "link"
+                  }
+                ],
+                "text": "see",
+                "type": "text"
+              },
+              {
+                "text": ".",
+                "type": "text"
+              }
+            ],
+            "type": "paragraph"
+          }
+        ],
+        "type": "doc"
+      },
+      "warnings": []
+    },
+    "support": "converted"
+  },
+  "core/quote": {
+    "input": "<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\"><!-- wp:paragraph -->\n<p>Fearless concurrency.</p>\n<!-- /wp:paragraph --><cite>The Rust Book</cite></blockquote>\n<!-- /wp:quote -->",
+    "output": {
+      "doc": {
+        "content": [
+          {
+            "content": [
+              {
+                "content": [
+                  {
+                    "text": "Fearless concurrency.",
+                    "type": "text"
+                  }
+                ],
+                "type": "paragraph"
+              },
+              {
+                "content": [
+                  {
+                    "marks": [
+                      {
+                        "type": "italic"
+                      }
+                    ],
+                    "text": "The Rust Book",
+                    "type": "text"
+                  }
+                ],
+                "type": "paragraph"
+              }
+            ],
+            "type": "blockquote"
+          }
+        ],
+        "type": "doc"
+      },
+      "warnings": []
+    },
+    "support": "converted"
+  },
+  "core/rss": {
+    "input": "<!-- wp:rss {\"feedURL\":\"https://example.org/feed/\"} /-->",
+    "output": {
+      "doc": {
+        "content": [
+          {
+            "attrs": {
+              "html": "",
+              "note": "The WordPress block core/rss had no saved HTML (it was rendered by a plugin).",
+              "source": "block:core/rss"
+            },
+            "type": "legacyHtml"
+          }
+        ],
+        "type": "doc"
+      },
+      "warnings": [
+        "UnsupportedBlock: core/rss"
+      ]
+    },
+    "support": "unsupported"
+  },
+  "core/shortcode": {
+    "input": "<!-- wp:shortcode -->\n[gallery ids=\"7\"]\n<!-- /wp:shortcode -->",
+    "output": {
+      "doc": {
+        "content": [
+          {
+            "attrs": {
+              "images": []
+            },
+            "type": "gallery"
+          }
+        ],
+        "type": "doc"
+      },
+      "warnings": [
+        "Note: gallery image 7 is not in the export"
+      ]
+    },
+    "support": "converted"
+  },
+  "core/tag-cloud": {
+    "input": "<!-- wp:tag-cloud /-->",
+    "output": {
+      "doc": {
+        "content": [
+          {
+            "attrs": {
+              "block": "core/tag-cloud",
+              "section": "term-list",
+              "settings": {
+                "show_counts": false,
+                "style": "cloud",
+                "taxonomy": "core.tag"
+              }
+            },
+            "type": "dynamicBlock"
+          }
+        ],
+        "type": "doc"
+      },
+      "warnings": []
+    },
+    "support": "section"
+  }
+}

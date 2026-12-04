@@ -1,0 +1,23 @@
+# PLAN §6.1 example, verbatim [fields], plus data-model.md §3.1 extras.
+id = "events.event"
+version = 4
+class = "editorial"
+label = { one = "Event", many = "Events" }
+description = "A public event with a venue and capacity."
+permissions = { read = "public:published", write = "events.manage" }
+routes = { public = "/events/{slug}" }
+indexes = [["starts_at", "status"]]
+
+[fields]
+title     = { type = "text", required = true, max = 200, searchable = true }
+slug      = { type = "slug", from = "title", unique = true }
+starts_at = { type = "datetime", required = true, index = true }
+ends_at   = { type = "datetime", rules = ["gte:starts_at"] }
+venue     = { type = "ref", to = "events.venue", on_delete = "restrict" }
+max_attendees = { type = "int", min = 0, pii = false, renamed_from = "capacity" }
+body      = { type = "richtext" }
+tags      = { type = "terms", taxonomy = "core.tag" }
+extra     = { type = "json" }   # stored in the jsonb tail
+
+[admin]
+list_columns = ["title", "starts_at", "venue", "status"]

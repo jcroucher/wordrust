@@ -1,0 +1,31 @@
+# Pages (WordPress `page`). Hierarchical: {path} is the parent chain plus slug,
+# so a child page lives at /parent/child. Slugs repeat across parents, so
+# uniqueness is enforced on the route, not the slug.
+id = "core.page"
+version = 3
+class = "editorial"
+label = { one = "Page", many = "Pages" }
+description = "A standalone page."
+permissions = { read = "public:published", write = "content.manage" }
+routes = { public = "/{path}" }
+
+[fields]
+title           = { type = "text", required = true, max = 300, searchable = true }
+slug            = { type = "slug", from = "title", index = true }
+body            = { type = "richtext", searchable = true }
+parent          = { type = "ref", to = "core.page", on_delete = "set_null" }
+menu_order      = { type = "int", default = 0 }
+template        = { type = "text", max = 100 }
+featured_image  = { type = "media", on_delete = "set_null" }
+seo_title       = { type = "text", max = 300 }
+seo_description = { type = "text", max = 1000 }
+# v2 (M1): noindex keeps the page out of search engines and the sitemap;
+# og_image overrides the share image.
+noindex         = { type = "bool", default = false }
+og_image        = { type = "media", on_delete = "set_null" }
+# v3 (M1, E04-04): a section-list body. When it has sections they replace the
+# template's `body` section; a page without sections renders `body` as before.
+sections        = { type = "json", widget = "sections", label = "Sections", help = "Build the page from the theme's sections. They replace the rich-text body; add a Body section to place it among them." }
+
+[admin]
+list_columns = ["title", "status", "parent", "updated_at"]

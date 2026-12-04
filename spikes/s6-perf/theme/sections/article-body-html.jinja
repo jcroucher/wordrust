@@ -1,0 +1,14 @@
+{#- schema
+name = "Article body"
+cache = "public"
+
+[queries.article]
+name = "content.by_slug@1"
+args = { type = "core.article", slug = { setting = "slug" } }
+
+[settings]
+slug = { type = "text", max = 200, default = "" }
+-#}
+{#- body_html comes from core's rich-text HTML cache (PLAN §7 tier 3): cms-richtext output,
+    already escaped/sanitised, keyed by object id + version. -#}
+<div class="prose" data-cms-id="{{ section.cms_id }}">{{ queries.article.item.body_html | safe }}</div>

@@ -1,0 +1,12 @@
+{#- schema
+name = "Group"
+description = "Headings, text, images, buttons and columns, converted from the theme's static blocks."
+cache = "public"
+
+[settings]
+content = { type = "tree", label = "Content" }
+-#}
+{%- set menus = {} -%}
+<div class="wp-group" data-cms-id="{{ section.cms_id }}">
+{{ tree(section.settings.content, menus) }}
+</div>

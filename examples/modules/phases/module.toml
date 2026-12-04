@@ -1,0 +1,8 @@
+# Test fixture for lifecycle phases (E08-06). Never install this on a site.
+id = "phases"
+version = "0.1.0"
+contract = "cms@1"
+license = "Apache-2.0"
+description = "Writes a note from install, migrate and uninstall; tries to write one from start (refused: read-only)."
+requires = { core = "^0.1" }
+capabilities = ["objects:phases.note:rw"]

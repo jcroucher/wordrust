@@ -1,0 +1,33 @@
+[workspace]
+resolver = "3"
+members = ["crates/cms-llm", "crates/agent", "crates/cms-sdk", "crates/cms-sdk-macros", "crates/site-types", "modules/events", "host"]
+exclude = ["eval/template", "eval/runs", "eval/.cache"]
+
+[workspace.package]
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[workspace.dependencies]
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = "=1.0.154"
+minicbor-serde = { version = "=0.7.1", features = ["alloc"] }
+wit-bindgen = "=0.62.0"
+tokio = { version = "1.53", features = ["full"] }
+reqwest = { version = "0.13.5", features = ["json", "stream"] }
+futures-util = "0.3.34"
+regex = "1.13"
+walkdir = "2.5"
+clap = { version = "4.6", features = ["derive"] }
+wasmtime = { version = "=48.0.5", default-features = false, features = ["runtime", "cranelift", "component-model", "async", "pooling-allocator", "cache", "parallel-compilation"] }
+wasmtime-wasi = "=48.0.5"
+sqlx = { version = "=0.9.0", default-features = false, features = ["runtime-tokio", "postgres", "uuid", "json", "macros"] }
+syn = { version = "2", features = ["full"] }
+quote = "1.0.47"
+proc-macro2 = "1.0.107"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 16
+incremental = true

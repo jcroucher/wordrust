@@ -1,0 +1,1 @@
+{"type": "doc", "content": [{"type": "codeBlock", "content": [{"type": "text", "text": "fn()\n  {}"}], "attrs": {"language": "rust"}}, {"type": "paragraph", "content": [{"type": "hardBreak", "marks": [{"type": "strike"}]}, {"type": "text", "text": "<x> <x>", "marks": [{"type": "link", "attrs": {"href": "tel:123", "target": "_self", "rel": "nofollow"}}, {"type": "strike"}]}]}]}

@@ -1,0 +1,23 @@
+{#- schema
+name = "Upcoming events"
+cache = "public"
+
+[queries.events]
+name = "events.upcoming@1"
+args = { limit = { setting = "count" } }
+
+[settings]
+heading    = { type = "text", default = "Upcoming events", max = 80 }
+count      = { type = "range", min = 1, max = 12, default = 6 }
+show_venue = { type = "bool", default = true }
+-#}
+<section class="events-grid" data-cms-id="{{ section.cms_id }}">
+  <h2>{{ section.settings.heading }}</h2>
+  <ul>
+  {% for ev in queries.events.items %}
+    <li data-cms-id="{{ section.cms_id }}/item-{{ loop.index }}"><a href="{{ ev.url | url }}">{{ ev.title }}</a> <time datetime="{{ ev.starts_at }}">{{ ev.starts_at }}</time>{% if section.settings.show_venue and ev.venue is not none %} <span>{{ ev.venue }}</span>{% endif %}</li>
+  {% else %}
+    <li>No upcoming events.</li>
+  {% endfor %}
+  </ul>
+</section>

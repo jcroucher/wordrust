@@ -1,0 +1,119 @@
+{
+  "as": "administrator",
+  "cron": {
+    "scheduled": [
+      {
+        "args": [],
+        "hook": "delete_expired_transients",
+        "schedule": "daily"
+      },
+      {
+        "args": [],
+        "hook": "wp_scheduled_auto_draft_delete",
+        "schedule": "daily"
+      },
+      {
+        "args": [],
+        "hook": "wp_scheduled_delete",
+        "schedule": "daily"
+      },
+      {
+        "args": [],
+        "hook": "wp_update_comment_type_batch",
+        "schedule": "once"
+      },
+      {
+        "args": [],
+        "hook": "wp_update_user_counts",
+        "schedule": "twicedaily"
+      }
+    ],
+    "unscheduled": []
+  },
+  "db": {
+    "posts": {
+      "added": [
+        {
+          "ID": "<id:post:1>",
+          "comment_count": "0",
+          "comment_status": "open",
+          "guid": "<site>/?p=5",
+          "menu_order": "0",
+          "ping_status": "open",
+          "pinged": "",
+          "post_author": "<id:user:1>",
+          "post_content": "",
+          "post_content_filtered": "",
+          "post_date": "<T>",
+          "post_date_gmt": "0000-00-00 00:00:00",
+          "post_excerpt": "",
+          "post_mime_type": "",
+          "post_name": "",
+          "post_parent": "0",
+          "post_password": "",
+          "post_status": "auto-draft",
+          "post_title": "Auto Draft",
+          "post_type": "post",
+          "to_ping": ""
+        }
+      ],
+      "changed": [],
+      "removed": []
+    },
+    "usermeta": {
+      "added": [
+        {
+          "meta_key": "wp_dashboard_quick_press_last_post_id",
+          "meta_value": "5",
+          "umeta_id": "<id:usermeta:1>",
+          "user_id": "<id:user:1>"
+        }
+      ],
+      "changed": [],
+      "removed": []
+    }
+  },
+  "egress": [
+    {
+      "host": "api.wordpress.org",
+      "method": "POST",
+      "path": "/plugins/update-check/1.1/"
+    },
+    {
+      "host": "api.wordpress.org",
+      "method": "POST",
+      "path": "/plugins/update-check/1.1/"
+    },
+    {
+      "host": "api.wordpress.org",
+      "method": "GET",
+      "path": "/core/serve-happy/1.0/"
+    }
+  ],
+  "http": {
+    "body": [
+      "<p id=\"dolly\"><span class=\"screen-reader-text\">Quote from Hello Dolly song, by Jerry Herman: </span><span dir=\"ltr\">You’re still goin’ strong</span></p>"
+    ],
+    "headers": {
+      "cache-control": "no-cache, must-revalidate, max-age=0, no-store, private",
+      "content-type": "text/html; charset=UTF-8",
+      "set-cookie": [
+        "wp-settings-1",
+        "wp-settings-time-1"
+      ]
+    },
+    "select": "#dolly",
+    "status": 200
+  },
+  "id": "dashboard-lyric",
+  "mail": [],
+  "record": [
+    "http",
+    "db"
+  ],
+  "request": {
+    "method": "GET",
+    "path": "/wp-admin/"
+  },
+  "select": "#dolly"
+}

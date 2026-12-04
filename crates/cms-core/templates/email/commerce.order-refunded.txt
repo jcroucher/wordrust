@@ -1,0 +1,6 @@
+We've refunded {{ amount }} {{ currency }} on your order {{ number }} from {{ site.title }}.
+Refunded so far: {{ refunded }} {{ currency }} of {{ total }} {{ currency }}.
+
+It can take a few days to reach your account.
+
+See your order: {{ url }}

@@ -1,0 +1,2 @@
+# slug version sha256 (downloads.wordpress.org)
+woocommerce 11.2.1 5317434cb381b5fdc7c1dd6ee258324f08c390976aaf8d1199f2a0e9a3ab8586

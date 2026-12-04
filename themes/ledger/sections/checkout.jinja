@@ -1,0 +1,71 @@
+{#- schema
+name = "Checkout"
+description = "Contact and delivery details, then on to pay (Commerce). Never cached."
+pages = false
+-#}
+{%- set c = page.commerce -%}
+{%- set e = c.entered -%}
+{%- set a = c.address or {} -%}
+{%- macro field(name, label, auto, max, required=true, type="text") -%}
+{%- set err = c.fields[name] if name in c.fields else none %}
+{%- if name in e %}{% set val = e[name] %}{% elif name == "email" %}{% set val = c.email or "" %}{% elif name in a %}{% set val = a[name] %}{% else %}{% set val = "" %}{% endif %}
+<div class="form__field">
+  <label for="co-{{ name }}">{{ label }}{% if required %} <span class="form__required">(required)</span>{% endif %}</label>
+  <input id="co-{{ name }}" type="{{ type }}" name="{{ name }}" maxlength="{{ max }}" autocomplete="{{ auto }}"
+    value="{{ val }}"
+    {%- if required %} required{% endif %}{% if err %} aria-invalid="true" aria-describedby="co-{{ name }}-error"{% endif %}>
+  {%- if err %}<p id="co-{{ name }}-error" class="shop-error">{{ err }}</p>{% endif %}
+</div>
+{%- endmacro %}
+<section class="shop-checkout container" data-cms-id="{{ section.cms_id }}" aria-labelledby="checkout-title">
+  <h1 id="checkout-title">Checkout</h1>
+  {%- if c.error %}<p class="shop-error" role="alert" tabindex="-1">{{ c.error }}</p>{% endif %}
+  <h2>Your order</h2>
+  <ul class="shop-summary">
+    {%- for l in c.lines %}<li>{{ l.qty }} × {{ l.title }} <span>{{ l.subtotal }} {{ c.currency }}</span></li>{% endfor %}
+  </ul>
+  <p><a href="{{ "/cart" | url }}">Change your cart</a></p>
+  <form class="form" action="{{ "/checkout" | url }}" method="post">
+    <fieldset class="form__choices">
+      <legend>Contact</legend>
+      {{ field("email", "Email", "email", 254, type="email") }}
+    </fieldset>
+    <fieldset class="form__choices">
+      <legend>{% if c.ships %}Delivery address{% else %}Billing address{% endif %}</legend>
+      {{ field("name", "Full name", "name", 200, required=c.ships) }}
+      {{ field("line1", "Address", "address-line1", 200, required=c.ships) }}
+      {{ field("line2", "Apartment, suite, etc.", "address-line2", 200, required=false) }}
+      {{ field("city", "City or suburb", "address-level2", 100, required=c.ships) }}
+      {{ field("state", "State", "address-level1", 50, required=false) }}
+      {{ field("postcode", "Postcode", "postal-code", 20, required=false) }}
+      {{ field("country", "Country (two-letter code, like AU)", "country", 2) }}
+      {{ field("phone", "Phone", "tel", 40, required=false, type="tel") }}
+    </fieldset>
+    {%- if c.ships %}
+    <fieldset class="form__choices">
+      <legend>Shipping</legend>
+      {%- if c.shipping_rates %}
+      {%- for r in c.shipping_rates %}
+      <label><input type="radio" name="shipping" value="{{ r.id }}"{% if r.id == c.shipping or c.shipping_rates | length == 1 %} checked{% endif %} required> {{ r.title }} – {{ r.cost }} {{ c.currency }}{% if r.total %} <span class="shop-note">(total {{ r.total }} {{ c.currency }})</span>{% endif %}</label>
+      {%- if r.total_minor is not none %}<input type="hidden" name="expected_total.{{ r.id }}" value="{{ r.total_minor }}">{% endif %}
+      {%- endfor %}
+      {%- else %}
+      <p class="shop-note">Enter your address and continue to see how it can be sent.</p>
+      {%- endif %}
+    </fieldset>
+    {%- endif %}
+    <div class="form__field">
+      <label for="co-note">A note about your order</label>
+      <textarea id="co-note" name="note" rows="3" maxlength="2000">{{ e.note if "note" in e else "" }}</textarea>
+    </div>
+    <dl class="shop-totals">
+      <div><dt>Subtotal</dt><dd>{{ c.subtotal }} {{ c.currency }}</dd></div>
+      {%- if c.ships %}<div><dt>Shipping</dt><dd>{% if c.shipping %}{{ c.shipping_total }} {{ c.currency }}{% else %}Not chosen yet{% endif %}</dd></div>{% endif %}
+      <div><dt>Tax</dt><dd>{{ c.tax }} {{ c.currency }}</dd></div>
+      <div class="shop-totals__total"><dt>Total</dt><dd>{{ c.total }} {{ c.currency }}</dd></div>
+    </dl>
+    <input type="hidden" name="expected_total" value="{{ c.total_minor }}">
+    <button type="submit" class="button">{% if c.ready or c.shipping_rates %}Pay{% else %}Continue{% endif %}</button>
+    <p class="shop-note">You'll pay on Stripe's secure page; your card details never reach this site.</p>
+  </form>
+</section>

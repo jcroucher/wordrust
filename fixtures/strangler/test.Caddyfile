@@ -1,0 +1,16 @@
+# scripts/strangler-test.sh: the shipped strangler config with two stand-ins,
+# the old WordPress on :9001 and wordrust on :9002.
+{
+	auto_https off
+	admin off
+}
+
+:9001 {
+	respond "legacy host={host} uri={uri}" 200
+}
+
+:9002 {
+	respond "wordrust uri={uri}" 200
+}
+
+import /etc/caddy/strangler.Caddyfile

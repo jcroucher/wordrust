@@ -1,0 +1,3 @@
+ok        events.rsvp@1: removed with module events (an uninstall; its own approval)
+ok        events.upcoming@1: removed with module events (an uninstall; its own approval)
+result: compatible

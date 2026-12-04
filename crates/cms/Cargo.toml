@@ -1,0 +1,42 @@
+[package]
+name = "cms"
+description = "The wordrust command-line binary: serve, migrate, user create, import, release."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[[bin]]
+name = "cms"
+path = "src/main.rs"
+
+[dependencies]
+cms-core = { path = "../cms-core" }
+cms-theme = { path = "../cms-theme" }
+cms-themeconv = { path = "../cms-themeconv" }
+tempfile.workspace = true
+cms-host = { path = "../cms-host" }
+cms-deploy = { path = "../cms-deploy" }
+cms-schema = { path = "../cms-schema" }
+cms-wp = { path = "../cms-wp" }
+anyhow.workspace = true
+clap.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+chrono.workspace = true
+oauth-as.workspace = true
+serde_json.workspace = true
+uuid.workspace = true
+url.workspace = true
+
+[dev-dependencies]
+sqlx.workspace = true
+tempfile.workspace = true
+# tests/rebuild_survival.rs: HTTP client, upload hashes, the site repo.
+reqwest.workspace = true
+sha2.workspace = true
+hex.workspace = true
+git2.workspace = true
+walkdir = "2.5"
+libc = "0.2"

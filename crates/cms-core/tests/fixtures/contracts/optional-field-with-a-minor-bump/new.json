@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "core": {
+    "version": "0.6.0"
+  },
+  "modules": {
+    "events": {
+      "version": "1.0.0"
+    }
+  },
+  "contracts": {
+    "events.rsvp@1": {
+      "kind": "command",
+      "owner": "events",
+      "permission": "authenticated",
+      "input": "RsvpInput",
+      "output": null,
+      "errors": [],
+      "input_fields": {
+        "event": {
+          "type": "ref",
+          "to": "events.event",
+          "required": true
+        },
+        "seats": {
+          "type": "int",
+          "min": 1,
+          "max": 10
+        },
+        "kind": {
+          "type": "enum",
+          "options": [
+            "guest",
+            "member"
+          ]
+        },
+        "note": {
+          "type": "text"
+        }
+      },
+      "minor": 1
+    }
+  }
+}

@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en">
+<body style="font-family: system-ui, sans-serif; line-height: 1.5; color: #1a1a1a;">
+  <p>Order {{ number }} was paid: <strong>{{ total }} {{ currency }}</strong>.</p>
+  <ul>
+  {%- for l in lines %}
+    <li>{{ l.qty }} × {{ l.title }} ({{ l.sku }})</li>
+  {%- endfor %}
+  </ul>
+  <p>Open Orders in the admin to send it.</p>
+</body>
+</html>

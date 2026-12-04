@@ -1,0 +1,278 @@
+# wordrust on one node (docs/ops/docker.md, ADR-013). From the repo root:
+#
+#   cp deploy/env.example deploy/.env      # then set POSTGRES_PASSWORD
+#   docker compose -f deploy/compose.yml up -d --build
+#   docker compose -f deploy/compose.yml run --rm site-init
+#   docker compose -f deploy/compose.yml run --rm cms user create --email you@example.com --role admin
+#
+# AI-enabled (builder, sandbox, preview database; set PREVIEW_DB_PASSWORD too):
+#
+#   docker compose -f deploy/compose.yml --profile ai up -d --build
+#
+# All state lives in the data root (default: <repo>/data; a bind mount, never a
+# named volume), so rebuilding, recreating or `down -v` never touches it. Only
+# deleting the data root destroys data. Paths below are relative to this file.
+
+name: wordrust
+
+x-hardened: &hardened
+  read_only: true
+  tmpfs: ["/tmp"]
+  security_opt: ["no-new-privileges:true"]
+  restart: unless-stopped
+
+services:
+  # Creates the data root and hands cms its directories. Runs once per `up`, as
+  # root only for the chown; everything else runs as fixed non-root IDs.
+  data-root:
+    image: ${CMS_IMAGE:-ghcr.io/jcroucher/wordrust/cms:dev}
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    read_only: true
+    user: "0:0"
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER]
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >-
+        mkdir -p /data/uploads /data/site /data/site/.worktrees /data/releases/unsigned /data/releases/previews /data/cache/target /data/cache/cargo /data/cache/crates /data/cache/artifacts /data/secrets /data/backups /data/imports &&
+        chown 10001:10001 /data/uploads /data/releases /data/cache /data/secrets /data/backups /data/imports &&
+        chown -R 10002:10001 /data/site && chown 10002:10001 /data/releases/unsigned /data/releases/previews /data/cache/artifacts /data/cache/crates &&
+        chown 10003:10001 /data/cache/target /data/cache/cargo &&
+        chmod 0755 /data/site /data/releases/unsigned /data/releases/previews /data/cache/target /data/cache/crates &&
+        chmod 0700 /data/secrets /data/cache/cargo
+    volumes:
+      - ${DATA_ROOT:-../data}:/data
+    restart: "no"
+
+  cms:
+    <<: *hardened
+    image: ${CMS_IMAGE:-ghcr.io/jcroucher/wordrust/cms:dev}
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    user: "10001:10001"
+    command: ["serve"]
+    environment:
+      CMS_DATABASE_URL: postgres://cms:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@postgres:5432/wordrust
+      CMS_BASE_URL: ${CMS_BASE_URL:-http://localhost:8080}
+      CMS_REQUIRE_MOUNT: "1"
+      # Behind the proxy profile every client shares the proxy's address; see README.
+      CMS_LOGIN_IP_LIMIT: ${CMS_LOGIN_IP_LIMIT:-50}
+      # Core update notices in the admin (E07-11); "off" makes no outbound request.
+      CMS_UPDATE_CHECK: ${CMS_UPDATE_CHECK:-on}
+      # MCP OAuth clients and request rates (docs/ops/mcp.md §4, §7.2). Empty
+      # keeps the default.
+      CMS_OAUTH_CIMD: ${CMS_OAUTH_CIMD:-}
+      CMS_OAUTH_DCR: ${CMS_OAUTH_DCR:-}
+      CMS_OAUTH_ALLOW: ${CMS_OAUTH_ALLOW:-}
+      CMS_OAUTH_DENY: ${CMS_OAUTH_DENY:-}
+      CMS_MCP_TOKEN_RATE: ${CMS_MCP_TOKEN_RATE:-}
+      CMS_MCP_CLIENT_RATE: ${CMS_MCP_CLIENT_RATE:-}
+      CMS_OAUTH_TOKEN_RATE: ${CMS_OAUTH_TOKEN_RATE:-}
+      # Change-request previews (E11-06) read the preview database.
+      CMS_PREVIEW_DATABASE_URL: postgres://preview:${PREVIEW_DB_PASSWORD:-unset}@pg-preview:5432/wordrust_preview
+    volumes:
+      # The whole data root, so /data is a mount point (the CMS_REQUIRE_MOUNT check).
+      # postgres/ inside it is owned by the postgres user and unreadable to cms.
+      - ${DATA_ROOT:-../data}:/data
+      # The site repo is the builder's: cms only reads it (E11-01).
+      - ${DATA_ROOT:-../data}/site:/data/site:ro
+    networks: [default, preview]
+    ports:
+      - "${CMS_PUBLISH:-127.0.0.1:8080}:8080"
+    depends_on:
+      data-root:
+        condition: service_completed_successfully
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/cms", "healthcheck"]
+      interval: 10s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+
+  postgres:
+    <<: *hardened
+    # MAJOR PINNED. Change it only through `cms upgrade --postgres` (dump, new
+    # major, restore, verify; docs/ops/persistence.md §7.6); swapping the tag
+    # by hand won't start on old data.
+    image: postgres:17.11-bookworm
+    # The entrypoint starts as root to fix ownership of the data dir, then drops
+    # to the image's postgres user (999).
+    tmpfs: ["/tmp", "/var/run/postgresql"]
+    environment:
+      POSTGRES_USER: cms
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: wordrust
+    volumes:
+      - ${DATA_ROOT:-../data}/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cms -d wordrust"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Creates the site repo (`cms init`) as the builder's user, the repo's only
+  # writer. Run once: `docker compose -f deploy/compose.yml run --rm site-init`.
+  site-init:
+    <<: *hardened
+    image: ${CMS_IMAGE:-ghcr.io/jcroucher/wordrust/cms:dev}
+    profiles: ["init"]
+    user: "10002:10001"
+    command: ["init"]
+    restart: "no"
+    environment:
+      CMS_DATABASE_URL: postgres://cms:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@postgres:5432/wordrust
+      CMS_REQUIRE_MOUNT: "1"
+    volumes:
+      - ${DATA_ROOT:-../data}:/data
+    depends_on:
+      data-root:
+        condition: service_completed_successfully
+      postgres:
+        condition: service_healthy
+
+  # Operator commands that write across the data root: `cms import`, `cms
+  # backup restore`, `cms reset` (profile `ops`; deploy/wordrust runs it). It
+  # runs as root only to hand restored files to the services' fixed IDs
+  # (cms 10001, builder 10002); it never serves anything.
+  #
+  #   docker compose -f deploy/compose.yml --profile ops run --rm ops import /data/imports/site.zip
+  ops:
+    image: ${CMS_IMAGE:-ghcr.io/jcroucher/wordrust/cms:dev}
+    profiles: ["ops"]
+    read_only: true
+    tmpfs: ["/tmp"]
+    user: "0:0"
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER]
+    restart: "no"
+    environment:
+      CMS_DATABASE_URL: postgres://cms:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@postgres:5432/wordrust
+      CMS_REQUIRE_MOUNT: "1"
+    volumes:
+      - ${DATA_ROOT:-../data}:/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # ---- AI profile (E11): builder, sandbox, preview database ------------------
+
+  # Owns the site repo; runs change requests' worktrees, the checks gate,
+  # previews and merges. Never executes repo code: every build and test is a
+  # sandbox job sent to `sandbox` over the sandbox network. No Docker socket.
+  builder:
+    <<: *hardened
+    image: ${BUILDER_IMAGE:-ghcr.io/jcroucher/wordrust/builder:dev}
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: builder
+    profiles: ["ai"]
+    user: "10002:10001"
+    command: ["serve"]
+    environment:
+      CMS_DATABASE_URL: postgres://cms:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@postgres:5432/wordrust
+      CMS_PREVIEW_DATABASE_URL: postgres://preview:${PREVIEW_DB_PASSWORD:?set PREVIEW_DB_PASSWORD in .env}@pg-preview:5432/wordrust_preview
+      BUILDER_SANDBOX: remote
+      BUILDER_SANDBOX_URL: http://sandbox:7070
+      # test-host connects as the unprivileged `sandbox` role (pg-preview-init.sql).
+      BUILDER_SANDBOX_DATABASE_URL: postgres://sandbox:sandbox@pg-preview:5432/wordrust_sandbox_tests
+      # Crates come from the allow-listed, cooled-down mirror (E11-09).
+      BUILDER_CRATE_MIRROR: "1"
+      # The AI agent (E12): off unless a provider is set. The key stays in the
+      # builder's memory; it never reaches the sandbox, a prompt or a log.
+      CMS_LLM_PROVIDER: ${CMS_LLM_PROVIDER:-}
+      CMS_LLM_MODEL: ${CMS_LLM_MODEL:-}
+      CMS_LLM_BASE_URL: ${CMS_LLM_BASE_URL:-}
+      CMS_LLM_API_KEY: ${CMS_LLM_API_KEY:-}
+    volumes:
+      - ${DATA_ROOT:-../data}/site:/data/site
+      - ${DATA_ROOT:-../data}/releases/unsigned:/data/releases/unsigned
+      - ${DATA_ROOT:-../data}/releases/previews:/data/releases/previews
+      # Build outputs (.wasm) written by the sandbox, one directory per change
+      # request; the builder copies each checked component into its own store.
+      - ${DATA_ROOT:-../data}/cache/target:/data/cache/target:ro
+      - ${DATA_ROOT:-../data}/cache/artifacts:/data/cache/artifacts
+      # The crate mirror (E11-09): only the builder writes it, from crates.io,
+      # allow-listed and cooled down; the sandbox reads it.
+      - ${DATA_ROOT:-../data}/cache/crates:/data/cache/crates
+    networks: [default, sandbox]
+    depends_on:
+      data-root:
+        condition: service_completed_successfully
+      postgres:
+        condition: service_healthy
+      pg-preview:
+        condition: service_healthy
+      sandbox:
+        condition: service_started
+
+  # Runs untrusted code: builds, tests, lints. No secrets, no production
+  # database, no internet (the sandbox network is internal). Crates come only
+  # from the read-only mirror. Read-only root, no capabilities, limits.
+  sandbox:
+    <<: *hardened
+    image: ${SANDBOX_IMAGE:-ghcr.io/jcroucher/wordrust/sandbox:dev}
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: sandbox
+    profiles: ["ai"]
+    user: "10003:10003"
+    cap_drop: [ALL]
+    pids_limit: 512
+    mem_limit: 3g
+    cpus: 2
+    # runtime: runsc                  # optional gVisor
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=512m
+      - /work:rw,nosuid,size=2g
+    environment:
+      SANDBOX_BIND: 0.0.0.0:7070
+    volumes:
+      - ${DATA_ROOT:-../data}/site/.worktrees:/worktrees:ro
+      - ${DATA_ROOT:-../data}/cache/target:/cache/target
+      - ${DATA_ROOT:-../data}/cache/cargo:/cargo
+      - ${DATA_ROOT:-../data}/cache/crates:/mirror:ro
+    networks: [sandbox]
+    # Its bind mounts must exist with their owners first: Docker would create
+    # a missing one as root, which the sandbox user can't write.
+    depends_on:
+      data-root:
+        condition: service_completed_successfully
+
+  # Ephemeral: change-request previews and test-host scenarios, synthetic data
+  # only. On the sandbox network (builder, sandbox) and the preview network
+  # (cms), never on the network with the production database.
+  pg-preview:
+    <<: *hardened
+    image: postgres:17.11-bookworm
+    profiles: ["ai"]
+    tmpfs: ["/tmp", "/var/run/postgresql", "/var/lib/postgresql/data"]
+    environment:
+      POSTGRES_USER: preview
+      POSTGRES_PASSWORD: ${PREVIEW_DB_PASSWORD:?set PREVIEW_DB_PASSWORD in .env}
+      POSTGRES_DB: wordrust_preview
+    volumes:
+      - ./pg-preview-init.sql:/docker-entrypoint-initdb.d/10-sandbox.sql:ro
+    networks: [sandbox, preview]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U preview -d wordrust_preview"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+networks:
+  default: {}
+  # Builder <-> sandbox <-> preview DB. Internal: no route to the internet.
+  sandbox:
+    internal: true
+  # cms <-> preview DB, for /preview/<cr>/.
+  preview:
+    internal: true

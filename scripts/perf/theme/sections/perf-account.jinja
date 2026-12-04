@@ -1,0 +1,7 @@
+{#- schema
+name = "Account (perf harness)"
+description = "The personalised section of the logged-in scenario (P3): who is signed in."
+cache = "per-user"
+region = "footer"
+-#}
+<aside class="account">{% if viewer.signed_in %}Signed in ({{ viewer.role }}, {{ viewer.id }}){% else %}<a href="/admin/">Sign in</a>{% endif %}</aside>

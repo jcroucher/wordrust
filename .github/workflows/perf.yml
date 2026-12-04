@@ -1,0 +1,102 @@
+# The CI perf job (E15-02, docs/ops/ci.md "Perf job"): the PLAN §7 scenarios on
+# the pinned reference runner, per merge to master and nightly. Fails when a
+# target is missed or p95 regresses > 15 % against the last master baseline,
+# and archives the report per commit.
+#
+# Runner: self-hosted, labels [self-hosted, linux, x64, perf-reference]: a
+# dedicated (not burstable) instance with ≥ 4 vCPU, Docker, oha 1.16 and
+# psql/createdb. cms and Postgres are pinned to CPUs 0-1 (the 2 vCPU / 4 GB
+# system under test); oha runs on CPUs 2-3 so it doesn't steal from them.
+# Shared GitHub runners are too noisy for this and must not run it.
+name: perf
+
+# Manual only until the reference runner exists (no scheduled or per-push runs).
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: perf-reference
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  CARGO_TERM_COLOR: always
+  PGHOST: localhost
+  PGUSER: postgres
+  PGPASSWORD: postgres
+  PERF_DATABASE_URL: postgres://postgres:postgres@localhost:5432/wordrust_perf
+  CMS_BIN: target/release/cms
+  PERF_OUT: ${{ github.workspace }}/perf-out
+
+jobs:
+  perf:
+    name: perf (reference box)
+    runs-on: [self-hosted, linux, x64, perf-reference]
+    timeout-minutes: 90
+    services:
+      postgres:
+        image: postgres:17.11-bookworm
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --cpuset-cpus 0,1 --memory 4g
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install
+      - run: cargo build --release --locked -p cms
+      - name: query-plan gate (E15-07) on the seed
+        run: |
+          createdb wordrust_perf
+          scripts/perf/run.sh gate
+      # The baseline is the last successful master run's report.
+      - name: restore the master baseline
+        id: baseline
+        uses: actions/cache/restore@v4
+        with:
+          path: perf-baseline
+          key: perf-baseline-${{ github.sha }}
+          restore-keys: perf-baseline-
+      - name: scenarios P1–P4, P6
+        env:
+          PERF_ENFORCE_TARGETS: "1"
+          PERF_MAX_LOAD: "1.0"
+          PERF_SERVER_CPUS: "0,1"
+          PERF_LOAD_CPUS: "2,3"
+        run: |
+          if [ -f perf-baseline/report.json ]; then export PERF_BASELINE=perf-baseline/report.json; fi
+          scripts/perf/run.sh all
+      - name: archive the report for this commit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: perf-${{ github.sha }}
+          path: |
+            perf-out/report.json
+            perf-out/report.md
+            perf-out/raw
+          retention-days: 90
+      - name: report summary
+        if: always()
+        run: cat perf-out/report.md >> "$GITHUB_STEP_SUMMARY" || true
+      - name: keep as the next baseline (master only)
+        if: success() && github.ref == 'refs/heads/master'
+        run: mkdir -p perf-baseline && cp perf-out/report.json perf-baseline/
+      - if: success() && github.ref == 'refs/heads/master'
+        uses: actions/cache/save@v4
+        with:
+          path: perf-baseline
+          key: perf-baseline-${{ github.sha }}
+
+  report-selftest:
+    name: perf report self-test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -I scripts/perf/test_report.py

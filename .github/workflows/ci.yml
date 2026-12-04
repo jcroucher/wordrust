@@ -1,0 +1,292 @@
+# CI for this repo (docs/ops/ci.md). The per-site checks gate for agent change
+# requests runs in the sandbox, not here.
+name: ci
+
+# Manual only (and pull requests): every run costs Actions minutes, so
+# pushes don't start one. Run it from the Actions tab when you want it.
+on:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+  # No debug info: test binaries are smaller and the runner's disk lasts.
+  CARGO_PROFILE_DEV_DEBUG: "0"
+  RUSTFLAGS: "-D warnings"
+  # Test databases: the Postgres service below.
+  CMS_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres
+  CMS_TEST_PG: host=localhost user=postgres password=postgres
+  PGHOST: localhost
+  PGUSER: postgres
+  PGPASSWORD: postgres
+
+jobs:
+  rust:
+    name: rust (fmt, clippy, tests)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    services:
+      postgres:
+        image: postgres:17.11-bookworm
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      # The runner's 14 GB fill up linking every test binary: drop the
+      # preinstalled SDKs this workflow never uses.
+      - name: free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+          df -h /
+      - uses: actions/checkout@v4
+      # rust-toolchain.toml pins the toolchain, components and the wasm target.
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      # The builder's tests build a copy of examples/ offline (sandbox jobs never
+      # touch the network), so its crates must be in the cache first.
+      - run: cargo fetch --locked --manifest-path examples/Cargo.toml
+      # xmllint validates the sitemaps against the sitemaps.org XSDs (E04-11).
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libxml2-utils
+      - run: cargo test --workspace --locked
+        env:
+          CMS_REQUIRE_XMLLINT: "1"
+      - name: WASM fixture modules (wasm32-wasip2, native tests)
+        if: hashFiles('examples/Cargo.toml') != ''
+        run: |
+          cargo build --manifest-path examples/Cargo.toml --target wasm32-wasip2 --release --locked
+          cargo test --manifest-path examples/Cargo.toml --locked
+
+  # E09-13: the host runs modules built against every supported WIT major.
+  # `cms@2` is simulated by wit-preview-v2/ behind the `wit-v2-preview`
+  # feature: the fixtures are built against both majors and run on one host.
+  wit-versions:
+    name: wit cross-version (cms@1 + cms@2 preview)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      matrix:
+        features: ["", "wit-v2-preview"]
+    services:
+      postgres:
+        image: postgres:17.11-bookworm
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      # The runner's 14 GB fill up linking every test binary: drop the
+      # preinstalled SDKs this workflow never uses.
+      - name: free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+          df -h /
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo clippy -p cms-host --all-targets --locked --features "${{ matrix.features }}" -- -D warnings
+      - run: cargo test -p cms-host --locked --features "${{ matrix.features }}"
+
+  admin:
+    name: admin (typecheck, tests, build)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: admin
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.23"
+          cache: npm
+          cache-dependency-path: admin/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  # E14-01: the committed M5 fixture site still has every edge case. The
+  # runner image ships PHP 8.3; regeneration (Docker) is nightly.
+  wp-fixture:
+    name: wp fixture (edge-case assertions)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: php fixtures/wp-site/assert-fixture.php fixtures/wp-site
+
+  # E14-14: the cutover strangler (deploy/caddy/strangler.Caddyfile) in Caddy
+  # 2.11.7: legacy paths reach the old site, its admin redirects there,
+  # everything else reaches wordrust (docs/ops/cutover.md §3).
+  strangler:
+    name: strangler (Caddy)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/strangler-test.sh
+
+  e2e:
+    name: e2e (content slice)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    needs: [rust, admin]
+    services:
+      postgres:
+        image: postgres:17.11-bookworm
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.23"
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends postgresql-client zip
+      - run: scripts/e2e.sh
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-results
+          path: e2e/test-results
+          retention-days: 7
+
+  # DoD 1.8 (E06-09): Lighthouse ≥ 90 in every category and axe with no
+  # serious issues on the M1 fixture routes, under both bundled themes
+  # (e2e/tests/appearance: lighthouse.spec.ts and switch-theme.spec.ts).
+  lighthouse:
+    name: lighthouse + axe (themes)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    needs: [rust, admin]
+    services:
+      postgres:
+        image: postgres:17.11-bookworm
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.23"
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends postgresql-client zip
+      - run: scripts/e2e.sh tests/appearance
+        env:
+          LIGHTHOUSE: "1"
+          E2E_DB: wordrust_lighthouse
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: e2e/test-results
+          retention-days: 14
+
+  supply-chain:
+    name: supply chain (cargo-deny, gitleaks)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          command: check advisories bans licenses sources
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  image:
+    name: image (build cms, compose config)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: compose config is valid (lite and AI profiles)
+        run: |
+          export POSTGRES_PASSWORD=ci PREVIEW_DB_PASSWORD=ci
+          docker compose -f deploy/compose.yml config --quiet
+          docker compose -f deploy/compose.yml --profile ai --profile init config --quiet
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/Dockerfile
+          tags: ghcr.io/jcroucher/wordrust/cms:ci
+          load: true
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: builder image builds
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/Dockerfile
+          target: builder
+          tags: ghcr.io/jcroucher/wordrust/builder:ci
+          cache-from: type=gha
+      - name: sandbox image builds
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/Dockerfile
+          target: sandbox
+          tags: ghcr.io/jcroucher/wordrust/sandbox:ci
+          cache-from: type=gha
+      - name: stack comes up healthy, containers are read-only
+        run: |
+          printf 'POSTGRES_PASSWORD=ci-%s\nPREVIEW_DB_PASSWORD=ci-%s\nCMS_IMAGE=ghcr.io/jcroucher/wordrust/cms:ci\n' "$(openssl rand -hex 16)" "$(openssl rand -hex 16)" > deploy/.env
+          dc() { docker compose -f deploy/compose.yml "$@"; }
+          dc up -d --no-build --wait --wait-timeout 120 cms postgres
+          curl -fsS http://127.0.0.1:8080/healthz
+          for svc in cms postgres; do
+            ro=$(docker inspect -f '{{.HostConfig.ReadonlyRootfs}}' "$(dc ps -q $svc)")
+            echo "$svc ReadonlyRootfs=$ro"; test "$ro" = "true"
+          done
+          test "$(dc exec -T cms /usr/bin/id -u)" = "10001"
+          dc run --rm --no-deps site-init
+          test -d data/site/.git
+      - if: always()
+        run: docker compose -f deploy/compose.yml logs --no-color || true
+
+  # E09d-09 (ADR-013 release gate, docs/ops/persistence.md §8): install, content,
+  # media, a deployed AI change (recorded LLM), a draft and an in-flight change
+  # request survive `build --no-cache` + `up --force-recreate`, `down` + `up` and
+  # `down -v` + `up`; an empty database next to the populated data root refuses.
+  # The process-level variant (crates/cms/tests/rebuild_survival.rs) runs in
+  # the `rust` job.
+  rebuild-survival:
+    name: rebuild-survival (compose)
+    runs-on: ubuntu-24.04
+    # Three image builds, one without the cache, plus sandbox builds of the
+    # events module.
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends jq
+      - run: scripts/rebuild-survival.sh

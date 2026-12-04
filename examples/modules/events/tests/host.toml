@@ -1,0 +1,92 @@
+# Host-level scenarios for the events module, run by `test-host` against
+# Postgres with the module compiled to wasm32-wasip2.
+
+[[scenario]]
+name = "an RSVP creates a record, and its job emails a confirmation"
+users = [{ name = "alice" }]
+objects = [{ name = "ev", type = "events.event", data = { title = "Meetup", starts_at = "2027-01-15T09:30:00Z", capacity = 2, status = "published" } }]
+
+[[scenario.steps]]
+command = "events.rsvp@1"
+as = "alice"
+input = { event_id = "$ev" }
+
+[[scenario.steps]]
+command = "events.rsvp@1"
+as = "alice"
+input = { event_id = "$ev" }
+expect = "already_registered"
+
+[[scenario.steps]]
+count = { type = "events.rsvp", field = "event", value = "$ev", equals = 1 }
+run_jobs = true
+emails = 1
+
+[[scenario]]
+name = "capacity holds under concurrency: 50 RSVPs for 10 places"
+users = [{ name = "u", count = 50 }]
+objects = [{ name = "ev", type = "events.event", data = { title = "Popular", starts_at = "2027-01-15T09:30:00Z", capacity = 10, status = "published" } }]
+
+[[scenario.steps]]
+command = "events.rsvp@1"
+parallel_as = "u*"
+input = { event_id = "$ev" }
+expect_ok = 10
+expect_errors = { event_full = 40 }
+
+[[scenario.steps]]
+count = { type = "events.rsvp", field = "event", value = "$ev", equals = 10 }
+
+[[scenario]]
+name = "anonymous callers and closed events are refused"
+users = [{ name = "bob" }]
+objects = [{ name = "draft", type = "events.event", data = { title = "Not yet", starts_at = "2027-01-15T09:30:00Z", status = "draft" } }]
+
+[[scenario.steps]]
+command = "events.rsvp@1"
+input = { event_id = "$draft" }
+expect = "unauthenticated"
+
+[[scenario.steps]]
+command = "events.rsvp@1"
+as = "bob"
+input = { event_id = "$draft" }
+expect = "not_found"
+
+[[scenario]]
+name = "deleting a user removes their RSVPs"
+users = [{ name = "carol" }, { name = "dave" }]
+objects = [{ name = "ev", type = "events.event", data = { title = "Meetup", starts_at = "2027-01-15T09:30:00Z", status = "published" } }]
+
+[[scenario.steps]]
+command = "events.rsvp@1"
+as = "carol"
+input = { event_id = "$ev" }
+
+[[scenario.steps]]
+command = "events.rsvp@1"
+as = "dave"
+input = { event_id = "$ev" }
+
+[[scenario.steps]]
+event = "user.deleted@1"
+input = { user_id = "$carol" }
+
+[[scenario.steps]]
+count = { type = "events.rsvp", field = "event", value = "$ev", equals = 1 }
+
+[[scenario]]
+name = "attendees counts RSVPs on a read-only snapshot"
+users = [{ name = "erin" }, { name = "editor", role = "editor" }]
+objects = [{ name = "ev", type = "events.event", data = { title = "Meetup", starts_at = "2027-01-15T09:30:00Z", capacity = 5, status = "published" } }]
+
+[[scenario.steps]]
+command = "events.rsvp@1"
+as = "erin"
+input = { event_id = "$ev" }
+
+[[scenario.steps]]
+query = "events.attendees@1"
+as = "editor"
+input = { event_id = "$ev" }
+output = { count = 1, capacity = 5 }

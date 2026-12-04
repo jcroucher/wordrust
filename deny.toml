@@ -1,0 +1,60 @@
+# cargo-deny policy (CI job "supply chain"; docs/ops/ci.md stage 1, PLAN §11).
+
+[graph]
+all-features = false
+
+[advisories]
+# RustSec advisories fail the build; yanked crates too.
+yanked = "deny"
+ignore = [
+  # paste is unmaintained (no fix exists); it's a build-time proc macro
+  # reached only through image → ravif → rav1e (AVIF encoding). Revisit when
+  # rav1e drops it.
+  { id = "RUSTSEC-2024-0436", reason = "unmaintained proc macro via image/rav1e; no maintained alternative upstream" },
+  # chrono is unmaintained (no vulnerability, no fix). It is used directly
+  # across the workspace and by sqlx; moving to jiff is a separate change.
+  { id = "RUSTSEC-2026-0543", reason = "chrono unmaintained, no known vulnerability; migration to jiff not yet planned" },
+]
+
+[licenses]
+# Permissive licences compatible with shipping core as Apache-2.0 (ADR-007).
+allow = [
+  "Apache-2.0",
+  "Apache-2.0 WITH LLVM-exception",
+  "MIT",
+  "MIT-0",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "ISC",
+  "Zlib",
+  "0BSD",
+  "CC0-1.0",
+  "BSL-1.0",
+  "Unicode-3.0",
+  "Unicode-DFS-2016",
+  "CDLA-Permissive-2.0",
+  "MPL-2.0",
+  "OpenSSL",
+  # minicbor / minicbor-serde (the payload codec, PLAN §21 item 5): permissive, OSI-approved.
+  "BlueOak-1.0.0",
+  # libfuzzer-sys (the WXR fuzz target, E14-02): LLVM's permissive licence.
+  "NCSA",
+]
+confidence-threshold = 0.9
+
+# cms-wp ports WordPress code, so it is GPL-2.0-or-later like WordPress
+# (ADR-007, amended 2026-12-03). It is the only GPL crate in the workspace.
+[[licenses.exceptions]]
+crate = "cms-wp"
+allow = ["GPL-2.0-or-later"]
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+# Path dependencies inside the workspace are fine.
+allow-wildcard-paths = true
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

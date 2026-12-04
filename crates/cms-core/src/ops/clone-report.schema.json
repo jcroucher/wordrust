@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wordrust.dev/schemas/clone-dry-run-report.json",
+  "title": "Production-clone migration dry-run report (E11-12)",
+  "description": "Aggregates only: counts, timings, class names, type ids and error codes. No field can carry a row: free text is limited to our own messages, which never contain '=' or '\"' (the shapes Postgres uses to quote values).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status", "reason", "source_bytes", "clone", "types", "duration_ms"],
+  "properties": {
+    "status": { "enum": ["passed", "failed", "skipped"] },
+    "reason": { "$ref": "#/$defs/message" },
+    "source_bytes": { "type": "integer", "minimum": 0 },
+    "duration_ms": { "type": "integer", "minimum": 0 },
+    "clone": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["tables", "rows", "duration_ms"],
+          "properties": {
+            "tables": { "type": "integer", "minimum": 0 },
+            "rows": { "type": "integer", "minimum": 0 },
+            "duration_ms": { "type": "integer", "minimum": 0 }
+          }
+        }
+      ]
+    },
+    "types": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type_id", "class", "from_version", "to_version", "rows", "backfilled_rows", "duration_ms", "error"],
+        "properties": {
+          "type_id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$", "maxLength": 128 },
+          "class": { "enum": ["create", "additive", "backfill"] },
+          "from_version": { "type": ["integer", "null"], "minimum": 1 },
+          "to_version": { "type": "integer", "minimum": 1 },
+          "rows": { "type": "integer", "minimum": 0 },
+          "backfilled_rows": { "type": "integer", "minimum": 0 },
+          "duration_ms": { "type": "integer", "minimum": 0 },
+          "error": { "$ref": "#/$defs/message" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "message": {
+      "oneOf": [
+        { "type": "null" },
+        { "type": "string", "maxLength": 2000, "pattern": "^[^=\"]*$" }
+      ]
+    }
+  }
+}

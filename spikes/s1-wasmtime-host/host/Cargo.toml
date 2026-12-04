@@ -1,0 +1,14 @@
+[package]
+name = "s1-host"
+version = "0.0.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+wasmtime.workspace = true
+wasmtime-wasi.workspace = true
+tokio.workspace = true
+sqlx.workspace = true
+hdrhistogram.workspace = true
+spike-types = { path = "../types" }

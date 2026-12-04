@@ -1,0 +1,9 @@
+{#- schema
+name = "Footer link"
+description = "A link in the site footer."
+
+[settings]
+label = { type = "text", label = "Link text", default = "Link", max = 80 }
+url = { type = "url", label = "Address", default = "/" }
+-#}
+<li data-cms-id="{{ block.cms_id }}"><a href="{{ block.settings.url | url }}">{{ block.settings.label }}</a></li>

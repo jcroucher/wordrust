@@ -1,0 +1,11 @@
+{#- schema
+name = "Tags and categories"
+description = "The post's terms, as links to their archives."
+cache = "public"
+pages = false
+-#}
+<div class="wp-post-terms" data-cms-id="{{ section.cms_id }}">
+{%- if page.terms -%}
+<ul>{% for group in page.terms %}{% for t in group["items"] %}<li><a href="{{ t.path | url }}">{{ t.name }}</a></li>{% endfor %}{% endfor %}</ul>
+{%- endif -%}
+</div>

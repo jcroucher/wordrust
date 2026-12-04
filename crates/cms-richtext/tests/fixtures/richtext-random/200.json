@@ -1,0 +1,1 @@
+{"type": "doc", "content": [{"type": "heading", "attrs": {"level": 1}, "content": [{"type": "text", "text": "  sp     sp   <x>", "marks": [{"type": "code"}]}, {"type": "text", "text": "b&c a line", "marks": [{"type": "link", "attrs": {"href": "mailto:x@y.z"}}]}]}]}

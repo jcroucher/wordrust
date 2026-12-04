@@ -1,0 +1,31 @@
+[package]
+name = "test-host"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+description = "Runs a module's host-level test scenarios against Postgres (E09-10)."
+
+[[bin]]
+name = "test-host"
+path = "src/main.rs"
+
+[dependencies]
+cms-core = { path = "../cms-core" }
+cms-host = { path = "../cms-host" }
+cms-plugconv = { path = "../cms-plugconv" }
+cms-sdk = { path = "../cms-sdk" }
+cms-theme = { path = "../cms-theme" }
+axum.workspace = true
+lol_html.workspace = true
+tower.workspace = true
+anyhow.workspace = true
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
+tokio.workspace = true
+toml.workspace = true
+uuid.workspace = true
+tracing-subscriber.workspace = true

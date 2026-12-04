@@ -1,0 +1,26 @@
+---
+source: schema/tests/ddl.rs
+expression: "ddl::render(&ddl::create_type(t))"
+---
+CREATE TABLE obj_events_rsvp (
+  id uuid PRIMARY KEY,
+  author_id uuid REFERENCES users(id) ON DELETE SET NULL,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  version integer NOT NULL DEFAULT 1,
+  event_id uuid NOT NULL REFERENCES obj_events_event(id) ON DELETE RESTRICT,
+  user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  guests integer,
+  ext jsonb NOT NULL DEFAULT '{}'::jsonb,
+  deleted_at timestamptz,
+  idempotency_key text CONSTRAINT obj_events_rsvp_idempotency_key_key UNIQUE,
+  CONSTRAINT obj_events_rsvp_guests_check CHECK (guests IS NULL OR (guests >= 0 AND guests <= 10))
+);
+
+CREATE UNIQUE INDEX obj_events_rsvp_event_id_user_id_key ON obj_events_rsvp (event_id, user_id) WHERE deleted_at IS NULL;
+
+CREATE INDEX obj_events_rsvp_event_id_idx ON obj_events_rsvp (event_id) WHERE deleted_at IS NULL;
+
+CREATE INDEX obj_events_rsvp_user_id_idx ON obj_events_rsvp (user_id) WHERE deleted_at IS NULL;
+
+COMMENT ON TABLE obj_events_rsvp IS 'cms:type=events.rsvp version=1';

@@ -1,0 +1,4 @@
+Your place at {{ event_title }} on {{ starts_at }} is confirmed.
+
+See you there,
+{{ site.title }}

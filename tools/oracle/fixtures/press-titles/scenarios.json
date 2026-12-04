@@ -1,0 +1,18 @@
+[
+  {
+    "id": "page-title-is-marked",
+    "as": "anonymous",
+    "request": { "method": "GET", "path": "/opening-night/" },
+    "select": "title",
+    "mode": "structural",
+    "record": ["http"]
+  },
+  {
+    "id": "another-page-too",
+    "as": "anonymous",
+    "request": { "method": "GET", "path": "/tickets/" },
+    "select": "title",
+    "mode": "structural",
+    "record": ["http"]
+  }
+]

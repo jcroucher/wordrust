@@ -1,0 +1,14 @@
+[package]
+name = "hostile"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+description = "A test-only module that misbehaves on purpose: loops, traps, oversteps its grants."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+cms-sdk = { path = "../../../crates/cms-sdk", features = ["http"] }
+site-types = { path = "../../site-types" }
+serde = { version = "1", features = ["derive"] }

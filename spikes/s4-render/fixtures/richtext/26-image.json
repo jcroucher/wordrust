@@ -1,0 +1,13 @@
+{
+ "type": "doc",
+ "content": [
+  {
+   "type": "image",
+   "attrs": {
+    "src": "/media/a.jpg",
+    "alt": "A cat",
+    "title": "Cat"
+   }
+  }
+ ]
+}

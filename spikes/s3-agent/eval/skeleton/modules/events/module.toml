@@ -1,0 +1,7 @@
+id = "events"
+version = "1.4.0"
+contract = "cms@1"
+license = "Apache-2.0"
+capabilities = ["objects:events.*:rw", "objects:core.user:r", "jobs"]
+provides = { object_types = ["events.event", "events.venue", "events.rsvp"], commands = ["events.rsvp@1"] }
+subscribes = { events = ["user.deleted@1"] }

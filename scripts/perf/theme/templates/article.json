@@ -1,0 +1,10 @@
+{
+  "sections": [
+    { "id": "header", "type": "site-header" },
+    { "id": "entry", "type": "article-header" },
+    { "id": "body", "type": "richtext-body" },
+    { "id": "latest", "type": "post-list", "settings": { "heading": "Latest posts", "count": 5 } },
+    { "id": "account", "type": "perf-account" },
+    { "id": "footer", "type": "site-footer" }
+  ]
+}

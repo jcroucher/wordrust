@@ -1,0 +1,11 @@
+# Sandbox image for the S3 docker backend (sandbox.rs `Docker`). Own tag: the M1 builder
+# image (deploy/Dockerfile) owns wordrust/sandbox:dev and has a `builder` entrypoint.
+# Build (run-eval.sh does this if missing): docker build -f Dockerfile.sandbox -t wordrust/s3-sandbox:dev .
+# Exact patch: must match rust-toolchain.toml, or rustup tries to install it in a read-only container.
+FROM rust:1.98.0-bookworm
+RUN rustup target add wasm32-wasip2 && rustup component add clippy rustfmt \
+ && useradd --uid 10001 --create-home sandbox
+# CARGO_HOME is mounted read-only at /cargo (registry/mirror); the target cache at /target.
+ENV CARGO_HOME=/cargo CARGO_TARGET_DIR=/target CARGO_NET_OFFLINE=true
+USER 10001:10001
+WORKDIR /work

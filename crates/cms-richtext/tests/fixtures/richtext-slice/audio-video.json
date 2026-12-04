@@ -1,0 +1,1 @@
+{"type":"doc","content":[{"type":"audio","attrs":{"src":"https://media.example.org/podcast.mp3"}},{"type":"video","attrs":{"src":"/media/ab/clip.mp4","width":640,"height":360,"poster":"/media/cd/poster.jpg"}},{"type":"paragraph","content":[{"type":"text","text":"After the players."}]}]}

@@ -1,0 +1,1122 @@
+[
+    {
+        "source": "options:active_plugins",
+        "serialized": "a:0:{}",
+        "outcome": "ok",
+        "json": []
+    },
+    {
+        "source": "options:auto_plugin_theme_update_emails",
+        "serialized": "a:0:{}",
+        "outcome": "ok",
+        "json": []
+    },
+    {
+        "source": "options:category_children",
+        "serialized": "a:2:{i:3;a:1:{i:0;i:4;}i:4;a:1:{i:0;i:5;}}",
+        "outcome": "ok",
+        "json": {
+            "3": [
+                4
+            ],
+            "4": [
+                5
+            ]
+        }
+    },
+    {
+        "source": "options:cron",
+        "serialized": "a:8:{i:1792497866;a:3:{s:32:\"recovery_mode_clean_expired_keys\";a:1:{s:32:\"40cd750bba9870f18aada2478b24840a\";a:3:{s:8:\"schedule\";s:5:\"daily\";s:4:\"args\";a:0:{}s:8:\"interval\";i:86400;}}s:34:\"wp_privacy_delete_old_export_files\";a:1:{s:32:\"40cd750bba9870f18aada2478b24840a\";a:3:{s:8:\"schedule\";s:6:\"hourly\";s:4:\"args\";a:0:{}s:8:\"interval\";i:3600;}}s:41:\"wp_privacy_personal_data_cleanup_requests\";a:1:{s:32:\"40cd750bba9870f18aada2478b24840a\";a:3:{s:8:\"schedule\";s:5:\"daily\";s:4:\"args\";a:0:{}s:8:\"interval\";i:86400;}}}i:1792497870;a:1:{s:8:\"do_pings\";a:1:{s:32:\"40cd750bba9870f18aada2478b24840a\";a:2:{s:8:\"schedule\";b:0;s:4:\"args\";a:0:{}}}}i:1792501451;a:1:{s:16:\"wp_version_check\";a:1:{s:32:\"40cd750bba9870f18aada2478b24840a\";a:3:{s:8:\"schedule\";s:10:\"twicedaily\";s:4:\"args\";a:0:{}s:8:\"interval\";i:43200;}}}i:1792503251;a:1:{s:17:\"wp_update_plugins\";a:1:{s:32:\"40cd750bba9870f18aada2478b24840a\";a:3:{s:8:\"schedule\";s:10:\"twicedaily\";s:4:\"args\";a:0:{}s:8:\"interval\";i:43200;}}}i:1792505051;a:1:{s:16:\"wp_update_themes\";a:1:{s:32:\"40cd750bba9870f18aada2478b24840a\";a:3:{s:8:\"schedule\";s:10:\"twicedaily\";s:4:\"args\";a:0:{}s:8:\"interval\";i:43200;}}}i:1792584266;a:1:{s:30:\"wp_site_health_scheduled_check\";a:1:{s:32:\"40cd750bba9870f18aada2478b24840a\";a:3:{s:8:\"schedule\";s:6:\"weekly\";s:4:\"args\";a:0:{}s:8:\"interval\";i:604800;}}}i:1893445200;a:1:{s:19:\"publish_future_post\";a:1:{s:32:\"29471ca9eebb77f90a32d19440b53ebf\";a:2:{s:8:\"schedule\";b:0;s:4:\"args\";a:1:{i:0;i:270;}}}}s:7:\"version\";i:2;}",
+        "outcome": "ok",
+        "json": {
+            "1792497866": {
+                "recovery_mode_clean_expired_keys": {
+                    "40cd750bba9870f18aada2478b24840a": {
+                        "schedule": "daily",
+                        "args": [],
+                        "interval": 86400
+                    }
+                },
+                "wp_privacy_delete_old_export_files": {
+                    "40cd750bba9870f18aada2478b24840a": {
+                        "schedule": "hourly",
+                        "args": [],
+                        "interval": 3600
+                    }
+                },
+                "wp_privacy_personal_data_cleanup_requests": {
+                    "40cd750bba9870f18aada2478b24840a": {
+                        "schedule": "daily",
+                        "args": [],
+                        "interval": 86400
+                    }
+                }
+            },
+            "1792497870": {
+                "do_pings": {
+                    "40cd750bba9870f18aada2478b24840a": {
+                        "schedule": false,
+                        "args": []
+                    }
+                }
+            },
+            "1792501451": {
+                "wp_version_check": {
+                    "40cd750bba9870f18aada2478b24840a": {
+                        "schedule": "twicedaily",
+                        "args": [],
+                        "interval": 43200
+                    }
+                }
+            },
+            "1792503251": {
+                "wp_update_plugins": {
+                    "40cd750bba9870f18aada2478b24840a": {
+                        "schedule": "twicedaily",
+                        "args": [],
+                        "interval": 43200
+                    }
+                }
+            },
+            "1792505051": {
+                "wp_update_themes": {
+                    "40cd750bba9870f18aada2478b24840a": {
+                        "schedule": "twicedaily",
+                        "args": [],
+                        "interval": 43200
+                    }
+                }
+            },
+            "1792584266": {
+                "wp_site_health_scheduled_check": {
+                    "40cd750bba9870f18aada2478b24840a": {
+                        "schedule": "weekly",
+                        "args": [],
+                        "interval": 604800
+                    }
+                }
+            },
+            "1893445200": {
+                "publish_future_post": {
+                    "29471ca9eebb77f90a32d19440b53ebf": {
+                        "schedule": false,
+                        "args": [
+                            270
+                        ]
+                    }
+                }
+            },
+            "version": 2
+        }
+    },
+    {
+        "source": "options:sidebars_widgets",
+        "serialized": "a:4:{s:19:\"wp_inactive_widgets\";a:0:{}s:9:\"sidebar-1\";a:3:{i:0;s:7:\"block-2\";i:1;s:7:\"block-3\";i:2;s:7:\"block-4\";}s:9:\"sidebar-2\";a:2:{i:0;s:7:\"block-5\";i:1;s:7:\"block-6\";}s:13:\"array_version\";i:3;}",
+        "outcome": "ok",
+        "json": {
+            "wp_inactive_widgets": [],
+            "sidebar-1": [
+                "block-2",
+                "block-3",
+                "block-4"
+            ],
+            "sidebar-2": [
+                "block-5",
+                "block-6"
+            ],
+            "array_version": 3
+        }
+    },
+    {
+        "source": "options:sticky_posts",
+        "serialized": "a:3:{i:0;i:67;i:1;i:134;i:2;i:204;}",
+        "outcome": "ok",
+        "json": [
+            67,
+            134,
+            204
+        ]
+    },
+    {
+        "source": "options:uninstall_plugins",
+        "serialized": "a:0:{}",
+        "outcome": "ok",
+        "json": []
+    },
+    {
+        "source": "options:widget_archives",
+        "serialized": "a:1:{s:12:\"_multiwidget\";i:1;}",
+        "outcome": "ok",
+        "json": {
+            "_multiwidget": 1
+        }
+    },
+    {
+        "source": "options:widget_block",
+        "serialized": "a:6:{i:2;a:1:{s:7:\"content\";s:19:\"<!-- wp:search /-->\";}i:3;a:1:{s:7:\"content\";s:154:\"<!-- wp:group --><div class=\"wp-block-group\"><!-- wp:heading --><h2>Recent Posts</h2><!-- /wp:heading --><!-- wp:latest-posts /--></div><!-- /wp:group -->\";}i:4;a:1:{s:7:\"content\";s:227:\"<!-- wp:group --><div class=\"wp-block-group\"><!-- wp:heading --><h2>Recent Comments</h2><!-- /wp:heading --><!-- wp:latest-comments {\"displayAvatar\":false,\"displayDate\":false,\"displayExcerpt\":false} /--></div><!-- /wp:group -->\";}i:5;a:1:{s:7:\"content\";s:146:\"<!-- wp:group --><div class=\"wp-block-group\"><!-- wp:heading --><h2>Archives</h2><!-- /wp:heading --><!-- wp:archives /--></div><!-- /wp:group -->\";}i:6;a:1:{s:7:\"content\";s:150:\"<!-- wp:group --><div class=\"wp-block-group\"><!-- wp:heading --><h2>Categories</h2><!-- /wp:heading --><!-- wp:categories /--></div><!-- /wp:group -->\";}s:12:\"_multiwidget\";i:1;}",
+        "outcome": "ok",
+        "json": {
+            "2": {
+                "content": "<!-- wp:search /-->"
+            },
+            "3": {
+                "content": "<!-- wp:group --><div class=\"wp-block-group\"><!-- wp:heading --><h2>Recent Posts</h2><!-- /wp:heading --><!-- wp:latest-posts /--></div><!-- /wp:group -->"
+            },
+            "4": {
+                "content": "<!-- wp:group --><div class=\"wp-block-group\"><!-- wp:heading --><h2>Recent Comments</h2><!-- /wp:heading --><!-- wp:latest-comments {\"displayAvatar\":false,\"displayDate\":false,\"displayExcerpt\":false} /--></div><!-- /wp:group -->"
+            },
+            "5": {
+                "content": "<!-- wp:group --><div class=\"wp-block-group\"><!-- wp:heading --><h2>Archives</h2><!-- /wp:heading --><!-- wp:archives /--></div><!-- /wp:group -->"
+            },
+            "6": {
+                "content": "<!-- wp:group --><div class=\"wp-block-group\"><!-- wp:heading --><h2>Categories</h2><!-- /wp:heading --><!-- wp:categories /--></div><!-- /wp:group -->"
+            },
+            "_multiwidget": 1
+        }
+    },
+    {
+        "source": "options:widget_calendar",
+        "serialized": "a:1:{s:12:\"_multiwidget\";i:1;}",
+        "outcome": "ok",
+        "json": {
+            "_multiwidget": 1
+        }
+    },
+    {
+        "source": "options:widget_categories",
+        "serialized": "a:0:{}",
+        "outcome": "ok",
+        "json": []
+    },
+    {
+        "source": "options:widget_custom_html",
+        "serialized": "a:1:{s:12:\"_multiwidget\";i:1;}",
+        "outcome": "ok",
+        "json": {
+            "_multiwidget": 1
+        }
+    },
+    {
+        "source": "options:widget_media_audio",
+        "serialized": "a:1:{s:12:\"_multiwidget\";i:1;}",
+        "outcome": "ok",
+        "json": {
+            "_multiwidget": 1
+        }
+    },
+    {
+        "source": "options:widget_media_gallery",
+        "serialized": "a:1:{s:12:\"_multiwidget\";i:1;}",
+        "outcome": "ok",
+        "json": {
+            "_multiwidget": 1
+        }
+    },
+    {
+        "source": "options:widget_media_image",
+        "serialized": "a:1:{s:12:\"_multiwidget\";i:1;}",
+        "outcome": "ok",
+        "json": {
+            "_multiwidget": 1
+        }
+    },
+    {
+        "source": "options:widget_media_video",
+        "serialized": "a:1:{s:12:\"_multiwidget\";i:1;}",
+        "outcome": "ok",
+        "json": {
+            "_multiwidget": 1
+        }
+    },
+    {
+        "source": "options:widget_meta",
+        "serialized": "a:1:{s:12:\"_multiwidget\";i:1;}",
+        "outcome": "ok",
+        "json": {
+            "_multiwidget": 1
+        }
+    },
+    {
+        "source": "options:widget_nav_menu",
+        "serialized": "a:1:{s:12:\"_multiwidget\";i:1;}",
+        "outcome": "ok",
+        "json": {
+            "_multiwidget": 1
+        }
+    },
+    {
+        "source": "options:widget_pages",
+        "serialized": "a:1:{s:12:\"_multiwidget\";i:1;}",
+        "outcome": "ok",
+        "json": {
+            "_multiwidget": 1
+        }
+    },
+    {
+        "source": "options:widget_recent-comments",
+        "serialized": "a:1:{s:12:\"_multiwidget\";i:1;}",
+        "outcome": "ok",
+        "json": {
+            "_multiwidget": 1
+        }
+    },
+    {
+        "source": "options:widget_recent-posts",
+        "serialized": "a:1:{s:12:\"_multiwidget\";i:1;}",
+        "outcome": "ok",
+        "json": {
+            "_multiwidget": 1
+        }
+    },
+    {
+        "source": "options:widget_rss",
+        "serialized": "a:0:{}",
+        "outcome": "ok",
+        "json": []
+    },
+    {
+        "source": "options:widget_search",
+        "serialized": "a:1:{s:12:\"_multiwidget\";i:1;}",
+        "outcome": "ok",
+        "json": {
+            "_multiwidget": 1
+        }
+    },
+    {
+        "source": "options:widget_tag_cloud",
+        "serialized": "a:1:{s:12:\"_multiwidget\";i:1;}",
+        "outcome": "ok",
+        "json": {
+            "_multiwidget": 1
+        }
+    },
+    {
+        "source": "options:widget_text",
+        "serialized": "a:0:{}",
+        "outcome": "ok",
+        "json": []
+    },
+    {
+        "source": "options:wp_force_deactivated_plugins",
+        "serialized": "a:0:{}",
+        "outcome": "ok",
+        "json": []
+    },
+    {
+        "source": "options:wpfx_user_roles",
+        "serialized": "a:5:{s:13:\"administrator\";a:2:{s:4:\"name\";s:13:\"Administrator\";s:12:\"capabilities\";a:61:{s:13:\"switch_themes\";b:1;s:11:\"edit_themes\";b:1;s:16:\"activate_plugins\";b:1;s:12:\"edit_plugins\";b:1;s:10:\"edit_users\";b:1;s:10:\"edit_files\";b:1;s:14:\"manage_options\";b:1;s:17:\"moderate_comments\";b:1;s:17:\"manage_categories\";b:1;s:12:\"manage_links\";b:1;s:12:\"upload_files\";b:1;s:6:\"import\";b:1;s:15:\"unfiltered_html\";b:1;s:10:\"edit_posts\";b:1;s:17:\"edit_others_posts\";b:1;s:20:\"edit_published_posts\";b:1;s:13:\"publish_posts\";b:1;s:10:\"edit_pages\";b:1;s:4:\"read\";b:1;s:8:\"level_10\";b:1;s:7:\"level_9\";b:1;s:7:\"level_8\";b:1;s:7:\"level_7\";b:1;s:7:\"level_6\";b:1;s:7:\"level_5\";b:1;s:7:\"level_4\";b:1;s:7:\"level_3\";b:1;s:7:\"level_2\";b:1;s:7:\"level_1\";b:1;s:7:\"level_0\";b:1;s:17:\"edit_others_pages\";b:1;s:20:\"edit_published_pages\";b:1;s:13:\"publish_pages\";b:1;s:12:\"delete_pages\";b:1;s:19:\"delete_others_pages\";b:1;s:22:\"delete_published_pages\";b:1;s:12:\"delete_posts\";b:1;s:19:\"delete_others_posts\";b:1;s:22:\"delete_published_posts\";b:1;s:20:\"delete_private_posts\";b:1;s:18:\"edit_private_posts\";b:1;s:18:\"read_private_posts\";b:1;s:20:\"delete_private_pages\";b:1;s:18:\"edit_private_pages\";b:1;s:18:\"read_private_pages\";b:1;s:12:\"delete_users\";b:1;s:12:\"create_users\";b:1;s:17:\"unfiltered_upload\";b:1;s:14:\"edit_dashboard\";b:1;s:14:\"update_plugins\";b:1;s:14:\"delete_plugins\";b:1;s:15:\"install_plugins\";b:1;s:13:\"update_themes\";b:1;s:14:\"install_themes\";b:1;s:11:\"update_core\";b:1;s:10:\"list_users\";b:1;s:12:\"remove_users\";b:1;s:13:\"promote_users\";b:1;s:18:\"edit_theme_options\";b:1;s:13:\"delete_themes\";b:1;s:6:\"export\";b:1;}}s:6:\"editor\";a:2:{s:4:\"name\";s:6:\"Editor\";s:12:\"capabilities\";a:34:{s:17:\"moderate_comments\";b:1;s:17:\"manage_categories\";b:1;s:12:\"manage_links\";b:1;s:12:\"upload_files\";b:1;s:15:\"unfiltered_html\";b:1;s:10:\"edit_posts\";b:1;s:17:\"edit_others_posts\";b:1;s:20:\"edit_published_posts\";b:1;s:13:\"publish_posts\";b:1;s:10:\"edit_pages\";b:1;s:4:\"read\";b:1;s:7:\"level_7\";b:1;s:7:\"level_6\";b:1;s:7:\"level_5\";b:1;s:7:\"level_4\";b:1;s:7:\"level_3\";b:1;s:7:\"level_2\";b:1;s:7:\"level_1\";b:1;s:7:\"level_0\";b:1;s:17:\"edit_others_pages\";b:1;s:20:\"edit_published_pages\";b:1;s:13:\"publish_pages\";b:1;s:12:\"delete_pages\";b:1;s:19:\"delete_others_pages\";b:1;s:22:\"delete_published_pages\";b:1;s:12:\"delete_posts\";b:1;s:19:\"delete_others_posts\";b:1;s:22:\"delete_published_posts\";b:1;s:20:\"delete_private_posts\";b:1;s:18:\"edit_private_posts\";b:1;s:18:\"read_private_posts\";b:1;s:20:\"delete_private_pages\";b:1;s:18:\"edit_private_pages\";b:1;s:18:\"read_private_pages\";b:1;}}s:6:\"author\";a:2:{s:4:\"name\";s:6:\"Author\";s:12:\"capabilities\";a:10:{s:12:\"upload_files\";b:1;s:10:\"edit_posts\";b:1;s:20:\"edit_published_posts\";b:1;s:13:\"publish_posts\";b:1;s:4:\"read\";b:1;s:7:\"level_2\";b:1;s:7:\"level_1\";b:1;s:7:\"level_0\";b:1;s:12:\"delete_posts\";b:1;s:22:\"delete_published_posts\";b:1;}}s:11:\"contributor\";a:2:{s:4:\"name\";s:11:\"Contributor\";s:12:\"capabilities\";a:5:{s:10:\"edit_posts\";b:1;s:4:\"read\";b:1;s:7:\"level_1\";b:1;s:7:\"level_0\";b:1;s:12:\"delete_posts\";b:1;}}s:10:\"subscriber\";a:2:{s:4:\"name\";s:10:\"Subscriber\";s:12:\"capabilities\";a:2:{s:4:\"read\";b:1;s:7:\"level_0\";b:1;}}}",
+        "outcome": "ok",
+        "json": {
+            "administrator": {
+                "name": "Administrator",
+                "capabilities": {
+                    "switch_themes": true,
+                    "edit_themes": true,
+                    "activate_plugins": true,
+                    "edit_plugins": true,
+                    "edit_users": true,
+                    "edit_files": true,
+                    "manage_options": true,
+                    "moderate_comments": true,
+                    "manage_categories": true,
+                    "manage_links": true,
+                    "upload_files": true,
+                    "import": true,
+                    "unfiltered_html": true,
+                    "edit_posts": true,
+                    "edit_others_posts": true,
+                    "edit_published_posts": true,
+                    "publish_posts": true,
+                    "edit_pages": true,
+                    "read": true,
+                    "level_10": true,
+                    "level_9": true,
+                    "level_8": true,
+                    "level_7": true,
+                    "level_6": true,
+                    "level_5": true,
+                    "level_4": true,
+                    "level_3": true,
+                    "level_2": true,
+                    "level_1": true,
+                    "level_0": true,
+                    "edit_others_pages": true,
+                    "edit_published_pages": true,
+                    "publish_pages": true,
+                    "delete_pages": true,
+                    "delete_others_pages": true,
+                    "delete_published_pages": true,
+                    "delete_posts": true,
+                    "delete_others_posts": true,
+                    "delete_published_posts": true,
+                    "delete_private_posts": true,
+                    "edit_private_posts": true,
+                    "read_private_posts": true,
+                    "delete_private_pages": true,
+                    "edit_private_pages": true,
+                    "read_private_pages": true,
+                    "delete_users": true,
+                    "create_users": true,
+                    "unfiltered_upload": true,
+                    "edit_dashboard": true,
+                    "update_plugins": true,
+                    "delete_plugins": true,
+                    "install_plugins": true,
+                    "update_themes": true,
+                    "install_themes": true,
+                    "update_core": true,
+                    "list_users": true,
+                    "remove_users": true,
+                    "promote_users": true,
+                    "edit_theme_options": true,
+                    "delete_themes": true,
+                    "export": true
+                }
+            },
+            "editor": {
+                "name": "Editor",
+                "capabilities": {
+                    "moderate_comments": true,
+                    "manage_categories": true,
+                    "manage_links": true,
+                    "upload_files": true,
+                    "unfiltered_html": true,
+                    "edit_posts": true,
+                    "edit_others_posts": true,
+                    "edit_published_posts": true,
+                    "publish_posts": true,
+                    "edit_pages": true,
+                    "read": true,
+                    "level_7": true,
+                    "level_6": true,
+                    "level_5": true,
+                    "level_4": true,
+                    "level_3": true,
+                    "level_2": true,
+                    "level_1": true,
+                    "level_0": true,
+                    "edit_others_pages": true,
+                    "edit_published_pages": true,
+                    "publish_pages": true,
+                    "delete_pages": true,
+                    "delete_others_pages": true,
+                    "delete_published_pages": true,
+                    "delete_posts": true,
+                    "delete_others_posts": true,
+                    "delete_published_posts": true,
+                    "delete_private_posts": true,
+                    "edit_private_posts": true,
+                    "read_private_posts": true,
+                    "delete_private_pages": true,
+                    "edit_private_pages": true,
+                    "read_private_pages": true
+                }
+            },
+            "author": {
+                "name": "Author",
+                "capabilities": {
+                    "upload_files": true,
+                    "edit_posts": true,
+                    "edit_published_posts": true,
+                    "publish_posts": true,
+                    "read": true,
+                    "level_2": true,
+                    "level_1": true,
+                    "level_0": true,
+                    "delete_posts": true,
+                    "delete_published_posts": true
+                }
+            },
+            "contributor": {
+                "name": "Contributor",
+                "capabilities": {
+                    "edit_posts": true,
+                    "read": true,
+                    "level_1": true,
+                    "level_0": true,
+                    "delete_posts": true
+                }
+            },
+            "subscriber": {
+                "name": "Subscriber",
+                "capabilities": {
+                    "read": true,
+                    "level_0": true
+                }
+            }
+        }
+    },
+    {
+        "source": "postmeta:_wp_attachment_metadata#4",
+        "serialized": "a:7:{s:5:\"width\";i:2560;s:6:\"height\";i:394;s:4:\"file\";s:26:\"2019/03/harbour-scaled.jpg\";s:8:\"filesize\";i:24326;s:5:\"sizes\";a:6:{s:6:\"medium\";a:5:{s:4:\"file\";s:18:\"harbour-300x46.jpg\";s:5:\"width\";i:300;s:6:\"height\";i:46;s:9:\"mime-type\";s:10:\"image/jpeg\";s:8:\"filesize\";i:1414;}s:5:\"large\";a:5:{s:4:\"file\";s:20:\"harbour-1024x158.jpg\";s:5:\"width\";i:1024;s:6:\"height\";i:158;s:9:\"mime-type\";s:10:\"image/jpeg\";s:8:\"filesize\";i:5641;}s:9:\"thumbnail\";a:5:{s:4:\"file\";s:19:\"harbour-150x150.jpg\";s:5:\"width\";i:150;s:6:\"height\";i:150;s:9:\"mime-type\";s:10:\"image/jpeg\";s:8:\"filesize\";i:1519;}s:12:\"medium_large\";a:5:{s:4:\"file\";s:19:\"harbour-768x118.jpg\";s:5:\"width\";i:768;s:6:\"height\";i:118;s:9:\"mime-type\";s:10:\"image/jpeg\";s:8:\"filesize\";i:4301;}s:9:\"1536x1536\";a:5:{s:4:\"file\";s:20:\"harbour-1536x236.jpg\";s:5:\"width\";i:1536;s:6:\"height\";i:236;s:9:\"mime-type\";s:10:\"image/jpeg\";s:8:\"filesize\";i:10397;}s:9:\"2048x2048\";a:5:{s:4:\"file\";s:20:\"harbour-2048x315.jpg\";s:5:\"width\";i:2048;s:6:\"height\";i:315;s:9:\"mime-type\";s:10:\"image/jpeg\";s:8:\"filesize\";i:15888;}}s:10:\"image_meta\";a:13:{s:8:\"aperture\";s:1:\"0\";s:6:\"credit\";s:0:\"\";s:6:\"camera\";s:0:\"\";s:7:\"caption\";s:0:\"\";s:17:\"created_timestamp\";s:1:\"0\";s:9:\"copyright\";s:0:\"\";s:12:\"focal_length\";s:1:\"0\";s:3:\"iso\";s:1:\"0\";s:13:\"shutter_speed\";s:1:\"0\";s:5:\"title\";s:0:\"\";s:11:\"orientation\";s:1:\"0\";s:8:\"keywords\";a:0:{}s:3:\"alt\";s:0:\"\";}s:14:\"original_image\";s:11:\"harbour.jpg\";}",
+        "outcome": "ok",
+        "json": {
+            "width": 2560,
+            "height": 394,
+            "file": "2019/03/harbour-scaled.jpg",
+            "filesize": 24326,
+            "sizes": {
+                "medium": {
+                    "file": "harbour-300x46.jpg",
+                    "width": 300,
+                    "height": 46,
+                    "mime-type": "image/jpeg",
+                    "filesize": 1414
+                },
+                "large": {
+                    "file": "harbour-1024x158.jpg",
+                    "width": 1024,
+                    "height": 158,
+                    "mime-type": "image/jpeg",
+                    "filesize": 5641
+                },
+                "thumbnail": {
+                    "file": "harbour-150x150.jpg",
+                    "width": 150,
+                    "height": 150,
+                    "mime-type": "image/jpeg",
+                    "filesize": 1519
+                },
+                "medium_large": {
+                    "file": "harbour-768x118.jpg",
+                    "width": 768,
+                    "height": 118,
+                    "mime-type": "image/jpeg",
+                    "filesize": 4301
+                },
+                "1536x1536": {
+                    "file": "harbour-1536x236.jpg",
+                    "width": 1536,
+                    "height": 236,
+                    "mime-type": "image/jpeg",
+                    "filesize": 10397
+                },
+                "2048x2048": {
+                    "file": "harbour-2048x315.jpg",
+                    "width": 2048,
+                    "height": 315,
+                    "mime-type": "image/jpeg",
+                    "filesize": 15888
+                }
+            },
+            "image_meta": {
+                "aperture": "0",
+                "credit": "",
+                "camera": "",
+                "caption": "",
+                "created_timestamp": "0",
+                "copyright": "",
+                "focal_length": "0",
+                "iso": "0",
+                "shutter_speed": "0",
+                "title": "",
+                "orientation": "0",
+                "keywords": [],
+                "alt": ""
+            },
+            "original_image": "harbour.jpg"
+        }
+    },
+    {
+        "source": "postmeta:_wp_attachment_metadata#5",
+        "serialized": "a:7:{s:5:\"width\";i:2560;s:6:\"height\";i:853;s:4:\"file\";s:26:\"2021/07/skyline-scaled.jpg\";s:8:\"filesize\";i:53084;s:5:\"sizes\";a:6:{s:6:\"medium\";a:5:{s:4:\"file\";s:19:\"skyline-300x100.jpg\";s:5:\"width\";i:300;s:6:\"height\";i:100;s:9:\"mime-type\";s:10:\"image/jpeg\";s:8:\"filesize\";i:2275;}s:5:\"large\";a:5:{s:4:\"file\";s:20:\"skyline-1024x341.jpg\";s:5:\"width\";i:1024;s:6:\"height\";i:341;s:9:\"mime-type\";s:10:\"image/jpeg\";s:8:\"filesize\";i:13296;}s:9:\"thumbnail\";a:5:{s:4:\"file\";s:19:\"skyline-150x150.jpg\";s:5:\"width\";i:150;s:6:\"height\";i:150;s:9:\"mime-type\";s:10:\"image/jpeg\";s:8:\"filesize\";i:1822;}s:12:\"medium_large\";a:5:{s:4:\"file\";s:19:\"skyline-768x256.jpg\";s:5:\"width\";i:768;s:6:\"height\";i:256;s:9:\"mime-type\";s:10:\"image/jpeg\";s:8:\"filesize\";i:8681;}s:9:\"1536x1536\";a:5:{s:4:\"file\";s:20:\"skyline-1536x512.jpg\";s:5:\"width\";i:1536;s:6:\"height\";i:512;s:9:\"mime-type\";s:10:\"image/jpeg\";s:8:\"filesize\";i:23616;}s:9:\"2048x2048\";a:5:{s:4:\"file\";s:20:\"skyline-2048x683.jpg\";s:5:\"width\";i:2048;s:6:\"height\";i:683;s:9:\"mime-type\";s:10:\"image/jpeg\";s:8:\"filesize\";i:37801;}}s:10:\"image_meta\";a:13:{s:8:\"aperture\";s:1:\"0\";s:6:\"credit\";s:0:\"\";s:6:\"camera\";s:0:\"\";s:7:\"caption\";s:0:\"\";s:17:\"created_timestamp\";s:1:\"0\";s:9:\"copyright\";s:0:\"\";s:12:\"focal_length\";s:1:\"0\";s:3:\"iso\";s:1:\"0\";s:13:\"shutter_speed\";s:1:\"0\";s:5:\"title\";s:0:\"\";s:11:\"orientation\";s:1:\"0\";s:8:\"keywords\";a:0:{}s:3:\"alt\";s:0:\"\";}s:14:\"original_image\";s:11:\"skyline.jpg\";}",
+        "outcome": "ok",
+        "json": {
+            "width": 2560,
+            "height": 853,
+            "file": "2021/07/skyline-scaled.jpg",
+            "filesize": 53084,
+            "sizes": {
+                "medium": {
+                    "file": "skyline-300x100.jpg",
+                    "width": 300,
+                    "height": 100,
+                    "mime-type": "image/jpeg",
+                    "filesize": 2275
+                },
+                "large": {
+                    "file": "skyline-1024x341.jpg",
+                    "width": 1024,
+                    "height": 341,
+                    "mime-type": "image/jpeg",
+                    "filesize": 13296
+                },
+                "thumbnail": {
+                    "file": "skyline-150x150.jpg",
+                    "width": 150,
+                    "height": 150,
+                    "mime-type": "image/jpeg",
+                    "filesize": 1822
+                },
+                "medium_large": {
+                    "file": "skyline-768x256.jpg",
+                    "width": 768,
+                    "height": 256,
+                    "mime-type": "image/jpeg",
+                    "filesize": 8681
+                },
+                "1536x1536": {
+                    "file": "skyline-1536x512.jpg",
+                    "width": 1536,
+                    "height": 512,
+                    "mime-type": "image/jpeg",
+                    "filesize": 23616
+                },
+                "2048x2048": {
+                    "file": "skyline-2048x683.jpg",
+                    "width": 2048,
+                    "height": 683,
+                    "mime-type": "image/jpeg",
+                    "filesize": 37801
+                }
+            },
+            "image_meta": {
+                "aperture": "0",
+                "credit": "",
+                "camera": "",
+                "caption": "",
+                "created_timestamp": "0",
+                "copyright": "",
+                "focal_length": "0",
+                "iso": "0",
+                "shutter_speed": "0",
+                "title": "",
+                "orientation": "0",
+                "keywords": [],
+                "alt": ""
+            },
+            "original_image": "skyline.jpg"
+        }
+    },
+    {
+        "source": "postmeta:_wp_attachment_metadata#6",
+        "serialized": "a:6:{s:5:\"width\";i:640;s:6:\"height\";i:480;s:4:\"file\";s:18:\"2019/06/ferris.jpg\";s:8:\"filesize\";i:5613;s:5:\"sizes\";a:2:{s:6:\"medium\";a:5:{s:4:\"file\";s:18:\"ferris-300x225.jpg\";s:5:\"width\";i:300;s:6:\"height\";i:225;s:9:\"mime-type\";s:10:\"image/jpeg\";s:8:\"filesize\";i:2801;}s:9:\"thumbnail\";a:5:{s:4:\"file\";s:18:\"ferris-150x150.jpg\";s:5:\"width\";i:150;s:6:\"height\";i:150;s:9:\"mime-type\";s:10:\"image/jpeg\";s:8:\"filesize\";i:1584;}}s:10:\"image_meta\";a:13:{s:8:\"aperture\";s:1:\"0\";s:6:\"credit\";s:0:\"\";s:6:\"camera\";s:0:\"\";s:7:\"caption\";s:0:\"\";s:17:\"created_timestamp\";s:1:\"0\";s:9:\"copyright\";s:0:\"\";s:12:\"focal_length\";s:1:\"0\";s:3:\"iso\";s:1:\"0\";s:13:\"shutter_speed\";s:1:\"0\";s:5:\"title\";s:0:\"\";s:11:\"orientation\";s:1:\"0\";s:8:\"keywords\";a:0:{}s:3:\"alt\";s:0:\"\";}}",
+        "outcome": "ok",
+        "json": {
+            "width": 640,
+            "height": 480,
+            "file": "2019/06/ferris.jpg",
+            "filesize": 5613,
+            "sizes": {
+                "medium": {
+                    "file": "ferris-300x225.jpg",
+                    "width": 300,
+                    "height": 225,
+                    "mime-type": "image/jpeg",
+                    "filesize": 2801
+                },
+                "thumbnail": {
+                    "file": "ferris-150x150.jpg",
+                    "width": 150,
+                    "height": 150,
+                    "mime-type": "image/jpeg",
+                    "filesize": 1584
+                }
+            },
+            "image_meta": {
+                "aperture": "0",
+                "credit": "",
+                "camera": "",
+                "caption": "",
+                "created_timestamp": "0",
+                "copyright": "",
+                "focal_length": "0",
+                "iso": "0",
+                "shutter_speed": "0",
+                "title": "",
+                "orientation": "0",
+                "keywords": [],
+                "alt": ""
+            }
+        }
+    },
+    {
+        "source": "postmeta:_wp_attachment_metadata#7",
+        "serialized": "a:6:{s:5:\"width\";i:800;s:6:\"height\";i:600;s:4:\"file\";s:18:\"2020/02/office.jpg\";s:8:\"filesize\";i:8667;s:5:\"sizes\";a:3:{s:6:\"medium\";a:5:{s:4:\"file\";s:18:\"office-300x225.jpg\";s:5:\"width\";i:300;s:6:\"height\";i:225;s:9:\"mime-type\";s:10:\"image/jpeg\";s:8:\"filesize\";i:3282;}s:9:\"thumbnail\";a:5:{s:4:\"file\";s:18:\"office-150x150.jpg\";s:5:\"width\";i:150;s:6:\"height\";i:150;s:9:\"mime-type\";s:10:\"image/jpeg\";s:8:\"filesize\";i:1738;}s:12:\"medium_large\";a:5:{s:4:\"file\";s:18:\"office-768x576.jpg\";s:5:\"width\";i:768;s:6:\"height\";i:576;s:9:\"mime-type\";s:10:\"image/jpeg\";s:8:\"filesize\";i:11314;}}s:10:\"image_meta\";a:13:{s:8:\"aperture\";s:1:\"0\";s:6:\"credit\";s:0:\"\";s:6:\"camera\";s:0:\"\";s:7:\"caption\";s:0:\"\";s:17:\"created_timestamp\";s:1:\"0\";s:9:\"copyright\";s:0:\"\";s:12:\"focal_length\";s:1:\"0\";s:3:\"iso\";s:1:\"0\";s:13:\"shutter_speed\";s:1:\"0\";s:5:\"title\";s:0:\"\";s:11:\"orientation\";s:1:\"0\";s:8:\"keywords\";a:0:{}s:3:\"alt\";s:0:\"\";}}",
+        "outcome": "ok",
+        "json": {
+            "width": 800,
+            "height": 600,
+            "file": "2020/02/office.jpg",
+            "filesize": 8667,
+            "sizes": {
+                "medium": {
+                    "file": "office-300x225.jpg",
+                    "width": 300,
+                    "height": 225,
+                    "mime-type": "image/jpeg",
+                    "filesize": 3282
+                },
+                "thumbnail": {
+                    "file": "office-150x150.jpg",
+                    "width": 150,
+                    "height": 150,
+                    "mime-type": "image/jpeg",
+                    "filesize": 1738
+                },
+                "medium_large": {
+                    "file": "office-768x576.jpg",
+                    "width": 768,
+                    "height": 576,
+                    "mime-type": "image/jpeg",
+                    "filesize": 11314
+                }
+            },
+            "image_meta": {
+                "aperture": "0",
+                "credit": "",
+                "camera": "",
+                "caption": "",
+                "created_timestamp": "0",
+                "copyright": "",
+                "focal_length": "0",
+                "iso": "0",
+                "shutter_speed": "0",
+                "title": "",
+                "orientation": "0",
+                "keywords": [],
+                "alt": ""
+            }
+        }
+    },
+    {
+        "source": "postmeta:_wp_attachment_metadata#8",
+        "serialized": "a:6:{s:5:\"width\";i:480;s:6:\"height\";i:320;s:4:\"file\";s:17:\"2020/11/chart.jpg\";s:8:\"filesize\";i:3278;s:5:\"sizes\";a:2:{s:6:\"medium\";a:5:{s:4:\"file\";s:17:\"chart-300x200.jpg\";s:5:\"width\";i:300;s:6:\"height\";i:200;s:9:\"mime-type\";s:10:\"image/jpeg\";s:8:\"filesize\";i:2360;}s:9:\"thumbnail\";a:5:{s:4:\"file\";s:17:\"chart-150x150.jpg\";s:5:\"width\";i:150;s:6:\"height\";i:150;s:9:\"mime-type\";s:10:\"image/jpeg\";s:8:\"filesize\";i:1401;}}s:10:\"image_meta\";a:13:{s:8:\"aperture\";s:1:\"0\";s:6:\"credit\";s:0:\"\";s:6:\"camera\";s:0:\"\";s:7:\"caption\";s:0:\"\";s:17:\"created_timestamp\";s:1:\"0\";s:9:\"copyright\";s:0:\"\";s:12:\"focal_length\";s:1:\"0\";s:3:\"iso\";s:1:\"0\";s:13:\"shutter_speed\";s:1:\"0\";s:5:\"title\";s:0:\"\";s:11:\"orientation\";s:1:\"0\";s:8:\"keywords\";a:0:{}s:3:\"alt\";s:0:\"\";}}",
+        "outcome": "ok",
+        "json": {
+            "width": 480,
+            "height": 320,
+            "file": "2020/11/chart.jpg",
+            "filesize": 3278,
+            "sizes": {
+                "medium": {
+                    "file": "chart-300x200.jpg",
+                    "width": 300,
+                    "height": 200,
+                    "mime-type": "image/jpeg",
+                    "filesize": 2360
+                },
+                "thumbnail": {
+                    "file": "chart-150x150.jpg",
+                    "width": 150,
+                    "height": 150,
+                    "mime-type": "image/jpeg",
+                    "filesize": 1401
+                }
+            },
+            "image_meta": {
+                "aperture": "0",
+                "credit": "",
+                "camera": "",
+                "caption": "",
+                "created_timestamp": "0",
+                "copyright": "",
+                "focal_length": "0",
+                "iso": "0",
+                "shutter_speed": "0",
+                "title": "",
+                "orientation": "0",
+                "keywords": [],
+                "alt": ""
+            }
+        }
+    },
+    {
+        "source": "postmeta:_wp_attachment_metadata#9",
+        "serialized": "a:6:{s:5:\"width\";i:300;s:6:\"height\";i:300;s:4:\"file\";s:16:\"2022/01/logo.png\";s:8:\"filesize\";i:960;s:5:\"sizes\";a:1:{s:9:\"thumbnail\";a:5:{s:4:\"file\";s:16:\"logo-150x150.png\";s:5:\"width\";i:150;s:6:\"height\";i:150;s:9:\"mime-type\";s:9:\"image/png\";s:8:\"filesize\";i:506;}}s:10:\"image_meta\";a:13:{s:8:\"aperture\";s:1:\"0\";s:6:\"credit\";s:0:\"\";s:6:\"camera\";s:0:\"\";s:7:\"caption\";s:0:\"\";s:17:\"created_timestamp\";s:1:\"0\";s:9:\"copyright\";s:0:\"\";s:12:\"focal_length\";s:1:\"0\";s:3:\"iso\";s:1:\"0\";s:13:\"shutter_speed\";s:1:\"0\";s:5:\"title\";s:0:\"\";s:11:\"orientation\";s:1:\"0\";s:8:\"keywords\";a:0:{}s:3:\"alt\";s:0:\"\";}}",
+        "outcome": "ok",
+        "json": {
+            "width": 300,
+            "height": 300,
+            "file": "2022/01/logo.png",
+            "filesize": 960,
+            "sizes": {
+                "thumbnail": {
+                    "file": "logo-150x150.png",
+                    "width": 150,
+                    "height": 150,
+                    "mime-type": "image/png",
+                    "filesize": 506
+                }
+            },
+            "image_meta": {
+                "aperture": "0",
+                "credit": "",
+                "camera": "",
+                "caption": "",
+                "created_timestamp": "0",
+                "copyright": "",
+                "focal_length": "0",
+                "iso": "0",
+                "shutter_speed": "0",
+                "title": "",
+                "orientation": "0",
+                "keywords": [],
+                "alt": ""
+            }
+        }
+    },
+    {
+        "source": "postmeta:_wp_attachment_metadata#10",
+        "serialized": "a:6:{s:5:\"width\";i:1200;s:6:\"height\";i:800;s:4:\"file\";s:16:\"2022/05/team.jpg\";s:8:\"filesize\";i:16518;s:5:\"sizes\";a:4:{s:6:\"medium\";a:5:{s:4:\"file\";s:16:\"team-300x200.jpg\";s:5:\"width\";i:300;s:6:\"height\";i:200;s:9:\"mime-type\";s:10:\"image/jpeg\";s:8:\"filesize\";i:3452;}s:5:\"large\";a:5:{s:4:\"file\";s:17:\"team-1024x683.jpg\";s:5:\"width\";i:1024;s:6:\"height\";i:683;s:9:\"mime-type\";s:10:\"image/jpeg\";s:8:\"filesize\";i:17752;}s:9:\"thumbnail\";a:5:{s:4:\"file\";s:16:\"team-150x150.jpg\";s:5:\"width\";i:150;s:6:\"height\";i:150;s:9:\"mime-type\";s:10:\"image/jpeg\";s:8:\"filesize\";i:1787;}s:12:\"medium_large\";a:5:{s:4:\"file\";s:16:\"team-768x512.jpg\";s:5:\"width\";i:768;s:6:\"height\";i:512;s:9:\"mime-type\";s:10:\"image/jpeg\";s:8:\"filesize\";i:11543;}}s:10:\"image_meta\";a:13:{s:8:\"aperture\";s:1:\"0\";s:6:\"credit\";s:0:\"\";s:6:\"camera\";s:0:\"\";s:7:\"caption\";s:0:\"\";s:17:\"created_timestamp\";s:1:\"0\";s:9:\"copyright\";s:0:\"\";s:12:\"focal_length\";s:1:\"0\";s:3:\"iso\";s:1:\"0\";s:13:\"shutter_speed\";s:1:\"0\";s:5:\"title\";s:0:\"\";s:11:\"orientation\";s:1:\"0\";s:8:\"keywords\";a:0:{}s:3:\"alt\";s:0:\"\";}}",
+        "outcome": "ok",
+        "json": {
+            "width": 1200,
+            "height": 800,
+            "file": "2022/05/team.jpg",
+            "filesize": 16518,
+            "sizes": {
+                "medium": {
+                    "file": "team-300x200.jpg",
+                    "width": 300,
+                    "height": 200,
+                    "mime-type": "image/jpeg",
+                    "filesize": 3452
+                },
+                "large": {
+                    "file": "team-1024x683.jpg",
+                    "width": 1024,
+                    "height": 683,
+                    "mime-type": "image/jpeg",
+                    "filesize": 17752
+                },
+                "thumbnail": {
+                    "file": "team-150x150.jpg",
+                    "width": 150,
+                    "height": 150,
+                    "mime-type": "image/jpeg",
+                    "filesize": 1787
+                },
+                "medium_large": {
+                    "file": "team-768x512.jpg",
+                    "width": 768,
+                    "height": 512,
+                    "mime-type": "image/jpeg",
+                    "filesize": 11543
+                }
+            },
+            "image_meta": {
+                "aperture": "0",
+                "credit": "",
+                "camera": "",
+                "caption": "",
+                "created_timestamp": "0",
+                "copyright": "",
+                "focal_length": "0",
+                "iso": "0",
+                "shutter_speed": "0",
+                "title": "",
+                "orientation": "0",
+                "keywords": [],
+                "alt": ""
+            }
+        }
+    },
+    {
+        "source": "postmeta:_wp_attachment_metadata#11",
+        "serialized": "a:6:{s:5:\"width\";i:900;s:6:\"height\";i:600;s:4:\"file\";s:16:\"2023/04/lost.jpg\";s:8:\"filesize\";i:9854;s:5:\"sizes\";a:3:{s:6:\"medium\";a:5:{s:4:\"file\";s:16:\"lost-300x200.jpg\";s:5:\"width\";i:300;s:6:\"height\";i:200;s:9:\"mime-type\";s:10:\"image/jpeg\";s:8:\"filesize\";i:2842;}s:9:\"thumbnail\";a:5:{s:4:\"file\";s:16:\"lost-150x150.jpg\";s:5:\"width\";i:150;s:6:\"height\";i:150;s:9:\"mime-type\";s:10:\"image/jpeg\";s:8:\"filesize\";i:1714;}s:12:\"medium_large\";a:5:{s:4:\"file\";s:16:\"lost-768x512.jpg\";s:5:\"width\";i:768;s:6:\"height\";i:512;s:9:\"mime-type\";s:10:\"image/jpeg\";s:8:\"filesize\";i:9950;}}s:10:\"image_meta\";a:13:{s:8:\"aperture\";s:1:\"0\";s:6:\"credit\";s:0:\"\";s:6:\"camera\";s:0:\"\";s:7:\"caption\";s:0:\"\";s:17:\"created_timestamp\";s:1:\"0\";s:9:\"copyright\";s:0:\"\";s:12:\"focal_length\";s:1:\"0\";s:3:\"iso\";s:1:\"0\";s:13:\"shutter_speed\";s:1:\"0\";s:5:\"title\";s:0:\"\";s:11:\"orientation\";s:1:\"0\";s:8:\"keywords\";a:0:{}s:3:\"alt\";s:0:\"\";}}",
+        "outcome": "ok",
+        "json": {
+            "width": 900,
+            "height": 600,
+            "file": "2023/04/lost.jpg",
+            "filesize": 9854,
+            "sizes": {
+                "medium": {
+                    "file": "lost-300x200.jpg",
+                    "width": 300,
+                    "height": 200,
+                    "mime-type": "image/jpeg",
+                    "filesize": 2842
+                },
+                "thumbnail": {
+                    "file": "lost-150x150.jpg",
+                    "width": 150,
+                    "height": 150,
+                    "mime-type": "image/jpeg",
+                    "filesize": 1714
+                },
+                "medium_large": {
+                    "file": "lost-768x512.jpg",
+                    "width": 768,
+                    "height": 512,
+                    "mime-type": "image/jpeg",
+                    "filesize": 9950
+                }
+            },
+            "image_meta": {
+                "aperture": "0",
+                "credit": "",
+                "camera": "",
+                "caption": "",
+                "created_timestamp": "0",
+                "copyright": "",
+                "focal_length": "0",
+                "iso": "0",
+                "shutter_speed": "0",
+                "title": "",
+                "orientation": "0",
+                "keywords": [],
+                "alt": ""
+            }
+        }
+    },
+    {
+        "source": "postmeta:_wp_attachment_metadata#12",
+        "serialized": "a:6:{s:5:\"width\";i:1600;s:6:\"height\";i:400;s:4:\"file\";s:18:\"2024/08/banner.jpg\";s:8:\"filesize\";i:11192;s:5:\"sizes\";a:5:{s:6:\"medium\";a:5:{s:4:\"file\";s:17:\"banner-300x75.jpg\";s:5:\"width\";i:300;s:6:\"height\";i:75;s:9:\"mime-type\";s:10:\"image/jpeg\";s:8:\"filesize\";i:1789;}s:5:\"large\";a:5:{s:4:\"file\";s:19:\"banner-1024x256.jpg\";s:5:\"width\";i:1024;s:6:\"height\";i:256;s:9:\"mime-type\";s:10:\"image/jpeg\";s:8:\"filesize\";i:7854;}s:9:\"thumbnail\";a:5:{s:4:\"file\";s:18:\"banner-150x150.jpg\";s:5:\"width\";i:150;s:6:\"height\";i:150;s:9:\"mime-type\";s:10:\"image/jpeg\";s:8:\"filesize\";i:1552;}s:12:\"medium_large\";a:5:{s:4:\"file\";s:18:\"banner-768x192.jpg\";s:5:\"width\";i:768;s:6:\"height\";i:192;s:9:\"mime-type\";s:10:\"image/jpeg\";s:8:\"filesize\";i:5308;}s:9:\"1536x1536\";a:5:{s:4:\"file\";s:19:\"banner-1536x384.jpg\";s:5:\"width\";i:1536;s:6:\"height\";i:384;s:9:\"mime-type\";s:10:\"image/jpeg\";s:8:\"filesize\";i:14747;}}s:10:\"image_meta\";a:13:{s:8:\"aperture\";s:1:\"0\";s:6:\"credit\";s:0:\"\";s:6:\"camera\";s:0:\"\";s:7:\"caption\";s:0:\"\";s:17:\"created_timestamp\";s:1:\"0\";s:9:\"copyright\";s:0:\"\";s:12:\"focal_length\";s:1:\"0\";s:3:\"iso\";s:1:\"0\";s:13:\"shutter_speed\";s:1:\"0\";s:5:\"title\";s:0:\"\";s:11:\"orientation\";s:1:\"0\";s:8:\"keywords\";a:0:{}s:3:\"alt\";s:0:\"\";}}",
+        "outcome": "ok",
+        "json": {
+            "width": 1600,
+            "height": 400,
+            "file": "2024/08/banner.jpg",
+            "filesize": 11192,
+            "sizes": {
+                "medium": {
+                    "file": "banner-300x75.jpg",
+                    "width": 300,
+                    "height": 75,
+                    "mime-type": "image/jpeg",
+                    "filesize": 1789
+                },
+                "large": {
+                    "file": "banner-1024x256.jpg",
+                    "width": 1024,
+                    "height": 256,
+                    "mime-type": "image/jpeg",
+                    "filesize": 7854
+                },
+                "thumbnail": {
+                    "file": "banner-150x150.jpg",
+                    "width": 150,
+                    "height": 150,
+                    "mime-type": "image/jpeg",
+                    "filesize": 1552
+                },
+                "medium_large": {
+                    "file": "banner-768x192.jpg",
+                    "width": 768,
+                    "height": 192,
+                    "mime-type": "image/jpeg",
+                    "filesize": 5308
+                },
+                "1536x1536": {
+                    "file": "banner-1536x384.jpg",
+                    "width": 1536,
+                    "height": 384,
+                    "mime-type": "image/jpeg",
+                    "filesize": 14747
+                }
+            },
+            "image_meta": {
+                "aperture": "0",
+                "credit": "",
+                "camera": "",
+                "caption": "",
+                "created_timestamp": "0",
+                "copyright": "",
+                "focal_length": "0",
+                "iso": "0",
+                "shutter_speed": "0",
+                "title": "",
+                "orientation": "0",
+                "keywords": [],
+                "alt": ""
+            }
+        }
+    },
+    {
+        "source": "postmeta:_wp_attachment_metadata#13",
+        "serialized": "a:1:{s:8:\"filesize\";i:193;}",
+        "outcome": "ok",
+        "json": {
+            "filesize": 193
+        }
+    },
+    {
+        "source": "postmeta:_fixture_serialized#76",
+        "serialized": "a:6:{s:5:\"title\";s:14:\"Ünïcode 🦀\";s:1:\"n\";i:3;s:5:\"float\";d:1.5;s:4:\"flag\";b:1;s:4:\"none\";N;s:6:\"nested\";a:2:{i:0;s:1:\"a\";i:1;a:1:{s:1:\"b\";s:1:\"c\";}}}",
+        "outcome": "ok",
+        "json": {
+            "title": "Ünïcode 🦀",
+            "n": 3,
+            "float": 1.5,
+            "flag": true,
+            "none": null,
+            "nested": [
+                "a",
+                {
+                    "b": "c"
+                }
+            ]
+        }
+    },
+    {
+        "source": "postmeta:_fixture_stdclass#76",
+        "serialized": "O:8:\"stdClass\":2:{s:6:\"colour\";s:3:\"red\";s:4:\"size\";i:2;}",
+        "outcome": "ok",
+        "json": {
+            "colour": "red",
+            "size": 2
+        }
+    },
+    {
+        "source": "postmeta:_fixture_double_serialized#76",
+        "serialized": "s:18:\"a:1:{s:1:\"x\";i:1;}\";",
+        "outcome": "ok",
+        "json": "a:1:{s:1:\"x\";i:1;}"
+    },
+    {
+        "source": "postmeta:_fixture_foreign_object#76",
+        "serialized": "O:11:\"Acme_Widget\":1:{s:5:\"title\";s:5:\"Hello\";}",
+        "outcome": "refused"
+    },
+    {
+        "source": "postmeta:_fixture_broken_length#76",
+        "serialized": "a:1:{s:3:\"url\";s:30:\"https://fixture.example.test/x/\";}",
+        "outcome": "malformed"
+    },
+    {
+        "source": "postmeta:_menu_item_classes#274",
+        "serialized": "a:1:{i:0;s:0:\"\";}",
+        "outcome": "ok",
+        "json": [
+            ""
+        ]
+    },
+    {
+        "source": "postmeta:_menu_item_classes#275",
+        "serialized": "a:1:{i:0;s:0:\"\";}",
+        "outcome": "ok",
+        "json": [
+            ""
+        ]
+    },
+    {
+        "source": "postmeta:_menu_item_classes#276",
+        "serialized": "a:1:{i:0;s:0:\"\";}",
+        "outcome": "ok",
+        "json": [
+            ""
+        ]
+    },
+    {
+        "source": "postmeta:_menu_item_classes#277",
+        "serialized": "a:1:{i:0;s:0:\"\";}",
+        "outcome": "ok",
+        "json": [
+            ""
+        ]
+    },
+    {
+        "source": "postmeta:_menu_item_classes#278",
+        "serialized": "a:1:{i:0;s:0:\"\";}",
+        "outcome": "ok",
+        "json": [
+            ""
+        ]
+    },
+    {
+        "source": "postmeta:_menu_item_classes#279",
+        "serialized": "a:1:{i:0;s:0:\"\";}",
+        "outcome": "ok",
+        "json": [
+            ""
+        ]
+    },
+    {
+        "source": "postmeta:_menu_item_classes#280",
+        "serialized": "a:1:{i:0;s:0:\"\";}",
+        "outcome": "ok",
+        "json": [
+            ""
+        ]
+    },
+    {
+        "source": "postmeta:_menu_item_classes#281",
+        "serialized": "a:1:{i:0;s:0:\"\";}",
+        "outcome": "ok",
+        "json": [
+            ""
+        ]
+    },
+    {
+        "source": "postmeta:_menu_item_classes#282",
+        "serialized": "a:1:{i:0;s:0:\"\";}",
+        "outcome": "ok",
+        "json": [
+            ""
+        ]
+    },
+    {
+        "source": "postmeta:_menu_item_classes#283",
+        "serialized": "a:1:{i:0;s:0:\"\";}",
+        "outcome": "ok",
+        "json": [
+            ""
+        ]
+    },
+    {
+        "source": "postmeta:_menu_item_classes#284",
+        "serialized": "a:1:{i:0;s:0:\"\";}",
+        "outcome": "ok",
+        "json": [
+            ""
+        ]
+    },
+    {
+        "source": "postmeta:_menu_item_classes#285",
+        "serialized": "a:1:{i:0;s:0:\"\";}",
+        "outcome": "ok",
+        "json": [
+            ""
+        ]
+    },
+    {
+        "source": "usermeta:wpfx_capabilities#1",
+        "serialized": "a:1:{s:13:\"administrator\";b:1;}",
+        "outcome": "ok",
+        "json": {
+            "administrator": true
+        }
+    },
+    {
+        "source": "usermeta:wpfx_capabilities#2",
+        "serialized": "a:1:{s:6:\"editor\";b:1;}",
+        "outcome": "ok",
+        "json": {
+            "editor": true
+        }
+    },
+    {
+        "source": "usermeta:wpfx_capabilities#3",
+        "serialized": "a:1:{s:6:\"author\";b:1;}",
+        "outcome": "ok",
+        "json": {
+            "author": true
+        }
+    },
+    {
+        "source": "usermeta:wpfx_capabilities#4",
+        "serialized": "a:1:{s:11:\"contributor\";b:1;}",
+        "outcome": "ok",
+        "json": {
+            "contributor": true
+        }
+    },
+    {
+        "source": "usermeta:wpfx_capabilities#5",
+        "serialized": "a:1:{s:10:\"subscriber\";b:1;}",
+        "outcome": "ok",
+        "json": {
+            "subscriber": true
+        }
+    },
+    {
+        "source": "usermeta:wpfx_capabilities#6",
+        "serialized": "a:1:{s:10:\"subscriber\";b:1;}",
+        "outcome": "ok",
+        "json": {
+            "subscriber": true
+        }
+    }
+]

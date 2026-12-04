@@ -1,0 +1,29 @@
+{
+ "type": "doc",
+ "content": [
+  {
+   "type": "heading",
+   "attrs": {
+    "level": 3
+   },
+   "content": [
+    {
+     "type": "text",
+     "text": "Read "
+    },
+    {
+     "type": "text",
+     "text": "this",
+     "marks": [
+      {
+       "type": "link",
+       "attrs": {
+        "href": "/x"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

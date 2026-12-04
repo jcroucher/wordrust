@@ -1,0 +1,46 @@
+{#- schema
+name = "Search results"
+description = "A search form and the matching posts and pages, best match first, with pagination."
+# Reads the search query of the request: the search page only.
+pages = false
+
+[queries.results]
+name = "content.search@1"
+args = { q = { context = "search" }, page = { context = "page_number" }, limit = { setting = "count" } }
+
+[settings]
+heading = { type = "text", label = "Heading", default = "Search", max = 120 }
+count = { type = "range", label = "Results per page", min = 1, max = 50, default = 10 }
+-#}
+{% set results = queries.results %}
+<section class="search-results container" data-cms-id="{{ section.cms_id }}" aria-labelledby="{{ section.id }}-title">
+  <h1 id="{{ section.id }}-title">{% if results.query %}Results for “{{ results.query }}”{% if results.number > 1 %} <small>(page {{ results.number }})</small>{% endif %}{% else %}{{ section.settings.heading }}{% endif %}</h1>
+  <form role="search" aria-label="Search again" action="/search" method="get" class="search-form">
+    <label for="{{ section.id }}-q">Search this site</label>
+    <input id="{{ section.id }}-q" type="search" name="q" value="{{ results.query }}" maxlength="200">
+    <button type="submit">Search</button>
+  </form>
+  {% if results.query %}
+  {% if results["items"] %}
+  <ol>
+    {% for item in results["items"] %}
+    <li>
+      <article>
+        <h2><a href="{{ item.path | url }}">{{ item.title or "(no title)" }}</a></h2>
+        <p class="search-meta"><span>{{ item.type_label }}</span>{% if item.published_at %} · <time datetime="{{ item.published_at }}">{{ item.published_at | date }}</time>{% endif %}</p>
+        {% if item.excerpt %}<p>{{ item.excerpt }}</p>{% endif %}
+      </article>
+    </li>
+    {% endfor %}
+  </ol>
+  {% else %}
+  <p class="empty">Nothing matched your search. Try different or fewer words.</p>
+  {% endif %}
+  {% endif %}
+  {% if results.prev_path or results.next_path %}
+  <nav class="pagination" aria-label="Search results pages">
+    {% if results.prev_path %}<a class="prev" rel="prev" href="{{ results.prev_path | url }}">← Better matches</a>{% endif %}
+    {% if results.next_path %}<a class="next" rel="next" href="{{ results.next_path | url }}">More results →</a>{% endif %}
+  </nav>
+  {% endif %}
+</section>

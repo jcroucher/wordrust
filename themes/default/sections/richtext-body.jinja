@@ -1,0 +1,19 @@
+{#- schema
+name = "Body"
+description = "The item's rich-text body, plus its categories and tags."
+cache = "public"
+
+[settings]
+show_terms = { type = "bool", label = "Show categories and tags", default = true }
+width = { type = "select", label = "Width", options = ["normal", "wide"], default = "normal" }
+-#}
+<div class="prose container{% if section.settings.width == "wide" %} wide{% endif %}" data-cms-id="{{ section.cms_id }}">
+  {{ page.body_html }}
+  {% if section.settings.show_terms and page.terms %}
+  <dl class="entry-terms">
+    {% for group in page.terms %}
+    <div><dt>{{ group.label }}:</dt>{% for t in group["items"] %}<dd><a href="{{ t.path | url }}">{{ t.name }}</a></dd>{% endfor %}</div>
+    {% endfor %}
+  </dl>
+  {% endif %}
+</div>

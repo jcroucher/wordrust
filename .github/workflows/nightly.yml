@@ -1,0 +1,147 @@
+# Nightly jobs (docs/ops/ci.md).
+name: nightly
+
+# Manual only: the schedule was spending Actions minutes every night.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+
+jobs:
+  # E09d-07: `cms upgrade --postgres` from the pinned major (17) to the next
+  # (18): a throwaway 17 cluster seeded with the fixture site, copied into the
+  # 18 service and verified table by table (crates/cms/tests/ops_cli.rs).
+  pg-major-upgrade:
+    name: postgres 17 -> 18 upgrade
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    services:
+      postgres:
+        image: postgres:18-bookworm
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      CMS_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres
+      CMS_TEST_DB: wordrust_test_nightly
+      CMS_TEST_PG_OLD_BIN: /usr/lib/postgresql/17/bin
+      CMS_TEST_REQUIRE_PG_OLD: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+      - name: PostgreSQL 17 server binaries (the old major)
+        run: |
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y --no-install-recommends postgresql-17
+      - run: cargo test -p cms --locked --test ops_cli postgres_major_upgrade -- --nocapture
+
+  # E14-01: rebuild the M5 fixture site from scratch (WordPress 7.1.3, WP-CLI,
+  # MySQL in Docker) and assert every edge case. Catches drift in the pinned
+  # images; the regenerated files are uploaded, not committed.
+  wp-fixture:
+    name: wp fixture regeneration
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: fixtures/wp-site/generate.sh
+      - name: what changed besides salted hashes
+        run: git diff --stat -- fixtures/wp-site
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wp-fixture-site
+          path: |
+            fixtures/wp-site/site.xml
+            fixtures/wp-site/site.sql
+            fixtures/wp-site/users.json
+
+  # E16c-10: the oracle harness's self-test. Hello Dolly and Table of
+  # Contents Plus are recorded three times on fresh WordPress; the normalised
+  # goldens must match each other and the committed ones.
+  oracle-selftest:
+    name: oracle self-test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: tools/oracle/selftest.sh
+
+  # E14-12 / E14-15: the parity crawler on the fixture pair, and the REST
+  # source read from the served fixture. The fixture WordPress is
+  # rebuilt and served in Docker (old); the same export is imported with the
+  # default theme (new, in-process). Fails on a missing URL, a broken link, or
+  # a title, description or H1 mismatch; the per-URL report is uploaded.
+  parity:
+    name: parity crawl and REST source (fixture site)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    services:
+      postgres:
+        image: postgres:17.11-bookworm
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      CMS_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres
+      CMS_TEST_DB: wordrust_test_parity
+      CMS_TEST_PG: host=localhost user=postgres password=postgres
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: postgres
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+      - run: scripts/wp-fixture-live.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: parity-fixture-report
+          path: target/parity-fixture.json
+          if-no-files-found: ignore
+
+  # E14-02 / E14-03: fuzz the WXR parser and the PHP unserializer for 10
+  # minutes each on the fuzz crate's pinned nightly. The unserializer is seeded
+  # with every serialized value in the fixture site. A crash uploads its input.
+  fuzz:
+    name: fuzz (${{ matrix.target }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: wxr
+            seeds: ../../../fixtures/wp-site ../../../fixtures/wp
+          - target: unserialize
+            seeds: ""
+    defaults:
+      run:
+        working-directory: crates/cms-wp/fuzz
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install
+      - run: cargo install cargo-fuzz --locked --version 0.13.2
+      - run: mkdir -p corpus/${{ matrix.target }}
+      # One file per value PHP wrote (none contains a newline).
+      - if: matrix.target == 'unserialize'
+        run: jq -r '.[].serialized' ../../../fixtures/wp-site/serialized.json | split -l 1 - corpus/unserialize/seed-
+      - run: cargo fuzz run ${{ matrix.target }} corpus/${{ matrix.target }} ${{ matrix.seeds }} -- -dict=${{ matrix.target }}.dict -max_total_time=600 -max_len=1048576
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fuzz-${{ matrix.target }}-crash
+          path: crates/cms-wp/fuzz/artifacts/

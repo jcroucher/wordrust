@@ -1,0 +1,33 @@
+wordrust
+Copyright 2026 the wordrust contributors
+
+wordrust is licensed under the Apache License, Version 2.0 (see LICENSE),
+except for the parts listed below, which keep their own licences. Each one
+has its licence text next to it.
+
+crates/cms-wp/
+  GPL-2.0-or-later (crates/cms-wp/COPYING). Contains ports of WordPress code
+  (wpautop(), WP_Block_Parser, the shortcode regex, wp_check_password()).
+  WordPress is Copyright 2011-2026 by the contributors, GPL-2.0-or-later,
+  https://wordpress.org/about/license/
+  The `cms` binary links this crate. A distributed `cms` binary is therefore
+  a combined work available under GPL-3.0 (Apache-2.0 is compatible with
+  GPLv3; cms-wp is "or later"). Running wordrust carries no obligation.
+
+fixtures/themes/twentytwentyfive/
+  The WordPress Twenty Twenty-Five theme, a test fixture.
+  GPL-2.0-or-later (COPYING; notices in readme.txt).
+  Fonts: Manrope and Fira Code, SIL Open Font License 1.1
+  (assets/fonts/*/OFL.txt).
+
+examples/modules/toc-plus/, examples/modules/press-titles/
+  Example modules converted from WordPress plugins.
+  GPL-2.0-or-later (COPYING in each).
+
+fixtures/
+  Other WordPress, WooCommerce and plugin fixtures are generated test data.
+  The real plugins they are built from are downloaded at fixture-build time
+  and are not part of this repository.
+
+WordPress and WooCommerce are trademarks of their respective owners.
+wordrust is not affiliated with or endorsed by them.

@@ -1,0 +1,14 @@
+---
+source: crates/cms-core/src/email/templates.rs
+expression: "format!(\"Subject: {}\\n\\n{}\\n---- html ----\\n{}\", r.subject, r.text,\nr.html.unwrap())"
+---
+Subject: New message from Ada
+
+Hello.
+---- html ----
+<!doctype html>
+<html lang="en">
+<body style="font-family: system-ui, sans-serif; line-height: 1.5; color: #1a1a1a;">
+<div style="white-space: pre-wrap;">Hello.</div>
+</body>
+</html>

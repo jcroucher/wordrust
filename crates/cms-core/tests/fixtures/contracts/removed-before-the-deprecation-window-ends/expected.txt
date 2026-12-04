@@ -1,0 +1,2 @@
+BREAKING  events.upcoming@1: deprecated since core 0.6; it can be removed from core 0.8 (this is core 0.7.3)
+result: breaking

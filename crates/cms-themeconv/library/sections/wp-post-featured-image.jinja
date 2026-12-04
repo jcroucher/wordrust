@@ -1,0 +1,14 @@
+{#- schema
+name = "Featured image"
+description = "The post's or page's featured image, when it has one."
+cache = "public"
+pages = false
+
+[settings]
+aspect = { type = "select", label = "Shape", options = ["auto", "3-2", "16-9", "1-1"], default = "auto" }
+-#}
+<div class="wp-post-featured-image" data-cms-id="{{ section.cms_id }}">
+{%- if page.featured_image -%}
+<figure class="t-image{% if section.settings.aspect != "auto" %} t-aspect-{{ section.settings.aspect }}{% endif %}">{{ picture(page.featured_image, sizes="(min-width: 72rem) 70rem, 100vw", loading="eager", fetchpriority="high") }}</figure>
+{%- endif -%}
+</div>

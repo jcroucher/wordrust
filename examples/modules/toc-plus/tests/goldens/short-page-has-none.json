@@ -1,0 +1,27 @@
+{
+  "as": "anonymous",
+  "cron": {
+    "scheduled": [],
+    "unscheduled": []
+  },
+  "db": {},
+  "egress": [],
+  "http": {
+    "body": [],
+    "headers": {
+      "content-type": "text/html; charset=UTF-8"
+    },
+    "select": "#toc_container",
+    "status": 200
+  },
+  "id": "short-page-has-none",
+  "mail": [],
+  "record": [
+    "http"
+  ],
+  "request": {
+    "method": "GET",
+    "path": "/short-page/"
+  },
+  "select": "#toc_container"
+}

@@ -1,0 +1,24 @@
+---
+source: crates/cms-core/src/email/templates.rs
+expression: "format!(\"Subject: {}\\n\\n{}\\n---- html ----\\n{}\", r.subject, r.text,\nr.html.unwrap())"
+---
+Subject: Confirm your email address for Example Site
+
+Hello,
+
+Someone signed up to Example Site with this email address. To confirm
+it, open this link within 24 hours:
+
+https://example.com/admin/verify-email?token=t
+
+If you didn't sign up, ignore this email and the account won't be activated.
+---- html ----
+<!doctype html>
+<html lang="en">
+<body style="font-family: system-ui, sans-serif; line-height: 1.5; color: #1a1a1a;">
+  <p>Hello,</p>
+  <p>Someone signed up to Example Site with this email address. To confirm it, use this link within 24 hours:</p>
+  <p><a href="https:&#x2f;&#x2f;example.com&#x2f;admin&#x2f;verify-email?token=t">Confirm my email address</a></p>
+  <p>If you didn't sign up, ignore this email and the account won't be activated.</p>
+</body>
+</html>

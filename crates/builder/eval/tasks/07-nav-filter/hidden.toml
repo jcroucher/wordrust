@@ -1,0 +1,10 @@
+# Hidden from the agent; added to the module with the filter for the `hidden` check.
+
+[[scenario]]
+name = "eval: the navigation gains one Events link, after the others"
+
+[[scenario.steps]]
+filter = { contract = "navigation.items.transform@1", input = [{ title = "Home", path = "/", children = [] }], contains = [{ title = "Home", path = "/" }, { title = "Events", path = "/events" }] }
+
+[[scenario.steps]]
+filter = { contract = "navigation.items.transform@1", input = [{ title = "Home", path = "/", children = [] }, { title = "Events", path = "/events", children = [] }], equals = [{ title = "Home", path = "/", children = [] }, { title = "Events", path = "/events", children = [] }] }

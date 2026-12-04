@@ -1,0 +1,10 @@
+{#- schema
+name = "Title"
+description = "The post's or page's title."
+cache = "public"
+pages = false
+
+[settings]
+level = { type = "select", label = "Heading level", options = ["1", "2", "3"], default = "1" }
+-#}
+<h{{ section.settings.level }} class="wp-post-title" data-cms-id="{{ section.cms_id }}">{{ page.object.title }}</h{{ section.settings.level }}>

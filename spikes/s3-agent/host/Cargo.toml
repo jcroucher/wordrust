@@ -1,0 +1,15 @@
+[package]
+name = "s3-host"
+version = "0.0.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+wasmtime.workspace = true
+wasmtime-wasi.workspace = true
+tokio.workspace = true
+sqlx.workspace = true
+serde_json.workspace = true
+clap.workspace = true
+cms-sdk = { path = "../crates/cms-sdk" }

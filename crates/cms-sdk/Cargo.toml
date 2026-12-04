@@ -1,0 +1,29 @@
+[package]
+name = "cms-sdk"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+description = "Guest SDK for wordrust site modules: plain synchronous Rust over the cms@1 WIT contract."
+
+[features]
+# Each capability a module declares in module.toml turns on the matching feature
+# (the builder generates the module's Cargo.toml). Without the feature the API
+# doesn't exist, so an undeclared capability is a compile error and the
+# component never imports the host interface (extension-api §4.3, S3).
+jobs = []
+email = []
+http = []
+# Build against the simulated WIT major `cms@2` (wit-preview-v2/, E09-13).
+# The host must be built with its `wit-v2-preview` feature to run such modules.
+wit-v2-preview = []
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+minicbor-serde.workspace = true
+cms-sdk-macros = { path = "../cms-sdk-macros", version = "0.1.0" }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wit-bindgen.workspace = true

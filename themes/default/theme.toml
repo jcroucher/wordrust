@@ -1,0 +1,13 @@
+id = "default"
+name = "Default"
+version = "1.0.0"
+description = "A calm, readable theme for blogs and small sites."
+license = "Apache-2.0"
+
+# Menu locations editors can fill in the admin (Menus).
+[menus]
+primary = "Main navigation"
+
+# Island scripts (assets/…): served hashed, with SRI, under the strict CSP.
+[assets]
+islands = ["islands/nav.js"]

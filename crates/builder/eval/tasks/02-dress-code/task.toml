@@ -1,0 +1,25 @@
+title = "A schema-only field (no Rust)"
+prompt = """
+Add an optional dress code to events: plain text, at most 100 characters, so editors can fill it in on the event screen.
+"""
+
+[[check]]
+kind = "status"
+is = "ready"
+
+[[check]]
+kind = "gate_green"
+
+[[check]]
+kind = "schema_field"
+type = "events.event"
+field = "dress_code"
+props = { type = "text", max = 100 }
+
+[[check]]
+kind = "unchanged"
+paths = ["modules/*/src/**", "modules/*/module.toml", "Cargo.toml", "Cargo.lock"]
+
+[[check]]
+kind = "only_changed"
+paths = ["modules/events/schemas/**", "site-types/**", "modules/events/README.md", "docs/**"]

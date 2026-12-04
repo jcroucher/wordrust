@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% include "snippet:head-meta" %}
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="{{ stylesheet }}">
+{{ slots.head }}
+</head>
+<body class="kind-{{ page.kind }}">
+<a class="skip-link" href="#main">Skip to content</a>
+{{ regions.header }}
+<main id="main" tabindex="-1">
+{{ regions.main }}
+</main>
+{{ regions.footer }}
+{{ slots.body_end }}
+</body>
+</html>

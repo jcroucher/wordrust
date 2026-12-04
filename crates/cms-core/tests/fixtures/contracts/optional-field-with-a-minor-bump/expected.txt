@@ -1,0 +1,3 @@
+ok        events.rsvp@1: minor 0 → 1
+ok        events.rsvp@1: optional field `note` added
+result: compatible

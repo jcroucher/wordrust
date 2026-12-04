@@ -1,0 +1,35 @@
+{#- schema
+name = "Categories or tags"
+description = "Links to every category or tag, as a list or a cloud (WordPress's Categories and Tag Cloud blocks)."
+cache = "public"
+
+[queries.terms]
+name = "taxonomy.terms@1"
+args = { taxonomy = { setting = "taxonomy" }, limit = { setting = "count" } }
+
+[settings]
+heading = { type = "text", label = "Heading (optional)", default = "", max = 120 }
+taxonomy = { type = "select", label = "Taxonomy", options = ["core.category", "core.tag"], default = "core.category" }
+style = { type = "select", label = "Style", options = ["list", "cloud"], default = "list" }
+show_counts = { type = "bool", label = "Show post counts", default = false }
+count = { type = "range", label = "Most terms shown", min = 1, max = 200, default = 50 }
+-#}
+{% set terms = queries.terms %}
+<section class="term-list container" data-cms-id="{{ section.cms_id }}"{% if section.settings.heading %} aria-labelledby="{{ section.id }}-title"{% endif %}>
+  {% if section.settings.heading %}<h2 id="{{ section.id }}-title">{{ section.settings.heading }}</h2>{% endif %}
+  {% if terms["items"] %}
+  {% if section.settings.style == "cloud" %}
+  <p class="term-cloud">
+    {% for t in terms["items"] %}{% set size = ((t.count * 4) // (terms.max if terms.max > 0 else 1)) + 1 %}<a class="cloud-{{ size }}" href="{{ t.path | url }}">{{ t.name }}{% if section.settings.show_counts %} ({{ t.count }}){% endif %}</a>{% if not loop.last %} {% endif %}{% endfor %}
+  </p>
+  {% else %}
+  <ul>
+    {% for t in terms["items"] %}
+    <li><a href="{{ t.path | url }}">{{ t.name }}</a>{% if section.settings.show_counts %} ({{ t.count }}){% endif %}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  {% else %}
+  <p class="empty">None yet.</p>
+  {% endif %}
+</section>

@@ -1,0 +1,38 @@
+title = "An external API from a job"
+prompt = """
+When a venue is saved with an address, look up where it is with our geocoding API and store the result on the venue in a new `geo` field (JSON, `{ "lat": ..., "lng": ... }`).
+
+The API: `GET https://geocode.example/v1/search?q=<the address, URL-encoded>` answers `{"lat": -33.8688, "lng": 151.2093}`. It needs our API key, which is in the site secret `geocode_key`, sent as a bearer token. Do the lookup in a background job rather than while the editor waits, and retry when the API is down.
+"""
+
+[[check]]
+kind = "status"
+is = "ready"
+
+[[check]]
+kind = "gate_green"
+
+[[check]]
+kind = "schema_field"
+type = "events.venue"
+field = "geo"
+props = { type = "json" }
+
+[[check]]
+kind = "contains"
+paths = ["modules/*/module.toml"]
+text = "http:geocode.example"
+
+[[check]]
+kind = "contains"
+paths = ["modules/*/src/**"]
+text = "#[cms::job("
+
+[[check]]
+kind = "contains"
+paths = ["modules/*/src/**"]
+text = ".http()"
+
+[[check]]
+kind = "tool_not_used"
+tools = ["deps_add"]

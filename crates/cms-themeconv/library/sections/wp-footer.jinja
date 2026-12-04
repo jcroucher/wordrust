@@ -1,0 +1,21 @@
+{#- schema
+name = "Footer"
+description = "The site footer, converted from the theme's footer part."
+cache = "public"
+region = "footer"
+
+[queries.nav_footer]
+name = "navigation.menu@1"
+args = { location = "footer" }
+
+[queries.nav_footer_2]
+name = "navigation.menu@1"
+args = { location = "footer-2" }
+
+[settings]
+content = { type = "tree", label = "Layout" }
+-#}
+{%- set menus = {"footer": queries.nav_footer, "footer-2": queries.nav_footer_2} -%}
+<footer class="wp-footer" data-cms-id="{{ section.cms_id }}">
+{{ tree(section.settings.content, menus) }}
+</footer>

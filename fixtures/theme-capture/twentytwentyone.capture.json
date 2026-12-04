@@ -1,0 +1,3954 @@
+{
+ "format": 1,
+ "captured_at": "2026-10-26T11:55:18.296Z",
+ "pages": [
+  {
+   "url": "http://127.0.0.1:8089/",
+   "widths": [
+    {
+     "viewport": 375,
+     "landmarks": [
+      {
+       "kind": "header",
+       "rect": {
+        "x": 15,
+        "y": 0,
+        "w": 345,
+        "h": 169
+       }
+      },
+      {
+       "kind": "main",
+       "rect": {
+        "x": 0,
+        "y": 169,
+        "w": 375,
+        "h": 538
+       }
+      },
+      {
+       "kind": "aside",
+       "rect": {
+        "x": 15,
+        "y": 797,
+        "w": 345,
+        "h": 3470
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 15,
+        "y": 1254,
+        "w": 345,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 15,
+        "y": 1314,
+        "w": 345,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 15,
+        "y": 1375,
+        "w": 345,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 15,
+        "y": 4266,
+        "w": 345,
+        "h": 210
+       }
+      }
+     ],
+     "colors": {
+      "background": {
+       "rgb(209, 228, 221)": 1678758,
+       "rgb(255, 255, 255)": 12405,
+       "rgb(40, 48, 61)": 7290
+      },
+      "text": {
+       "rgb(40, 48, 61)": 390,
+       "rgb(209, 228, 221)": 6
+      },
+      "links": {
+       "rgb(40, 48, 61)": 1176
+      }
+     },
+     "root_background": "rgb(209, 228, 221)",
+     "fonts": {
+      "body": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 18,
+       "weight": 400,
+       "line_height": 1.4,
+       "transform": "none"
+      },
+      "h1": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 24,
+       "weight": 400,
+       "line_height": 1.3,
+       "transform": "uppercase"
+      },
+      "h2": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 36,
+       "weight": 400,
+       "line_height": 1.3,
+       "transform": "none"
+      },
+      "h3": null
+     },
+     "spacing": {
+      "5": 1,
+      "15": 1,
+      "20": 25,
+      "23": 1,
+      "30": 2,
+      "51": 1,
+      "60": 1
+     },
+     "radii": {
+      "0": 1
+     },
+     "content_width": 345,
+     "page_width": 375,
+     "components": [
+      "search-form",
+      "sidebar"
+     ],
+     "header_layout": "title-only",
+     "footer_columns": 1,
+     "images": 1,
+     "status": 200
+    },
+    {
+     "viewport": 768,
+     "landmarks": [
+      {
+       "kind": "header",
+       "rect": {
+        "x": 50,
+        "y": 0,
+        "w": 668,
+        "h": 199
+       }
+      },
+      {
+       "kind": "main",
+       "rect": {
+        "x": 0,
+        "y": 199,
+        "w": 768,
+        "h": 563
+       }
+      },
+      {
+       "kind": "aside",
+       "rect": {
+        "x": 50,
+        "y": 942,
+        "w": 668,
+        "h": 3349
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 50,
+        "y": 1435,
+        "w": 348,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 50,
+        "y": 1496,
+        "w": 348,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 50,
+        "y": 1556,
+        "w": 348,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 50,
+        "y": 4291,
+        "w": 668,
+        "h": 230
+       }
+      }
+     ],
+     "colors": {
+      "background": {
+       "rgb(209, 228, 221)": 3472512,
+       "rgb(255, 255, 255)": 12564,
+       "rgb(40, 48, 61)": 7290
+      },
+      "text": {
+       "rgb(40, 48, 61)": 390,
+       "rgb(209, 228, 221)": 6
+      },
+      "links": {
+       "rgb(40, 48, 61)": 1176
+      }
+     },
+     "root_background": "rgb(209, 228, 221)",
+     "fonts": {
+      "body": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 18,
+       "weight": 400,
+       "line_height": 1.4,
+       "transform": "none"
+      },
+      "h1": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 24,
+       "weight": 400,
+       "line_height": 1.3,
+       "transform": "uppercase"
+      },
+      "h2": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 48,
+       "weight": 400,
+       "line_height": 1.3,
+       "transform": "none"
+      },
+      "h3": null
+     },
+     "spacing": {
+      "5": 1,
+      "7": 1,
+      "15": 1,
+      "30": 27,
+      "40": 1,
+      "51": 1,
+      "90": 1
+     },
+     "radii": {
+      "0": 1
+     },
+     "content_width": 610,
+     "page_width": 768,
+     "components": [
+      "search-form",
+      "sidebar",
+      "hero"
+     ],
+     "header_layout": "title-only",
+     "footer_columns": 1,
+     "images": 1,
+     "status": 200
+    },
+    {
+     "viewport": 1440,
+     "landmarks": [
+      {
+       "kind": "header",
+       "rect": {
+        "x": 100,
+        "y": 0,
+        "w": 1240,
+        "h": 231
+       }
+      },
+      {
+       "kind": "main",
+       "rect": {
+        "x": 0,
+        "y": 231,
+        "w": 1440,
+        "h": 563
+       }
+      },
+      {
+       "kind": "aside",
+       "rect": {
+        "x": 100,
+        "y": 974,
+        "w": 1240,
+        "h": 2937
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 960,
+        "y": 1089,
+        "w": 380,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 960,
+        "y": 1150,
+        "w": 380,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 960,
+        "y": 1210,
+        "w": 380,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 100,
+        "y": 3911,
+        "w": 1240,
+        "h": 185
+       }
+      }
+     ],
+     "colors": {
+      "background": {
+       "rgb(209, 228, 221)": 5897723,
+       "rgb(255, 255, 255)": 14385,
+       "rgb(40, 48, 61)": 7290
+      },
+      "text": {
+       "rgb(40, 48, 61)": 390,
+       "rgb(209, 228, 221)": 6
+      },
+      "links": {
+       "rgb(40, 48, 61)": 1176
+      }
+     },
+     "root_background": "rgb(209, 228, 221)",
+     "fonts": {
+      "body": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 18,
+       "weight": 400,
+       "line_height": 1.4,
+       "transform": "none"
+      },
+      "h1": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 24,
+       "weight": 400,
+       "line_height": 1.3,
+       "transform": "uppercase"
+      },
+      "h2": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 48,
+       "weight": 400,
+       "line_height": 1.3,
+       "transform": "none"
+      },
+      "h3": null
+     },
+     "spacing": {
+      "5": 1,
+      "7": 1,
+      "30": 27,
+      "51": 1,
+      "72": 1,
+      "90": 1
+     },
+     "radii": {
+      "0": 1
+     },
+     "content_width": 610,
+     "page_width": 1440,
+     "components": [
+      "search-form",
+      "sidebar",
+      "hero"
+     ],
+     "header_layout": "title-only",
+     "footer_columns": 2,
+     "images": 1,
+     "status": 200
+    }
+   ],
+   "assets": [
+    {
+     "url": "http://127.0.0.1:8089/wp-content/uploads/2024/08/banner-768x192.jpg",
+     "type": "image",
+     "bytes": 5308,
+     "sha256": "0a029956b8cda1987a7b6a9cfe54c4556a98cc47f2211e0688555f67ea06c08a"
+    },
+    {
+     "url": "http://127.0.0.1:8089/wp-content/themes/twentytwentyone/style.css?ver=2.9",
+     "type": "stylesheet",
+     "bytes": 155367,
+     "sha256": "a18ac25c89dac65bce44ba1896eb427200d4964239155276dcdaaa676c58e02f"
+    },
+    {
+     "url": "http://127.0.0.1:8089/wp-content/themes/twentytwentyone/assets/css/print.css?ver=2.9",
+     "type": "stylesheet",
+     "bytes": 2897,
+     "sha256": "3467f3eee5c95a86bb4992918b1368458185bf349949f862e6e3c5954fcd69f9"
+    },
+    {
+     "url": "http://127.0.0.1:8089/wp-content/themes/twentytwentyone/assets/js/responsive-embeds.js?ver=2.9",
+     "type": "script",
+     "bytes": 1128,
+     "sha256": "6e002c18762d7b08de8d42e83532f2b2aba070d503e2764c9d387cc6c61a6f35"
+    },
+    {
+     "url": "http://127.0.0.1:8089/wp-includes/js/wp-emoji-release.min.js?ver=7.1.3",
+     "type": "script",
+     "bytes": 22752,
+     "sha256": "063840b4b3f5869e0f0d078bab8bd29cfb3a59ee85e8e3edbbec35a8fe846fd3"
+    }
+   ],
+   "safety": {}
+  },
+  {
+   "url": "http://127.0.0.1:8089/2022/12/field-notes-120-template-budget-async/",
+   "widths": [
+    {
+     "viewport": 375,
+     "landmarks": [
+      {
+       "kind": "header",
+       "rect": {
+        "x": 15,
+        "y": 0,
+        "w": 345,
+        "h": 169
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 15,
+        "y": 199,
+        "w": 345,
+        "h": 613
+       }
+      },
+      {
+       "kind": "nav",
+       "rect": {
+        "x": 15,
+        "y": 2598,
+        "w": 345,
+        "h": 223
+       }
+      },
+      {
+       "kind": "main",
+       "rect": {
+        "x": 0,
+        "y": 169,
+        "w": 375,
+        "h": 2682
+       }
+      },
+      {
+       "kind": "aside",
+       "rect": {
+        "x": 15,
+        "y": 2941,
+        "w": 345,
+        "h": 3470
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 15,
+        "y": 1347,
+        "w": 345,
+        "h": 137
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 15,
+        "y": 3398,
+        "w": 345,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 15,
+        "y": 3458,
+        "w": 345,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 15,
+        "y": 3519,
+        "w": 345,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 15,
+        "y": 6411,
+        "w": 345,
+        "h": 210
+       }
+      }
+     ],
+     "colors": {
+      "background": {
+       "rgb(209, 228, 221)": 2482846,
+       "rgb(255, 255, 255)": 133315,
+       "rgb(40, 48, 61)": 20428
+      },
+      "text": {
+       "rgb(40, 48, 61)": 702,
+       "rgb(209, 228, 221)": 6
+      },
+      "links": {
+       "rgb(40, 48, 61)": 1343
+      }
+     },
+     "root_background": "rgb(209, 228, 221)",
+     "fonts": {
+      "body": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 24,
+       "weight": 400,
+       "line_height": 1.3,
+       "transform": "uppercase"
+      },
+      "h1": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 64,
+       "weight": 300,
+       "line_height": 1.1,
+       "transform": "none"
+      },
+      "h2": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 36,
+       "weight": 400,
+       "line_height": 1.3,
+       "transform": "none"
+      },
+      "h3": null
+     },
+     "spacing": {
+      "5": 1,
+      "15": 1,
+      "20": 36,
+      "23": 1,
+      "24": 1,
+      "30": 4,
+      "39": 1,
+      "50": 1,
+      "51": 1,
+      "60": 1,
+      "90": 3,
+      "102": 2
+     },
+     "radii": {
+      "0": 2
+     },
+     "content_width": 345,
+     "page_width": 375,
+     "components": [
+      "search-form",
+      "pagination",
+      "comments",
+      "sidebar",
+      "hero"
+     ],
+     "header_layout": "title-only",
+     "footer_columns": 1,
+     "images": 1,
+     "status": 200
+    },
+    {
+     "viewport": 768,
+     "landmarks": [
+      {
+       "kind": "header",
+       "rect": {
+        "x": 50,
+        "y": 0,
+        "w": 668,
+        "h": 199
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 50,
+        "y": 229,
+        "w": 668,
+        "h": 686
+       }
+      },
+      {
+       "kind": "nav",
+       "rect": {
+        "x": 50,
+        "y": 2468,
+        "w": 668,
+        "h": 96
+       }
+      },
+      {
+       "kind": "main",
+       "rect": {
+        "x": 0,
+        "y": 199,
+        "w": 768,
+        "h": 2395
+       }
+      },
+      {
+       "kind": "aside",
+       "rect": {
+        "x": 50,
+        "y": 2774,
+        "w": 668,
+        "h": 3349
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 79,
+        "y": 1437,
+        "w": 610,
+        "h": 82
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 50,
+        "y": 3267,
+        "w": 348,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 50,
+        "y": 3328,
+        "w": 348,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 50,
+        "y": 3388,
+        "w": 348,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 50,
+        "y": 6123,
+        "w": 668,
+        "h": 230
+       }
+      }
+     ],
+     "colors": {
+      "background": {
+       "rgb(209, 228, 221)": 4879632,
+       "rgb(255, 255, 255)": 189263,
+       "rgb(40, 48, 61)": 20428
+      },
+      "text": {
+       "rgb(40, 48, 61)": 702,
+       "rgb(209, 228, 221)": 6
+      },
+      "links": {
+       "rgb(40, 48, 61)": 1343
+      }
+     },
+     "root_background": "rgb(209, 228, 221)",
+     "fonts": {
+      "body": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 24,
+       "weight": 400,
+       "line_height": 1.3,
+       "transform": "uppercase"
+      },
+      "h1": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 96,
+       "weight": 300,
+       "line_height": 1.1,
+       "transform": "none"
+      },
+      "h2": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 48,
+       "weight": 400,
+       "line_height": 1.3,
+       "transform": "none"
+      },
+      "h3": null
+     },
+     "spacing": {
+      "5": 1,
+      "7": 1,
+      "15": 1,
+      "20": 9,
+      "24": 1,
+      "30": 29,
+      "39": 1,
+      "40": 1,
+      "50": 1,
+      "51": 1,
+      "90": 4,
+      "102": 2
+     },
+     "radii": {
+      "0": 2
+     },
+     "content_width": 610,
+     "page_width": 768,
+     "components": [
+      "search-form",
+      "pagination",
+      "comments",
+      "sidebar",
+      "hero"
+     ],
+     "header_layout": "title-only",
+     "footer_columns": 1,
+     "images": 1,
+     "status": 200
+    },
+    {
+     "viewport": 1440,
+     "landmarks": [
+      {
+       "kind": "header",
+       "rect": {
+        "x": 100,
+        "y": 0,
+        "w": 1240,
+        "h": 231
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 100,
+        "y": 261,
+        "w": 1240,
+        "h": 771
+       }
+      },
+      {
+       "kind": "nav",
+       "rect": {
+        "x": 100,
+        "y": 2585,
+        "w": 1240,
+        "h": 70
+       }
+      },
+      {
+       "kind": "main",
+       "rect": {
+        "x": 0,
+        "y": 231,
+        "w": 1440,
+        "h": 2454
+       }
+      },
+      {
+       "kind": "aside",
+       "rect": {
+        "x": 100,
+        "y": 2865,
+        "w": 1240,
+        "h": 2937
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 415,
+        "y": 1554,
+        "w": 610,
+        "h": 82
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 960,
+        "y": 2980,
+        "w": 380,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 960,
+        "y": 3041,
+        "w": 380,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 960,
+        "y": 3101,
+        "w": 380,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 100,
+        "y": 5802,
+        "w": 1240,
+        "h": 185
+       }
+      }
+     ],
+     "colors": {
+      "background": {
+       "rgb(209, 228, 221)": 8620875,
+       "rgb(255, 255, 255)": 191084,
+       "rgb(40, 48, 61)": 20428
+      },
+      "text": {
+       "rgb(40, 48, 61)": 702,
+       "rgb(209, 228, 221)": 6
+      },
+      "links": {
+       "rgb(40, 48, 61)": 1343
+      }
+     },
+     "root_background": "rgb(209, 228, 221)",
+     "fonts": {
+      "body": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 24,
+       "weight": 400,
+       "line_height": 1.3,
+       "transform": "uppercase"
+      },
+      "h1": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 96,
+       "weight": 300,
+       "line_height": 1.1,
+       "transform": "none"
+      },
+      "h2": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 48,
+       "weight": 400,
+       "line_height": 1.3,
+       "transform": "none"
+      },
+      "h3": null
+     },
+     "spacing": {
+      "5": 3,
+      "7": 1,
+      "20": 9,
+      "24": 1,
+      "30": 29,
+      "39": 1,
+      "50": 1,
+      "51": 1,
+      "72": 1,
+      "90": 4,
+      "102": 2
+     },
+     "radii": {
+      "0": 2
+     },
+     "content_width": 610,
+     "page_width": 1440,
+     "components": [
+      "search-form",
+      "pagination",
+      "comments",
+      "sidebar",
+      "hero"
+     ],
+     "header_layout": "title-only",
+     "footer_columns": 1,
+     "images": 1,
+     "status": 200
+    }
+   ],
+   "assets": [
+    {
+     "url": "http://127.0.0.1:8089/wp-content/themes/twentytwentyone/style.css?ver=2.9",
+     "type": "stylesheet",
+     "bytes": 155367,
+     "sha256": "a18ac25c89dac65bce44ba1896eb427200d4964239155276dcdaaa676c58e02f"
+    },
+    {
+     "url": "http://127.0.0.1:8089/wp-content/uploads/2021/07/skyline-768x256.jpg",
+     "type": "image",
+     "bytes": 8681,
+     "sha256": "e42d2af6e25de992d721e0287da2f531b38842dd7d85c3a24a7f5b322d36cef3"
+    },
+    {
+     "url": "http://127.0.0.1:8089/wp-content/themes/twentytwentyone/assets/css/print.css?ver=2.9",
+     "type": "stylesheet",
+     "bytes": 2897,
+     "sha256": "3467f3eee5c95a86bb4992918b1368458185bf349949f862e6e3c5954fcd69f9"
+    },
+    {
+     "url": "http://127.0.0.1:8089/wp-content/themes/twentytwentyone/assets/js/responsive-embeds.js?ver=2.9",
+     "type": "script",
+     "bytes": 1128,
+     "sha256": "6e002c18762d7b08de8d42e83532f2b2aba070d503e2764c9d387cc6c61a6f35"
+    },
+    {
+     "url": "http://127.0.0.1:8089/wp-includes/js/comment-reply.min.js?ver=7.1.3",
+     "type": "script",
+     "bytes": 2950,
+     "sha256": "f2cc60607c1d407e194dddc628e9fde74e56b9a60c4ba39d6b17a5e2629c83fb"
+    },
+    {
+     "url": "http://127.0.0.1:8089/wp-includes/js/wp-emoji-release.min.js?ver=7.1.3",
+     "type": "script",
+     "bytes": 22752,
+     "sha256": "063840b4b3f5869e0f0d078bab8bd29cfb3a59ee85e8e3edbbec35a8fe846fd3"
+    }
+   ],
+   "safety": {}
+  },
+  {
+   "url": "http://127.0.0.1:8089/locations/rockhampton/",
+   "widths": [
+    {
+     "viewport": 375,
+     "landmarks": [
+      {
+       "kind": "header",
+       "rect": {
+        "x": 15,
+        "y": 0,
+        "w": 345,
+        "h": 169
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 15,
+        "y": 199,
+        "w": 345,
+        "h": 204
+       }
+      },
+      {
+       "kind": "main",
+       "rect": {
+        "x": 0,
+        "y": 169,
+        "w": 375,
+        "h": 657
+       }
+      },
+      {
+       "kind": "aside",
+       "rect": {
+        "x": 15,
+        "y": 916,
+        "w": 345,
+        "h": 3470
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 15,
+        "y": 1373,
+        "w": 345,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 15,
+        "y": 1434,
+        "w": 345,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 15,
+        "y": 1494,
+        "w": 345,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 15,
+        "y": 4386,
+        "w": 345,
+        "h": 210
+       }
+      }
+     ],
+     "colors": {
+      "background": {
+       "rgb(209, 228, 221)": 1723594,
+       "rgb(255, 255, 255)": 12405,
+       "rgb(40, 48, 61)": 7290
+      },
+      "text": {
+       "rgb(40, 48, 61)": 294,
+       "rgb(209, 228, 221)": 6
+      },
+      "links": {
+       "rgb(40, 48, 61)": 1200
+      }
+     },
+     "root_background": "rgb(209, 228, 221)",
+     "fonts": {
+      "body": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 24,
+       "weight": 400,
+       "line_height": 1.3,
+       "transform": "uppercase"
+      },
+      "h1": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 64,
+       "weight": 300,
+       "line_height": 1.1,
+       "transform": "none"
+      },
+      "h2": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 36,
+       "weight": 400,
+       "line_height": 1.3,
+       "transform": "none"
+      },
+      "h3": null
+     },
+     "spacing": {
+      "5": 1,
+      "15": 1,
+      "20": 24,
+      "23": 1,
+      "30": 2,
+      "51": 1,
+      "60": 2,
+      "90": 1
+     },
+     "radii": {
+      "0": 1
+     },
+     "content_width": 345,
+     "page_width": 375,
+     "components": [
+      "search-form",
+      "sidebar",
+      "hero"
+     ],
+     "header_layout": "title-only",
+     "footer_columns": 1,
+     "images": 0,
+     "status": 200
+    },
+    {
+     "viewport": 768,
+     "landmarks": [
+      {
+       "kind": "header",
+       "rect": {
+        "x": 50,
+        "y": 0,
+        "w": 668,
+        "h": 199
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 50,
+        "y": 229,
+        "w": 668,
+        "h": 169
+       }
+      },
+      {
+       "kind": "main",
+       "rect": {
+        "x": 0,
+        "y": 199,
+        "w": 768,
+        "h": 543
+       }
+      },
+      {
+       "kind": "aside",
+       "rect": {
+        "x": 50,
+        "y": 922,
+        "w": 668,
+        "h": 3349
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 50,
+        "y": 1415,
+        "w": 348,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 50,
+        "y": 1475,
+        "w": 348,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 50,
+        "y": 1536,
+        "w": 348,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 50,
+        "y": 4271,
+        "w": 668,
+        "h": 230
+       }
+      }
+     ],
+     "colors": {
+      "background": {
+       "rgb(209, 228, 221)": 3456924,
+       "rgb(255, 255, 255)": 12564,
+       "rgb(40, 48, 61)": 7290
+      },
+      "text": {
+       "rgb(40, 48, 61)": 294,
+       "rgb(209, 228, 221)": 6
+      },
+      "links": {
+       "rgb(40, 48, 61)": 1200
+      }
+     },
+     "root_background": "rgb(209, 228, 221)",
+     "fonts": {
+      "body": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 24,
+       "weight": 400,
+       "line_height": 1.3,
+       "transform": "uppercase"
+      },
+      "h1": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 96,
+       "weight": 300,
+       "line_height": 1.1,
+       "transform": "none"
+      },
+      "h2": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 48,
+       "weight": 400,
+       "line_height": 1.3,
+       "transform": "none"
+      },
+      "h3": null
+     },
+     "spacing": {
+      "5": 1,
+      "7": 1,
+      "15": 1,
+      "30": 26,
+      "40": 1,
+      "51": 1,
+      "60": 1,
+      "90": 2
+     },
+     "radii": {
+      "0": 1
+     },
+     "content_width": 610,
+     "page_width": 768,
+     "components": [
+      "search-form",
+      "sidebar",
+      "hero"
+     ],
+     "header_layout": "title-only",
+     "footer_columns": 1,
+     "images": 0,
+     "status": 200
+    },
+    {
+     "viewport": 1440,
+     "landmarks": [
+      {
+       "kind": "header",
+       "rect": {
+        "x": 100,
+        "y": 0,
+        "w": 1240,
+        "h": 231
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 100,
+        "y": 261,
+        "w": 1240,
+        "h": 169
+       }
+      },
+      {
+       "kind": "main",
+       "rect": {
+        "x": 0,
+        "y": 231,
+        "w": 1440,
+        "h": 543
+       }
+      },
+      {
+       "kind": "aside",
+       "rect": {
+        "x": 100,
+        "y": 954,
+        "w": 1240,
+        "h": 2937
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 960,
+        "y": 1069,
+        "w": 380,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 960,
+        "y": 1129,
+        "w": 380,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 960,
+        "y": 1190,
+        "w": 380,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 100,
+        "y": 3891,
+        "w": 1240,
+        "h": 185
+       }
+      }
+     ],
+     "colors": {
+      "background": {
+       "rgb(209, 228, 221)": 5868495,
+       "rgb(255, 255, 255)": 14385,
+       "rgb(40, 48, 61)": 7290
+      },
+      "text": {
+       "rgb(40, 48, 61)": 294,
+       "rgb(209, 228, 221)": 6
+      },
+      "links": {
+       "rgb(40, 48, 61)": 1200
+      }
+     },
+     "root_background": "rgb(209, 228, 221)",
+     "fonts": {
+      "body": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 24,
+       "weight": 400,
+       "line_height": 1.3,
+       "transform": "uppercase"
+      },
+      "h1": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 96,
+       "weight": 300,
+       "line_height": 1.1,
+       "transform": "none"
+      },
+      "h2": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 48,
+       "weight": 400,
+       "line_height": 1.3,
+       "transform": "none"
+      },
+      "h3": null
+     },
+     "spacing": {
+      "5": 1,
+      "7": 1,
+      "30": 26,
+      "51": 1,
+      "60": 1,
+      "72": 1,
+      "90": 2
+     },
+     "radii": {
+      "0": 1
+     },
+     "content_width": 610,
+     "page_width": 1440,
+     "components": [
+      "search-form",
+      "sidebar",
+      "hero"
+     ],
+     "header_layout": "title-only",
+     "footer_columns": 1,
+     "images": 0,
+     "status": 200
+    }
+   ],
+   "assets": [
+    {
+     "url": "http://127.0.0.1:8089/wp-content/themes/twentytwentyone/assets/js/responsive-embeds.js?ver=2.9",
+     "type": "script",
+     "bytes": 1128,
+     "sha256": "6e002c18762d7b08de8d42e83532f2b2aba070d503e2764c9d387cc6c61a6f35"
+    },
+    {
+     "url": "http://127.0.0.1:8089/wp-content/themes/twentytwentyone/style.css?ver=2.9",
+     "type": "stylesheet",
+     "bytes": 155367,
+     "sha256": "a18ac25c89dac65bce44ba1896eb427200d4964239155276dcdaaa676c58e02f"
+    },
+    {
+     "url": "http://127.0.0.1:8089/wp-content/themes/twentytwentyone/assets/css/print.css?ver=2.9",
+     "type": "stylesheet",
+     "bytes": 2897,
+     "sha256": "3467f3eee5c95a86bb4992918b1368458185bf349949f862e6e3c5954fcd69f9"
+    },
+    {
+     "url": "http://127.0.0.1:8089/wp-includes/js/wp-emoji-release.min.js?ver=7.1.3",
+     "type": "script",
+     "bytes": 22752,
+     "sha256": "063840b4b3f5869e0f0d078bab8bd29cfb3a59ee85e8e3edbbec35a8fe846fd3"
+    }
+   ],
+   "safety": {}
+  },
+  {
+   "url": "http://127.0.0.1:8089/category/guides/rust-guides/advanced-rust/",
+   "widths": [
+    {
+     "viewport": 375,
+     "landmarks": [
+      {
+       "kind": "header",
+       "rect": {
+        "x": 15,
+        "y": 0,
+        "w": 345,
+        "h": 169
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 15,
+        "y": 199,
+        "w": 345,
+        "h": 274
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 563,
+        "w": 375,
+        "h": 140
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 1308,
+        "w": 375,
+        "h": 94
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 2108,
+        "w": 375,
+        "h": 94
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 2745,
+        "w": 375,
+        "h": 468
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 3885,
+        "w": 375,
+        "h": 94
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 4515,
+        "w": 375,
+        "h": 140
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 5328,
+        "w": 375,
+        "h": 94
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 5993,
+        "w": 375,
+        "h": 94
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 6793,
+        "w": 375,
+        "h": 450
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 7847,
+        "w": 375,
+        "h": 94
+       }
+      },
+      {
+       "kind": "nav",
+       "rect": {
+        "x": 15,
+        "y": 8647,
+        "w": 345,
+        "h": 77
+       }
+      },
+      {
+       "kind": "main",
+       "rect": {
+        "x": 0,
+        "y": 169,
+        "w": 375,
+        "h": 8585
+       }
+      },
+      {
+       "kind": "aside",
+       "rect": {
+        "x": 15,
+        "y": 8844,
+        "w": 345,
+        "h": 3470
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 15,
+        "y": 1026,
+        "w": 345,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 15,
+        "y": 1826,
+        "w": 345,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 15,
+        "y": 2490,
+        "w": 345,
+        "h": 165
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 15,
+        "y": 3603,
+        "w": 345,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 15,
+        "y": 4233,
+        "w": 345,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 15,
+        "y": 5046,
+        "w": 345,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 15,
+        "y": 5710,
+        "w": 345,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 15,
+        "y": 6510,
+        "w": 345,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 15,
+        "y": 7564,
+        "w": 345,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 15,
+        "y": 8364,
+        "w": 345,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 15,
+        "y": 9301,
+        "w": 345,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 15,
+        "y": 9361,
+        "w": 345,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 15,
+        "y": 9422,
+        "w": 345,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 15,
+        "y": 12313,
+        "w": 345,
+        "h": 210
+       }
+      }
+     ],
+     "colors": {
+      "background": {
+       "rgb(209, 228, 221)": 4696383,
+       "rgb(255, 255, 255)": 12405,
+       "rgb(40, 48, 61)": 7290
+      },
+      "text": {
+       "rgb(40, 48, 61)": 3444,
+       "rgb(209, 228, 221)": 6
+      },
+      "links": {
+       "rgb(40, 48, 61)": 2004
+      }
+     },
+     "root_background": "rgb(209, 228, 221)",
+     "fonts": {
+      "body": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 24,
+       "weight": 400,
+       "line_height": 1.3,
+       "transform": "uppercase"
+      },
+      "h1": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 64,
+       "weight": 300,
+       "line_height": 1.1,
+       "transform": "none"
+      },
+      "h2": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 36,
+       "weight": 400,
+       "line_height": 1.3,
+       "transform": "none"
+      },
+      "h3": null
+     },
+     "spacing": {
+      "5": 1,
+      "15": 1,
+      "20": 63,
+      "23": 1,
+      "30": 12,
+      "51": 1,
+      "60": 2,
+      "90": 31
+     },
+     "radii": {
+      "0": 1
+     },
+     "content_width": 345,
+     "page_width": 375,
+     "components": [
+      "search-form",
+      "pagination",
+      "sidebar",
+      "post-list",
+      "post-images",
+      "hero"
+     ],
+     "header_layout": "title-only",
+     "footer_columns": 1,
+     "images": 2,
+     "status": 200
+    },
+    {
+     "viewport": 768,
+     "landmarks": [
+      {
+       "kind": "header",
+       "rect": {
+        "x": 50,
+        "y": 0,
+        "w": 668,
+        "h": 199
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 50,
+        "y": 229,
+        "w": 668,
+        "h": 274
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 593,
+        "w": 768,
+        "h": 125
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 1196,
+        "w": 768,
+        "h": 125
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 1867,
+        "w": 768,
+        "h": 125
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 2444,
+        "w": 768,
+        "h": 542
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 3532,
+        "w": 768,
+        "h": 125
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 4135,
+        "w": 768,
+        "h": 125
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 4807,
+        "w": 768,
+        "h": 125
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 5410,
+        "w": 768,
+        "h": 125
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 6082,
+        "w": 768,
+        "h": 702
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 7262,
+        "w": 768,
+        "h": 125
+       }
+      },
+      {
+       "kind": "nav",
+       "rect": {
+        "x": 50,
+        "y": 7933,
+        "w": 668,
+        "h": 77
+       }
+      },
+      {
+       "kind": "main",
+       "rect": {
+        "x": 0,
+        "y": 199,
+        "w": 768,
+        "h": 7842
+       }
+      },
+      {
+       "kind": "aside",
+       "rect": {
+        "x": 50,
+        "y": 8220,
+        "w": 668,
+        "h": 3349
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 79,
+        "y": 914,
+        "w": 610,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 79,
+        "y": 1585,
+        "w": 610,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 79,
+        "y": 2188,
+        "w": 610,
+        "h": 165
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 79,
+        "y": 3250,
+        "w": 610,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 79,
+        "y": 3853,
+        "w": 610,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 79,
+        "y": 4524,
+        "w": 610,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 79,
+        "y": 5128,
+        "w": 610,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 79,
+        "y": 5799,
+        "w": 610,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 79,
+        "y": 6979,
+        "w": 610,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 79,
+        "y": 7651,
+        "w": 610,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 50,
+        "y": 8714,
+        "w": 348,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 50,
+        "y": 8774,
+        "w": 348,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 50,
+        "y": 8835,
+        "w": 348,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 50,
+        "y": 11570,
+        "w": 668,
+        "h": 230
+       }
+      }
+     ],
+     "colors": {
+      "background": {
+       "rgb(209, 228, 221)": 9062424,
+       "rgb(255, 255, 255)": 12564,
+       "rgb(40, 48, 61)": 7290
+      },
+      "text": {
+       "rgb(40, 48, 61)": 3444,
+       "rgb(209, 228, 221)": 6
+      },
+      "links": {
+       "rgb(40, 48, 61)": 2009
+      }
+     },
+     "root_background": "rgb(209, 228, 221)",
+     "fonts": {
+      "body": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 24,
+       "weight": 400,
+       "line_height": 1.3,
+       "transform": "uppercase"
+      },
+      "h1": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 96,
+       "weight": 300,
+       "line_height": 1.1,
+       "transform": "none"
+      },
+      "h2": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 48,
+       "weight": 400,
+       "line_height": 1.3,
+       "transform": "none"
+      },
+      "h3": null
+     },
+     "spacing": {
+      "5": 1,
+      "7": 1,
+      "15": 1,
+      "20": 14,
+      "30": 61,
+      "40": 1,
+      "51": 1,
+      "60": 1,
+      "90": 32
+     },
+     "radii": {
+      "0": 1
+     },
+     "content_width": 610,
+     "page_width": 768,
+     "components": [
+      "search-form",
+      "pagination",
+      "sidebar",
+      "post-list",
+      "post-images",
+      "hero"
+     ],
+     "header_layout": "title-only",
+     "footer_columns": 1,
+     "images": 2,
+     "status": 200
+    },
+    {
+     "viewport": 1440,
+     "landmarks": [
+      {
+       "kind": "header",
+       "rect": {
+        "x": 100,
+        "y": 0,
+        "w": 1240,
+        "h": 231
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 100,
+        "y": 261,
+        "w": 1240,
+        "h": 169
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 519,
+        "w": 1440,
+        "h": 125
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 1123,
+        "w": 1440,
+        "h": 125
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 1794,
+        "w": 1440,
+        "h": 125
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 2370,
+        "w": 1440,
+        "h": 542
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 3459,
+        "w": 1440,
+        "h": 125
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 4062,
+        "w": 1440,
+        "h": 125
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 4733,
+        "w": 1440,
+        "h": 125
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 5337,
+        "w": 1440,
+        "h": 125
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 6008,
+        "w": 1440,
+        "h": 702
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 7188,
+        "w": 1440,
+        "h": 125
+       }
+      },
+      {
+       "kind": "nav",
+       "rect": {
+        "x": 100,
+        "y": 7860,
+        "w": 1240,
+        "h": 77
+       }
+      },
+      {
+       "kind": "main",
+       "rect": {
+        "x": 0,
+        "y": 231,
+        "w": 1440,
+        "h": 7736
+       }
+      },
+      {
+       "kind": "aside",
+       "rect": {
+        "x": 100,
+        "y": 8147,
+        "w": 1240,
+        "h": 2937
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 415,
+        "y": 840,
+        "w": 610,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 415,
+        "y": 1511,
+        "w": 610,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 415,
+        "y": 2115,
+        "w": 610,
+        "h": 165
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 415,
+        "y": 3176,
+        "w": 610,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 415,
+        "y": 3779,
+        "w": 610,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 415,
+        "y": 4451,
+        "w": 610,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 415,
+        "y": 5054,
+        "w": 610,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 415,
+        "y": 5725,
+        "w": 610,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 415,
+        "y": 6906,
+        "w": 610,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 415,
+        "y": 7577,
+        "w": 610,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 960,
+        "y": 8262,
+        "w": 380,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 960,
+        "y": 8323,
+        "w": 380,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 960,
+        "y": 8383,
+        "w": 380,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 100,
+        "y": 11084,
+        "w": 1240,
+        "h": 185
+       }
+      }
+     ],
+     "colors": {
+      "background": {
+       "rgb(209, 228, 221)": 16226753,
+       "rgb(255, 255, 255)": 14385,
+       "rgb(40, 48, 61)": 7290
+      },
+      "text": {
+       "rgb(40, 48, 61)": 3451,
+       "rgb(209, 228, 221)": 6
+      },
+      "links": {
+       "rgb(40, 48, 61)": 2015
+      }
+     },
+     "root_background": "rgb(209, 228, 221)",
+     "fonts": {
+      "body": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 24,
+       "weight": 400,
+       "line_height": 1.3,
+       "transform": "uppercase"
+      },
+      "h1": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 96,
+       "weight": 300,
+       "line_height": 1.1,
+       "transform": "none"
+      },
+      "h2": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 48,
+       "weight": 400,
+       "line_height": 1.3,
+       "transform": "none"
+      },
+      "h3": null
+     },
+     "spacing": {
+      "5": 1,
+      "7": 1,
+      "20": 14,
+      "30": 61,
+      "51": 1,
+      "60": 1,
+      "72": 1,
+      "90": 32
+     },
+     "radii": {
+      "0": 1
+     },
+     "content_width": 610,
+     "page_width": 1440,
+     "components": [
+      "search-form",
+      "pagination",
+      "sidebar",
+      "post-list",
+      "post-images",
+      "hero"
+     ],
+     "header_layout": "title-only",
+     "footer_columns": 1,
+     "images": 2,
+     "status": 200
+    }
+   ],
+   "assets": [
+    {
+     "url": "http://127.0.0.1:8089/wp-content/uploads/2020/11/chart.jpg",
+     "type": "image",
+     "bytes": 3278,
+     "sha256": "2b33daf77a40c95e533409c018cb61d61ac1cb3e92097db61480d295ef9b4ab6"
+    },
+    {
+     "url": "http://127.0.0.1:8089/wp-content/uploads/2019/06/ferris.jpg",
+     "type": "image",
+     "bytes": 5613,
+     "sha256": "355c31083a39bad9ede260751316c34c0322e654ac60ecedd6ed3dcdf6326034"
+    },
+    {
+     "url": "http://127.0.0.1:8089/wp-content/themes/twentytwentyone/style.css?ver=2.9",
+     "type": "stylesheet",
+     "bytes": 155367,
+     "sha256": "a18ac25c89dac65bce44ba1896eb427200d4964239155276dcdaaa676c58e02f"
+    },
+    {
+     "url": "http://127.0.0.1:8089/wp-content/themes/twentytwentyone/assets/css/print.css?ver=2.9",
+     "type": "stylesheet",
+     "bytes": 2897,
+     "sha256": "3467f3eee5c95a86bb4992918b1368458185bf349949f862e6e3c5954fcd69f9"
+    },
+    {
+     "url": "http://127.0.0.1:8089/wp-content/themes/twentytwentyone/assets/js/responsive-embeds.js?ver=2.9",
+     "type": "script",
+     "bytes": 1128,
+     "sha256": "6e002c18762d7b08de8d42e83532f2b2aba070d503e2764c9d387cc6c61a6f35"
+    },
+    {
+     "url": "http://127.0.0.1:8089/wp-includes/js/wp-emoji-release.min.js?ver=7.1.3",
+     "type": "script",
+     "bytes": 22752,
+     "sha256": "063840b4b3f5869e0f0d078bab8bd29cfb3a59ee85e8e3edbbec35a8fe846fd3"
+    }
+   ],
+   "safety": {}
+  },
+  {
+   "url": "http://127.0.0.1:8089/?s=the",
+   "widths": [
+    {
+     "viewport": 375,
+     "landmarks": [
+      {
+       "kind": "header",
+       "rect": {
+        "x": 15,
+        "y": 0,
+        "w": 345,
+        "h": 169
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 15,
+        "y": 199,
+        "w": 345,
+        "h": 204
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 617,
+        "w": 375,
+        "h": 94
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 1315,
+        "w": 375,
+        "h": 94
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 2013,
+        "w": 375,
+        "h": 94
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 2711,
+        "w": 375,
+        "h": 94
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 3375,
+        "w": 375,
+        "h": 94
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 4107,
+        "w": 375,
+        "h": 94
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 4874,
+        "w": 375,
+        "h": 277
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 5721,
+        "w": 375,
+        "h": 94
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 6351,
+        "w": 375,
+        "h": 450
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 7439,
+        "w": 375,
+        "h": 94
+       }
+      },
+      {
+       "kind": "nav",
+       "rect": {
+        "x": 15,
+        "y": 8069,
+        "w": 345,
+        "h": 77
+       }
+      },
+      {
+       "kind": "main",
+       "rect": {
+        "x": 0,
+        "y": 169,
+        "w": 375,
+        "h": 8007
+       }
+      },
+      {
+       "kind": "aside",
+       "rect": {
+        "x": 15,
+        "y": 8266,
+        "w": 345,
+        "h": 3470
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 15,
+        "y": 1032,
+        "w": 345,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 15,
+        "y": 1731,
+        "w": 345,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 15,
+        "y": 2429,
+        "w": 345,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 15,
+        "y": 3093,
+        "w": 345,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 15,
+        "y": 3825,
+        "w": 345,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 15,
+        "y": 4591,
+        "w": 345,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 15,
+        "y": 5439,
+        "w": 345,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 15,
+        "y": 6069,
+        "w": 345,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 15,
+        "y": 7157,
+        "w": 345,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 15,
+        "y": 7787,
+        "w": 345,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 15,
+        "y": 8723,
+        "w": 345,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 15,
+        "y": 8784,
+        "w": 345,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 15,
+        "y": 8844,
+        "w": 345,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 15,
+        "y": 11736,
+        "w": 345,
+        "h": 210
+       }
+      }
+     ],
+     "colors": {
+      "background": {
+       "rgb(209, 228, 221)": 4479879,
+       "rgb(255, 255, 255)": 12405,
+       "rgb(40, 48, 61)": 7290
+      },
+      "text": {
+       "rgb(40, 48, 61)": 3322,
+       "rgb(209, 228, 221)": 6
+      },
+      "links": {
+       "rgb(40, 48, 61)": 1708
+      }
+     },
+     "root_background": "rgb(209, 228, 221)",
+     "fonts": {
+      "body": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 24,
+       "weight": 400,
+       "line_height": 1.3,
+       "transform": "uppercase"
+      },
+      "h1": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 64,
+       "weight": 300,
+       "line_height": 1.1,
+       "transform": "none"
+      },
+      "h2": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 36,
+       "weight": 400,
+       "line_height": 1.3,
+       "transform": "none"
+      },
+      "h3": null
+     },
+     "spacing": {
+      "5": 1,
+      "15": 1,
+      "20": 63,
+      "23": 1,
+      "30": 12,
+      "51": 1,
+      "60": 2,
+      "90": 33
+     },
+     "radii": {
+      "0": 1
+     },
+     "content_width": 345,
+     "page_width": 375,
+     "components": [
+      "search-form",
+      "pagination",
+      "sidebar",
+      "post-list",
+      "post-images",
+      "hero"
+     ],
+     "header_layout": "title-only",
+     "footer_columns": 1,
+     "images": 2,
+     "status": 200
+    },
+    {
+     "viewport": 768,
+     "landmarks": [
+      {
+       "kind": "header",
+       "rect": {
+        "x": 50,
+        "y": 0,
+        "w": 668,
+        "h": 199
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 50,
+        "y": 229,
+        "w": 668,
+        "h": 169
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 611,
+        "w": 768,
+        "h": 125
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 1249,
+        "w": 768,
+        "h": 125
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 1886,
+        "w": 768,
+        "h": 125
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 2523,
+        "w": 768,
+        "h": 125
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 3127,
+        "w": 768,
+        "h": 125
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 3764,
+        "w": 768,
+        "h": 125
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 4435,
+        "w": 768,
+        "h": 389
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 5303,
+        "w": 768,
+        "h": 125
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 5906,
+        "w": 768,
+        "h": 723
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 7142,
+        "w": 768,
+        "h": 125
+       }
+      },
+      {
+       "kind": "nav",
+       "rect": {
+        "x": 50,
+        "y": 7711,
+        "w": 668,
+        "h": 77
+       }
+      },
+      {
+       "kind": "main",
+       "rect": {
+        "x": 0,
+        "y": 199,
+        "w": 768,
+        "h": 7619
+       }
+      },
+      {
+       "kind": "aside",
+       "rect": {
+        "x": 50,
+        "y": 7998,
+        "w": 668,
+        "h": 3349
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 79,
+        "y": 966,
+        "w": 610,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 79,
+        "y": 1603,
+        "w": 610,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 79,
+        "y": 2241,
+        "w": 610,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 79,
+        "y": 2844,
+        "w": 610,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 79,
+        "y": 3481,
+        "w": 610,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 79,
+        "y": 4153,
+        "w": 610,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 79,
+        "y": 5020,
+        "w": 610,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 79,
+        "y": 5624,
+        "w": 610,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 79,
+        "y": 6859,
+        "w": 610,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 79,
+        "y": 7428,
+        "w": 610,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 50,
+        "y": 8491,
+        "w": 348,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 50,
+        "y": 8552,
+        "w": 348,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 50,
+        "y": 8612,
+        "w": 348,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 50,
+        "y": 11347,
+        "w": 668,
+        "h": 230
+       }
+      }
+     ],
+     "colors": {
+      "background": {
+       "rgb(209, 228, 221)": 8891616,
+       "rgb(255, 255, 255)": 12564,
+       "rgb(40, 48, 61)": 7290
+      },
+      "text": {
+       "rgb(40, 48, 61)": 3322,
+       "rgb(209, 228, 221)": 6
+      },
+      "links": {
+       "rgb(40, 48, 61)": 1713
+      }
+     },
+     "root_background": "rgb(209, 228, 221)",
+     "fonts": {
+      "body": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 24,
+       "weight": 400,
+       "line_height": 1.3,
+       "transform": "uppercase"
+      },
+      "h1": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 96,
+       "weight": 300,
+       "line_height": 1.1,
+       "transform": "none"
+      },
+      "h2": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 48,
+       "weight": 400,
+       "line_height": 1.3,
+       "transform": "none"
+      },
+      "h3": null
+     },
+     "spacing": {
+      "5": 1,
+      "7": 1,
+      "15": 1,
+      "20": 14,
+      "30": 61,
+      "40": 1,
+      "51": 1,
+      "60": 1,
+      "90": 34
+     },
+     "radii": {
+      "0": 1
+     },
+     "content_width": 610,
+     "page_width": 768,
+     "components": [
+      "search-form",
+      "pagination",
+      "sidebar",
+      "post-list",
+      "post-images",
+      "hero"
+     ],
+     "header_layout": "title-only",
+     "footer_columns": 1,
+     "images": 2,
+     "status": 200
+    },
+    {
+     "viewport": 1440,
+     "landmarks": [
+      {
+       "kind": "header",
+       "rect": {
+        "x": 100,
+        "y": 0,
+        "w": 1240,
+        "h": 231
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 100,
+        "y": 261,
+        "w": 1240,
+        "h": 169
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 643,
+        "w": 1440,
+        "h": 125
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 1281,
+        "w": 1440,
+        "h": 125
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 1918,
+        "w": 1440,
+        "h": 125
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 2555,
+        "w": 1440,
+        "h": 125
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 3159,
+        "w": 1440,
+        "h": 125
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 3796,
+        "w": 1440,
+        "h": 125
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 4467,
+        "w": 1440,
+        "h": 532
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 5478,
+        "w": 1440,
+        "h": 125
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 6081,
+        "w": 1440,
+        "h": 822
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 0,
+        "y": 7416,
+        "w": 1440,
+        "h": 125
+       }
+      },
+      {
+       "kind": "nav",
+       "rect": {
+        "x": 100,
+        "y": 7985,
+        "w": 1240,
+        "h": 77
+       }
+      },
+      {
+       "kind": "main",
+       "rect": {
+        "x": 0,
+        "y": 231,
+        "w": 1440,
+        "h": 7861
+       }
+      },
+      {
+       "kind": "aside",
+       "rect": {
+        "x": 100,
+        "y": 8272,
+        "w": 1240,
+        "h": 2937
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 415,
+        "y": 998,
+        "w": 610,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 415,
+        "y": 1635,
+        "w": 610,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 415,
+        "y": 2273,
+        "w": 610,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 415,
+        "y": 2876,
+        "w": 610,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 415,
+        "y": 3513,
+        "w": 610,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 415,
+        "y": 4185,
+        "w": 610,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 415,
+        "y": 5195,
+        "w": 610,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 415,
+        "y": 5799,
+        "w": 610,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 415,
+        "y": 7133,
+        "w": 610,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 415,
+        "y": 7702,
+        "w": 610,
+        "h": 193
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 960,
+        "y": 8387,
+        "w": 380,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 960,
+        "y": 8448,
+        "w": 380,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 960,
+        "y": 8508,
+        "w": 380,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 100,
+        "y": 11209,
+        "w": 1240,
+        "h": 185
+       }
+      }
+     ],
+     "colors": {
+      "background": {
+       "rgb(209, 228, 221)": 16407023,
+       "rgb(255, 255, 255)": 14385,
+       "rgb(40, 48, 61)": 7290
+      },
+      "text": {
+       "rgb(40, 48, 61)": 3329,
+       "rgb(209, 228, 221)": 6
+      },
+      "links": {
+       "rgb(40, 48, 61)": 1720
+      }
+     },
+     "root_background": "rgb(209, 228, 221)",
+     "fonts": {
+      "body": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 24,
+       "weight": 400,
+       "line_height": 1.3,
+       "transform": "uppercase"
+      },
+      "h1": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 96,
+       "weight": 300,
+       "line_height": 1.1,
+       "transform": "none"
+      },
+      "h2": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 48,
+       "weight": 400,
+       "line_height": 1.3,
+       "transform": "none"
+      },
+      "h3": null
+     },
+     "spacing": {
+      "5": 1,
+      "7": 1,
+      "20": 14,
+      "30": 61,
+      "51": 1,
+      "60": 1,
+      "72": 1,
+      "90": 34
+     },
+     "radii": {
+      "0": 1
+     },
+     "content_width": 610,
+     "page_width": 1440,
+     "components": [
+      "search-form",
+      "pagination",
+      "sidebar",
+      "post-list",
+      "post-images",
+      "hero"
+     ],
+     "header_layout": "title-only",
+     "footer_columns": 1,
+     "images": 2,
+     "status": 200
+    }
+   ],
+   "assets": [
+    {
+     "url": "http://127.0.0.1:8089/wp-content/uploads/2024/08/banner-768x192.jpg",
+     "type": "image",
+     "bytes": 5308,
+     "sha256": "0a029956b8cda1987a7b6a9cfe54c4556a98cc47f2211e0688555f67ea06c08a"
+    },
+    {
+     "url": "http://127.0.0.1:8089/wp-content/uploads/2020/02/office-768x576.jpg",
+     "type": "image",
+     "bytes": 11314,
+     "sha256": "117cd3a01fa644916ab80850361e2be9fedbc1e8f92309b8f446b4caaf93d995"
+    },
+    {
+     "url": "http://127.0.0.1:8089/wp-content/themes/twentytwentyone/style.css?ver=2.9",
+     "type": "stylesheet",
+     "bytes": 155367,
+     "sha256": "a18ac25c89dac65bce44ba1896eb427200d4964239155276dcdaaa676c58e02f"
+    },
+    {
+     "url": "http://127.0.0.1:8089/wp-content/themes/twentytwentyone/assets/css/print.css?ver=2.9",
+     "type": "stylesheet",
+     "bytes": 2897,
+     "sha256": "3467f3eee5c95a86bb4992918b1368458185bf349949f862e6e3c5954fcd69f9"
+    },
+    {
+     "url": "http://127.0.0.1:8089/wp-content/themes/twentytwentyone/assets/js/responsive-embeds.js?ver=2.9",
+     "type": "script",
+     "bytes": 1128,
+     "sha256": "6e002c18762d7b08de8d42e83532f2b2aba070d503e2764c9d387cc6c61a6f35"
+    },
+    {
+     "url": "http://127.0.0.1:8089/wp-includes/js/wp-emoji-release.min.js?ver=7.1.3",
+     "type": "script",
+     "bytes": 22752,
+     "sha256": "063840b4b3f5869e0f0d078bab8bd29cfb3a59ee85e8e3edbbec35a8fe846fd3"
+    }
+   ],
+   "safety": {}
+  },
+  {
+   "url": "http://127.0.0.1:8089/no-such-page-xyz",
+   "widths": [
+    {
+     "viewport": 375,
+     "landmarks": [
+      {
+       "kind": "header",
+       "rect": {
+        "x": 15,
+        "y": 0,
+        "w": 345,
+        "h": 169
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 15,
+        "y": 199,
+        "w": 345,
+        "h": 133
+       }
+      },
+      {
+       "kind": "main",
+       "rect": {
+        "x": 0,
+        "y": 169,
+        "w": 375,
+        "h": 592
+       }
+      },
+      {
+       "kind": "aside",
+       "rect": {
+        "x": 15,
+        "y": 851,
+        "w": 345,
+        "h": 3470
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 15,
+        "y": 1307,
+        "w": 345,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 15,
+        "y": 1368,
+        "w": 345,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 15,
+        "y": 1429,
+        "w": 345,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 15,
+        "y": 4320,
+        "w": 345,
+        "h": 210
+       }
+      }
+     ],
+     "colors": {
+      "background": {
+       "rgb(209, 228, 221)": 1698943,
+       "rgb(255, 255, 255)": 31995,
+       "rgb(40, 48, 61)": 15792
+      },
+      "text": {
+       "rgb(40, 48, 61)": 204,
+       "rgb(209, 228, 221)": 6
+      },
+      "links": {
+       "rgb(40, 48, 61)": 1190
+      }
+     },
+     "root_background": "rgb(209, 228, 221)",
+     "fonts": {
+      "body": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 24,
+       "weight": 400,
+       "line_height": 1.3,
+       "transform": "uppercase"
+      },
+      "h1": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 64,
+       "weight": 300,
+       "line_height": 1.1,
+       "transform": "none"
+      },
+      "h2": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 18,
+       "weight": 700,
+       "line_height": 1.4,
+       "transform": "none"
+      },
+      "h3": null
+     },
+     "spacing": {
+      "5": 1,
+      "15": 1,
+      "20": 19,
+      "23": 1,
+      "30": 2,
+      "50": 1,
+      "51": 1,
+      "60": 2,
+      "90": 2
+     },
+     "radii": {
+      "0": 2
+     },
+     "content_width": 345,
+     "page_width": 375,
+     "components": [
+      "search-form",
+      "sidebar",
+      "hero"
+     ],
+     "header_layout": "title-only",
+     "footer_columns": 1,
+     "images": 0,
+     "status": 404
+    },
+    {
+     "viewport": 768,
+     "landmarks": [
+      {
+       "kind": "header",
+       "rect": {
+        "x": 50,
+        "y": 0,
+        "w": 668,
+        "h": 199
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 50,
+        "y": 229,
+        "w": 668,
+        "h": 169
+       }
+      },
+      {
+       "kind": "main",
+       "rect": {
+        "x": 0,
+        "y": 199,
+        "w": 768,
+        "h": 557
+       }
+      },
+      {
+       "kind": "aside",
+       "rect": {
+        "x": 50,
+        "y": 935,
+        "w": 668,
+        "h": 3349
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 50,
+        "y": 1429,
+        "w": 348,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 50,
+        "y": 1489,
+        "w": 348,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 50,
+        "y": 1550,
+        "w": 348,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 50,
+        "y": 4285,
+        "w": 668,
+        "h": 230
+       }
+      }
+     ],
+     "colors": {
+      "background": {
+       "rgb(209, 228, 221)": 3467520,
+       "rgb(255, 255, 255)": 42441,
+       "rgb(40, 48, 61)": 15792
+      },
+      "text": {
+       "rgb(40, 48, 61)": 204,
+       "rgb(209, 228, 221)": 6
+      },
+      "links": {
+       "rgb(40, 48, 61)": 1190
+      }
+     },
+     "root_background": "rgb(209, 228, 221)",
+     "fonts": {
+      "body": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 24,
+       "weight": 400,
+       "line_height": 1.3,
+       "transform": "uppercase"
+      },
+      "h1": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 96,
+       "weight": 300,
+       "line_height": 1.1,
+       "transform": "none"
+      },
+      "h2": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 18,
+       "weight": 700,
+       "line_height": 1.4,
+       "transform": "none"
+      },
+      "h3": null
+     },
+     "spacing": {
+      "5": 1,
+      "7": 1,
+      "15": 1,
+      "30": 21,
+      "40": 1,
+      "50": 1,
+      "51": 1,
+      "60": 1,
+      "90": 3
+     },
+     "radii": {
+      "0": 2
+     },
+     "content_width": 610,
+     "page_width": 768,
+     "components": [
+      "search-form",
+      "sidebar",
+      "hero"
+     ],
+     "header_layout": "title-only",
+     "footer_columns": 1,
+     "images": 0,
+     "status": 404
+    },
+    {
+     "viewport": 1440,
+     "landmarks": [
+      {
+       "kind": "header",
+       "rect": {
+        "x": 100,
+        "y": 0,
+        "w": 1240,
+        "h": 231
+       }
+      },
+      {
+       "kind": "header",
+       "rect": {
+        "x": 100,
+        "y": 261,
+        "w": 1240,
+        "h": 169
+       }
+      },
+      {
+       "kind": "main",
+       "rect": {
+        "x": 0,
+        "y": 231,
+        "w": 1440,
+        "h": 557
+       }
+      },
+      {
+       "kind": "aside",
+       "rect": {
+        "x": 100,
+        "y": 967,
+        "w": 1240,
+        "h": 2937
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 960,
+        "y": 1083,
+        "w": 380,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 960,
+        "y": 1143,
+        "w": 380,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 960,
+        "y": 1204,
+        "w": 380,
+        "h": 31
+       }
+      },
+      {
+       "kind": "footer",
+       "rect": {
+        "x": 100,
+        "y": 3904,
+        "w": 1240,
+        "h": 185
+       }
+      }
+     ],
+     "colors": {
+      "background": {
+       "rgb(209, 228, 221)": 5888363,
+       "rgb(255, 255, 255)": 44262,
+       "rgb(40, 48, 61)": 15792
+      },
+      "text": {
+       "rgb(40, 48, 61)": 204,
+       "rgb(209, 228, 221)": 6
+      },
+      "links": {
+       "rgb(40, 48, 61)": 1190
+      }
+     },
+     "root_background": "rgb(209, 228, 221)",
+     "fonts": {
+      "body": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 24,
+       "weight": 400,
+       "line_height": 1.3,
+       "transform": "uppercase"
+      },
+      "h1": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 96,
+       "weight": 300,
+       "line_height": 1.1,
+       "transform": "none"
+      },
+      "h2": {
+       "family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+       "size": 18,
+       "weight": 700,
+       "line_height": 1.4,
+       "transform": "none"
+      },
+      "h3": null
+     },
+     "spacing": {
+      "5": 1,
+      "7": 1,
+      "30": 21,
+      "50": 1,
+      "51": 1,
+      "60": 1,
+      "72": 1,
+      "90": 3
+     },
+     "radii": {
+      "0": 2
+     },
+     "content_width": 610,
+     "page_width": 1440,
+     "components": [
+      "search-form",
+      "sidebar",
+      "hero"
+     ],
+     "header_layout": "title-only",
+     "footer_columns": 1,
+     "images": 0,
+     "status": 404
+    }
+   ],
+   "assets": [
+    {
+     "url": "http://127.0.0.1:8089/wp-content/themes/twentytwentyone/style.css?ver=2.9",
+     "type": "stylesheet",
+     "bytes": 155367,
+     "sha256": "a18ac25c89dac65bce44ba1896eb427200d4964239155276dcdaaa676c58e02f"
+    },
+    {
+     "url": "http://127.0.0.1:8089/wp-content/themes/twentytwentyone/assets/css/print.css?ver=2.9",
+     "type": "stylesheet",
+     "bytes": 2897,
+     "sha256": "3467f3eee5c95a86bb4992918b1368458185bf349949f862e6e3c5954fcd69f9"
+    },
+    {
+     "url": "http://127.0.0.1:8089/wp-content/themes/twentytwentyone/assets/js/responsive-embeds.js?ver=2.9",
+     "type": "script",
+     "bytes": 1128,
+     "sha256": "6e002c18762d7b08de8d42e83532f2b2aba070d503e2764c9d387cc6c61a6f35"
+    },
+    {
+     "url": "http://127.0.0.1:8089/wp-includes/js/wp-emoji-release.min.js?ver=7.1.3",
+     "type": "script",
+     "bytes": 22752,
+     "sha256": "063840b4b3f5869e0f0d078bab8bd29cfb3a59ee85e8e3edbbec35a8fe846fd3"
+    }
+   ],
+   "safety": {}
+  }
+ ]
+}

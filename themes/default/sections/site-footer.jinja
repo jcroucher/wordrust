@@ -1,0 +1,26 @@
+{#- schema
+name = "Site footer"
+description = "The footer: a line of text and optional links (footer-link blocks)."
+cache = "public"
+region = "footer"
+
+[settings]
+text = { type = "text", label = "Footer text", default = "", max = 300 }
+background = { type = "color-token", label = "Background", default = "bg" }
+
+[blocks]
+allowed = ["footer-link"]
+max = 12
+-#}
+<footer class="site-footer u-bg-{{ section.settings.background }}" data-cms-id="{{ section.cms_id }}">
+  <div class="container">
+    <p>{% if section.settings.text %}{{ section.settings.text }}{% else %}© {{ site.title }}{% endif %}</p>
+    {% if section.blocks %}
+    <nav aria-label="Footer">
+      <ul class="footer-links">
+        {% for block in section.blocks %}{% include "block:" ~ block.type %}{% endfor %}
+      </ul>
+    </nav>
+    {% endif %}
+  </div>
+</footer>

@@ -1,0 +1,8 @@
+{
+  "sections": [
+    { "id": "header", "type": "site-header" },
+    { "id": "entry", "type": "article-header", "settings": { "show_meta": false, "width": "wide" } },
+    { "id": "body", "type": "richtext-body", "settings": { "show_terms": false, "width": "wide" } },
+    { "id": "footer", "type": "site-footer" }
+  ]
+}

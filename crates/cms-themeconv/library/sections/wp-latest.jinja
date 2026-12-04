@@ -1,0 +1,23 @@
+{#- schema
+name = "Latest posts"
+description = "A fixed number of the newest posts, wherever it's placed. Converted from a query loop that doesn't follow the page."
+cache = "public"
+
+[queries.posts]
+name = "content.latest@1"
+args = { type = "core.article", limit = { setting = "count" } }
+
+[settings]
+count = { type = "range", label = "Posts", min = 1, max = 12, default = 4 }
+show_date = { type = "bool", label = "Show the date", default = true }
+columns = { type = "select", label = "Columns", options = ["1", "2", "3", "4"], default = "1" }
+-#}
+<section class="wp-latest" data-cms-id="{{ section.cms_id }}" aria-label="Latest posts">
+  {% if queries.posts["items"] %}
+  <ul class="wp-query__list t-cols-{{ section.settings.columns }}">
+    {% for item in queries.posts["items"] %}
+    <li><a href="{{ item.path | url }}">{{ item.title or "(no title)" }}</a>{% if section.settings.show_date and item.published_at %} <time class="wp-post-date" datetime="{{ item.published_at }}">{{ item.published_at | date }}</time>{% endif %}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</section>

@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en">
+<body style="font-family: system-ui, sans-serif; line-height: 1.5; color: #1a1a1a;">
+  <p>Your order {{ number }} from {{ site.title }} has been sent.</p>
+  {%- if tracking %}
+  <p>Tracking: {{ tracking }}</p>
+  {%- endif %}
+  <p><a href="{{ url }}">See your order</a></p>
+</body>
+</html>

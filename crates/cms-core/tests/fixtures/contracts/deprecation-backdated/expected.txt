@@ -1,0 +1,2 @@
+BREAKING  events.upcoming@1: deprecated since core 0.5, earlier than the previous release's core 0.7.0: a deprecation can't be backdated
+result: breaking

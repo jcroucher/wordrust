@@ -1,0 +1,7 @@
+{#- schema
+name = "Term description"
+description = "The archive term's description, when it has one."
+cache = "public"
+pages = false
+-#}
+<div class="wp-term-description" data-cms-id="{{ section.cms_id }}">{% if page.term and page.term.description %}<p>{{ page.term.description }}</p>{% endif %}</div>

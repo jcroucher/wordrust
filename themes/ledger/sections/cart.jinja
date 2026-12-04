@@ -1,0 +1,97 @@
+{#- schema
+name = "Cart"
+description = "The shopper's cart: lines, coupons, shipping and totals (Commerce). Never cached."
+pages = false
+-#}
+{%- set c = page.commerce -%}
+<section class="shop-cart container" data-cms-id="{{ section.cms_id }}" aria-labelledby="cart-title">
+  <h1 id="cart-title">Your cart</h1>
+  {%- if c.error %}<p class="shop-error" role="alert">{{ c.error }}</p>{% endif %}
+  {%- if not c.lines %}
+  <p class="empty">Your cart is empty.</p>
+  <p><a href="{{ "/" | url }}">Keep shopping</a></p>
+  {%- else %}
+  <form action="{{ "/cart/update" | url }}" method="post">
+    <table class="shop-lines">
+      <caption class="visually-hidden">Items in your cart</caption>
+      <thead><tr><th scope="col">Item</th><th scope="col">Price</th><th scope="col">Quantity</th><th scope="col">Total</th></tr></thead>
+      <tbody>
+      {%- for l in c.lines %}
+        <tr>
+          <th scope="row"><a href="{{ l.url | url }}">{{ l.title }}</a></th>
+          <td>{{ l.unit_price }}{% if l.on_sale %} <s><span class="visually-hidden">was</span> {{ l.regular_price }}</s>{% endif %}</td>
+          <td>
+            <label for="qty-{{ l.variant }}" class="visually-hidden">Quantity of {{ l.title }}</label>
+            <input id="qty-{{ l.variant }}" class="shop-qty__input" type="number" name="qty.{{ l.variant }}" value="{{ l.qty }}" min="0" max="10000" inputmode="numeric">
+            <button type="submit" class="shop-link" name="qty.{{ l.variant }}" value="0">Remove<span class="visually-hidden"> {{ l.title }}</span></button>
+          </td>
+          <td>{{ l.subtotal }}</td>
+        </tr>
+      {%- endfor %}
+      </tbody>
+    </table>
+    <button type="submit" class="button button--quiet">Update cart</button>
+  </form>
+
+  <div class="shop-cart__extras">
+    <form class="form shop-inline" action="{{ "/cart/coupon" | url }}" method="post">
+      <div class="form__field">
+        <label for="coupon-code">Coupon code</label>
+        <input id="coupon-code" type="text" name="code" maxlength="64" autocomplete="off">
+      </div>
+      <button type="submit" class="button button--quiet">Apply</button>
+    </form>
+    {%- for code in c.coupons %}
+    <form class="shop-inline" action="{{ "/cart/coupon" | url }}" method="post">
+      <p>Coupon <strong>{{ code }}</strong> applied.
+        <input type="hidden" name="code" value="{{ code }}"><input type="hidden" name="remove" value="1">
+        <button type="submit" class="shop-link">Remove<span class="visually-hidden"> coupon {{ code }}</span></button></p>
+    </form>
+    {%- endfor %}
+    {%- for code, why in c.refused_coupons | items %}
+    <form class="shop-inline" action="{{ "/cart/coupon" | url }}" method="post">
+      <p class="shop-error">Coupon <strong>{{ code }}</strong> wasn't applied: {{ why }}.
+        <input type="hidden" name="code" value="{{ code }}"><input type="hidden" name="remove" value="1">
+        <button type="submit" class="shop-link">Remove<span class="visually-hidden"> coupon {{ code }}</span></button></p>
+    </form>
+    {%- endfor %}
+
+    {%- if c.ships %}
+    <form class="form shop-estimate" action="{{ "/cart/address" | url }}" method="post">
+      <fieldset class="form__choices">
+        <legend>Where is it going?</legend>
+        <div class="form__field"><label for="est-country">Country (two-letter code, like AU)</label>
+          <input id="est-country" type="text" name="country" maxlength="2" autocomplete="shipping country" value="{{ c.address.country if c.address else "" }}" required></div>
+        <div class="form__field"><label for="est-state">State</label>
+          <input id="est-state" type="text" name="state" maxlength="50" autocomplete="shipping address-level1" value="{{ c.address.state if c.address else "" }}"></div>
+        <div class="form__field"><label for="est-postcode">Postcode</label>
+          <input id="est-postcode" type="text" name="postcode" maxlength="20" autocomplete="shipping postal-code" value="{{ c.address.postcode if c.address else "" }}"></div>
+      </fieldset>
+      <button type="submit" class="button button--quiet">See shipping</button>
+    </form>
+    {%- if c.shipping_rates %}
+    <form class="form" action="{{ "/cart/shipping" | url }}" method="post">
+      <fieldset class="form__choices">
+        <legend>Shipping</legend>
+        {%- for r in c.shipping_rates %}
+        <label><input type="radio" name="rate" value="{{ r.id }}"{% if r.id == c.shipping %} checked{% endif %} required> {{ r.title }} – {{ r.cost }} {{ c.currency }}</label>
+        {%- endfor %}
+      </fieldset>
+      <button type="submit" class="button button--quiet">Choose</button>
+    </form>
+    {%- elif c.address %}
+    <p class="shop-note">We don't ship to that address.</p>
+    {%- endif %}
+    {%- endif %}
+  </div>
+
+  <dl class="shop-totals">
+    <div><dt>Subtotal</dt><dd>{{ c.subtotal }} {{ c.currency }}</dd></div>
+    {%- if c.has_discount %}<div><dt>Discount</dt><dd>−{{ c.discount }} {{ c.currency }}</dd></div>{% endif %}
+    {%- if c.ships %}<div><dt>Shipping</dt><dd>{% if c.shipping %}{{ c.shipping_total }} {{ c.currency }}{% else %}Not chosen yet{% endif %}</dd></div>{% endif %}
+    <div><dt>Tax</dt><dd>{{ c.tax }} {{ c.currency }}</dd></div>
+    <div class="shop-totals__total"><dt>Total</dt><dd>{{ c.total }} {{ c.currency }}</dd></div>
+  </dl>
+  <p><a class="button" href="{{ "/checkout" | url }}">Check out</a></p>
+  {%- endif %}
+</section>

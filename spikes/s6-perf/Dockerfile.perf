@@ -1,0 +1,30 @@
+# S6 on Linux, sized like the PLAN §7 reference box (2 vCPU / 4 GB, Postgres on the same host).
+# Build context is the spikes/ directory because s6 depends on s1, s2 and s4 by path:
+#
+#   cd spikes
+#   docker build -f s6-perf/Dockerfile.perf -t s6-perf .
+#   docker run --rm --cpus 2 --memory 4g -v "$PWD/s6-perf/results-linux:/spikes/s6-perf/results" s6-perf
+#
+# UNTESTED by the spike author (no Docker in that environment). Expect to fix small things.
+FROM postgres:17-bookworm
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      build-essential ca-certificates curl git pkg-config python3 procps \
+ && rm -rf /var/lib/apt/lists/*
+ENV RUSTUP_HOME=/usr/local/rustup CARGO_HOME=/usr/local/cargo PATH=/usr/local/cargo/bin:$PATH
+RUN curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain 1.98.0 \
+ && rustup target add wasm32-wasip2 \
+ && cargo install --locked --version 1.16.0 oha \
+ && chmod -R a+rwX /usr/local/rustup /usr/local/cargo
+COPY --chown=postgres:postgres s1-wasmtime-host /spikes/s1-wasmtime-host
+COPY --chown=postgres:postgres s2-schema       /spikes/s2-schema
+COPY --chown=postgres:postgres s4-render       /spikes/s4-render
+COPY --chown=postgres:postgres s6-perf         /spikes/s6-perf
+USER postgres
+ENV USER=postgres HOME=/var/lib/postgresql
+WORKDIR /spikes/s6-perf
+RUN rm -rf target results/raw && ./run.sh build
+CMD set -e; \
+    initdb -D /tmp/pgdata >/dev/null; \
+    pg_ctl -D /tmp/pgdata -o "-k /tmp -c listen_addresses=''" -w -l /tmp/pg.log start; \
+    ./run.sh; \
+    S6_RICHTEXT_CACHE=0 S6_OUT=results/richtext-off ./run.sh

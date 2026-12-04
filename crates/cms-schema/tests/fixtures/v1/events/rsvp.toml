@@ -1,0 +1,11 @@
+id = "events.rsvp"
+version = 1
+class = "record"
+label = { one = "RSVP", many = "RSVPs" }
+permissions = { read = "events.manage", write = "authenticated" }
+unique = [["event", "user"]]
+
+[fields]
+event  = { type = "ref", to = "events.event", required = true, on_delete = "restrict" }
+user   = { type = "user", required = true, on_delete = "cascade" }
+guests = { type = "int", min = 0, max = 10 }

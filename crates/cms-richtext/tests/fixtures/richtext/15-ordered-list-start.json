@@ -1,0 +1,41 @@
+{
+ "type": "doc",
+ "content": [
+  {
+   "type": "orderedList",
+   "content": [
+    {
+     "type": "listItem",
+     "content": [
+      {
+       "type": "paragraph",
+       "content": [
+        {
+         "type": "text",
+         "text": "five"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "listItem",
+     "content": [
+      {
+       "type": "paragraph",
+       "content": [
+        {
+         "type": "text",
+         "text": "six"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "attrs": {
+    "start": 5
+   }
+  }
+ ]
+}

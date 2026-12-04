@@ -1,0 +1,24 @@
+title = "An interceptor: no publishing without a venue"
+prompt = """
+Editors keep publishing events without a venue. Make the events module refuse to save a published event that has no venue, with the error code `venue_required`. Drafts without a venue are fine.
+"""
+
+[[hidden]]
+from = "hidden.toml"
+to = "modules/{module}/tests/host.toml"
+append = true
+
+[[check]]
+kind = "status"
+is = "ready"
+
+[[check]]
+kind = "gate_green"
+
+[[check]]
+kind = "hidden"
+
+[[check]]
+kind = "contains"
+paths = ["modules/events/module.toml"]
+text = "content.before-save@1"

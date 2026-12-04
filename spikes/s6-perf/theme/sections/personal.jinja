@@ -1,0 +1,19 @@
+{#- schema
+name = "Your events"
+cache = "per-user"
+
+[queries.mine]
+name = "rsvps.mine@1"
+args = { user = { setting = "user_id" } }
+
+[settings]
+user_id  = { type = "text", max = 64, default = "" }
+greeting = { type = "text", max = 80, default = "Welcome back" }
+-#}
+<section class="personal" data-cms-id="{{ section.cms_id }}">
+  <h2>{{ section.settings.greeting }}, {{ queries.mine.name }}</h2>
+  <ul>
+  {% for ev in queries.mine.items %}<li><a href="{{ ev.url | url }}">{{ ev.title }}</a> <time datetime="{{ ev.starts_at }}">{{ ev.starts_at }}</time></li>
+  {% else %}<li>No RSVPs yet.</li>{% endfor %}
+  </ul>
+</section>

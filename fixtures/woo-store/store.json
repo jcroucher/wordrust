@@ -1,0 +1,275 @@
+{
+    "currency": "AUD",
+    "decimals": 2,
+    "prices_include_tax": false,
+    "round_at_subtotal": false,
+    "tax_rates": [
+        {
+            "id": 1,
+            "country": "AU",
+            "state": "",
+            "rate": "10.0000",
+            "name": "GST",
+            "priority": 1,
+            "compound": false,
+            "shipping": true,
+            "class": ""
+        },
+        {
+            "id": 2,
+            "country": "AU",
+            "state": "",
+            "rate": "5.0000",
+            "name": "GST reduced",
+            "priority": 1,
+            "compound": false,
+            "shipping": true,
+            "class": "reduced-rate"
+        },
+        {
+            "id": 3,
+            "country": "US",
+            "state": "CA",
+            "rate": "7.2500",
+            "name": "CA sales tax",
+            "priority": 1,
+            "compound": false,
+            "shipping": true,
+            "class": ""
+        },
+        {
+            "id": 4,
+            "country": "US",
+            "state": "CA",
+            "rate": "1.0000",
+            "name": "CA district",
+            "priority": 2,
+            "compound": true,
+            "shipping": false,
+            "class": ""
+        },
+        {
+            "id": 5,
+            "country": "US",
+            "state": "CA",
+            "rate": "3.5000",
+            "name": "CA reduced",
+            "priority": 1,
+            "compound": false,
+            "shipping": false,
+            "class": "reduced-rate"
+        }
+    ],
+    "zones": [
+        {
+            "id": 1,
+            "name": "Australia",
+            "order": 1,
+            "locations": [
+                {
+                    "code": "AU",
+                    "type": "country"
+                }
+            ],
+            "methods": [
+                {
+                    "id": "flat_rate:1",
+                    "kind": "flat_rate",
+                    "title": "Flat rate",
+                    "settings": {
+                        "title": "Flat rate",
+                        "tax_status": "taxable",
+                        "cost": "10.00"
+                    }
+                },
+                {
+                    "id": "free_shipping:2",
+                    "kind": "free_shipping",
+                    "title": "Free shipping",
+                    "settings": {
+                        "title": "Free shipping",
+                        "requires": "min_amount",
+                        "min_amount": "100.00",
+                        "ignore_discounts": "no"
+                    }
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "name": "United States",
+            "order": 2,
+            "locations": [
+                {
+                    "code": "US",
+                    "type": "country"
+                }
+            ],
+            "methods": [
+                {
+                    "id": "flat_rate:3",
+                    "kind": "flat_rate",
+                    "title": "Flat rate",
+                    "settings": {
+                        "title": "Flat rate",
+                        "tax_status": "taxable",
+                        "cost": "15.00"
+                    }
+                },
+                {
+                    "id": "free_shipping:4",
+                    "kind": "free_shipping",
+                    "title": "Free shipping",
+                    "settings": {
+                        "title": "Free shipping",
+                        "requires": "coupon",
+                        "min_amount": 0,
+                        "ignore_discounts": "no"
+                    }
+                }
+            ]
+        },
+        {
+            "id": 0,
+            "name": "Locations not covered by your other zones",
+            "order": 0,
+            "locations": [],
+            "methods": [
+                {
+                    "id": "flat_rate:5",
+                    "kind": "flat_rate",
+                    "title": "International",
+                    "settings": {
+                        "title": "International",
+                        "tax_status": "none",
+                        "cost": "25.00"
+                    }
+                }
+            ]
+        }
+    ],
+    "products": [
+        {
+            "sku": "BOOK",
+            "name": "Field guide",
+            "regular_price": "12.99",
+            "sale_price": "",
+            "tax_class": "reduced-rate",
+            "tax_status": "taxable",
+            "virtual": false
+        },
+        {
+            "sku": "GIFT",
+            "name": "Gift card",
+            "regular_price": "50.00",
+            "sale_price": "",
+            "tax_class": "",
+            "tax_status": "none",
+            "virtual": true
+        },
+        {
+            "sku": "LAMP",
+            "name": "Desk lamp",
+            "regular_price": "149.00",
+            "sale_price": "",
+            "tax_class": "",
+            "tax_status": "taxable",
+            "virtual": false
+        },
+        {
+            "sku": "MUG",
+            "name": "Harbour mug",
+            "regular_price": "19.95",
+            "sale_price": "",
+            "tax_class": "",
+            "tax_status": "taxable",
+            "virtual": false
+        },
+        {
+            "sku": "POSTER",
+            "name": "Poster",
+            "regular_price": "7.33",
+            "sale_price": "",
+            "tax_class": "",
+            "tax_status": "taxable",
+            "virtual": false
+        },
+        {
+            "sku": "TEE-L",
+            "name": "Harbour tee - L",
+            "regular_price": "27.50",
+            "sale_price": "",
+            "tax_class": "",
+            "tax_status": "taxable",
+            "virtual": false
+        },
+        {
+            "sku": "TEE-M",
+            "name": "Harbour tee - M",
+            "regular_price": "25.00",
+            "sale_price": "22.00",
+            "tax_class": "",
+            "tax_status": "taxable",
+            "virtual": false
+        },
+        {
+            "sku": "TEE-S",
+            "name": "Harbour tee - S",
+            "regular_price": "25.00",
+            "sale_price": "",
+            "tax_class": "",
+            "tax_status": "taxable",
+            "virtual": false
+        }
+    ],
+    "coupons": [
+        {
+            "code": "cart5",
+            "type": "fixed_cart",
+            "amount": "5",
+            "free_shipping": false,
+            "exclude_sale_items": false,
+            "individual_use": false
+        },
+        {
+            "code": "freeship",
+            "type": "percent",
+            "amount": "0",
+            "free_shipping": true,
+            "exclude_sale_items": false,
+            "individual_use": false
+        },
+        {
+            "code": "line2",
+            "type": "fixed_product",
+            "amount": "2",
+            "free_shipping": false,
+            "exclude_sale_items": false,
+            "individual_use": false
+        },
+        {
+            "code": "pct10",
+            "type": "percent",
+            "amount": "10",
+            "free_shipping": false,
+            "exclude_sale_items": false,
+            "individual_use": false
+        },
+        {
+            "code": "pct15nosale",
+            "type": "percent",
+            "amount": "15",
+            "free_shipping": false,
+            "exclude_sale_items": true,
+            "individual_use": false
+        },
+        {
+            "code": "solo20",
+            "type": "percent",
+            "amount": "20",
+            "free_shipping": false,
+            "exclude_sale_items": false,
+            "individual_use": true
+        }
+    ]
+}

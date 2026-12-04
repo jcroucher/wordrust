@@ -1,0 +1,18 @@
+{#- schema
+name = "Hero"
+cache = "public"
+
+[settings]
+heading    = { type = "text", default = "Welcome", max = 80 }
+subheading = { type = "richtext" }
+height     = { type = "select", options = ["short", "tall"], default = "short" }
+
+[blocks]
+allowed = ["button"]
+max = 2
+-#}
+<section class="hero hero-{{ section.settings.height }}" data-cms-id="{{ section.cms_id }}">
+  <h1>{{ section.settings.heading }}</h1>
+  {% if section.settings.subheading is not none %}<div class="lede">{{ section.settings.subheading | richtext }}</div>{% endif %}
+  {% for block in section.blocks %}<a class="button button-{{ block.settings.style }}" href="{{ block.settings.link | url }}" data-cms-id="{{ section.cms_id }}/{{ block.id }}">{{ block.settings.label }}</a>{% endfor %}
+</section>

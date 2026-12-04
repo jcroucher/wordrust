@@ -1,0 +1,20 @@
+# Site configuration, kept in Git. Content lives in Postgres; environment settings
+# and secrets live in the database, never here.
+# Reference: docs/module-theme-formats.md §1.1 in the wordrust repo.
+
+[site]
+name = "My site"
+default_locale = "en"
+locales = ["en"]
+timezone = "UTC"
+
+# Enabled modules. Site modules are listed by path, e.g.
+# events = { path = "modules/events" }
+[modules]
+
+[theme]
+active = "default"
+
+# Site-wide egress allow-list. Adding a host needs approval.
+[egress]
+allow = []

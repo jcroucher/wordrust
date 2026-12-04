@@ -1,0 +1,26 @@
+# gitleaks config (CI job "supply chain"). Extends the default rules; the
+# allow-list covers test fixtures that look like secrets but aren't.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Test fixtures and spike data, not real credentials"
+paths = [
+  '''^fixtures/wp/password-vectors\.json$''',
+  '''^fixtures/wp-site/(site\.sql|users\.json)$''',
+  # Generated WooCommerce store: random order keys (_order_key), not secrets.
+  '''^fixtures/woo-store/store-(hpos|legacy)\.sql$''',
+  '''^crates/cms-wp/tests/''',
+  '''(^|/)package-lock\.json$''',
+  # Recorded LLM responses, keyed by the SHA-256 of their request.
+  '''^fixtures/llm/[^/]+\.jsonl$''',
+]
+# Test values: the md5 of "password" (a WordPress hash vector) and dummy
+# tokens in redaction tests.
+regexes = [
+  '''5f4dcc3b5aa765d61d8327deb882cf99''',
+  '''^abcdef123456$''',
+  '''tok-SECRET-123''',
+  # A WordPress theme's text domain (fixtures/themes), not a LinkedIn secret.
+  '''^twentytwentyfive$''',
+]

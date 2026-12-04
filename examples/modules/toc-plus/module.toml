@@ -1,0 +1,15 @@
+# A reference conversion of Table of Contents Plus (E16c-13): its automatic
+# table on long pages, through render.content.transform@1. Built by hand to
+# check the contract against the plugin's oracle goldens; an agent's
+# conversion is held to the same goldens.
+id = "toc_plus"
+version = "0.1.0"
+contract = "cms@1"
+license = "GPL-2.0-or-later"
+description = "Adds a numbered table of contents to pages with four headings or more."
+requires = { core = "^0.1" }
+capabilities = ["filter:render.content.transform@1"]
+origin = { kind = "wp-conversion", source = "table-of-contents-plus@202609.1", mode = "source-informed", attribution = "Based on Table of Contents Plus by its authors (GPL-2.0-or-later)" }
+
+[[subscribes.filters]]
+name = "render.content.transform@1"

@@ -1,0 +1,21 @@
+{#- schema
+name = "Header"
+description = "The site header, converted from the theme's header part. Its layout is a tree of rows, the site title and the menus."
+cache = "public"
+region = "header"
+
+[queries.nav_primary]
+name = "navigation.menu@1"
+args = { location = "primary" }
+
+[queries.nav_secondary]
+name = "navigation.menu@1"
+args = { location = "secondary" }
+
+[settings]
+content = { type = "tree", label = "Layout" }
+-#}
+{%- set menus = {"primary": queries.nav_primary, "secondary": queries.nav_secondary} -%}
+<header class="wp-header" data-cms-id="{{ section.cms_id }}">
+{{ tree(section.settings.content, menus) }}
+</header>

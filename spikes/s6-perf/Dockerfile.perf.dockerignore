@@ -1,0 +1,4 @@
+# BuildKit reads <Dockerfile>.dockerignore next to the Dockerfile; context is spikes/.
+**/target
+**/node_modules
+**/results

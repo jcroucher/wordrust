@@ -1,0 +1,20 @@
+---
+source: crates/cms-core/src/email/templates.rs
+expression: "format!(\"Subject: {}\\n\\n{}\\n---- html ----\\n{}\", r.subject, r.text,\nr.html.unwrap())"
+---
+Subject: Your order 1001 is on its way
+
+Your order 1001 from Example Site has been sent.
+
+Tracking: AP123456
+
+See your order: https://example.com/order/00000000-0000-0000-0000-000000000000?key=k
+---- html ----
+<!doctype html>
+<html lang="en">
+<body style="font-family: system-ui, sans-serif; line-height: 1.5; color: #1a1a1a;">
+  <p>Your order 1001 from Example Site has been sent.</p>
+  <p>Tracking: AP123456</p>
+  <p><a href="https:&#x2f;&#x2f;example.com&#x2f;order&#x2f;00000000-0000-0000-0000-000000000000?key=k">See your order</a></p>
+</body>
+</html>

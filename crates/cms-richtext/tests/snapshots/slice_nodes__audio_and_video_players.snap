@@ -1,0 +1,5 @@
+---
+source: crates/cms-richtext/tests/slice_nodes.rs
+expression: "render(&json!({\"type\":\"doc\",\"content\":[{\"type\":\"audio\",\"attrs\":{\"src\":\"https://media.example.org/a.mp3\"}},\n    {\"type\":\"audio\",\"attrs\":{\"src\":\"javascript:alert(1)\"}},\n    {\"type\":\"video\",\"attrs\":{\"src\":\"/media/v.mp4\",\"width\":\"640\",\"height\":\"36\\\"0\",\"poster\":\"data:x\"}}]}))"
+---
+<figure class="audio"><audio controls="" preload="none" src="https://media.example.org/a.mp3"></audio></figure><figure class="audio"><audio controls="" preload="none" src=""></audio></figure><figure class="video"><video controls="" preload="metadata" src="/media/v.mp4" width="640"></video></figure>

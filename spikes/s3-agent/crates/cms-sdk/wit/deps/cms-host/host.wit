@@ -1,0 +1,120 @@
+package cms:host@1.0.0;
+
+/// Shared types.
+interface types {
+  /// Encoded payload (codec fixed per core release; see S1). Shape is defined by site-types.
+  type payload = list<u8>;
+
+  /// UUIDv7, canonical lowercase text form.
+  type object-id = string;
+
+  /// Opaque pagination cursor.
+  type cursor = string;
+
+  record error {
+    /// Stable machine code: not-found, forbidden, conflict, validation-failed, timeout, or a declared domain code.
+    code: string,
+    /// Human-readable, safe to show to the caller.
+    message: string,
+    /// Optional structured details (e.g. failing fields). [I]
+    details: option<payload>,
+  }
+
+  enum principal-kind { anonymous, user, token, module, system }
+
+  /// Per-invocation context, passed to every handler. [I]
+  record invocation {
+    request-id: string,
+    trace-id: string,
+    release-id: string,
+    principal: principal-kind,
+    user-id: option<object-id>,
+    locale: string,
+    /// Unix epoch milliseconds, fixed for the whole invocation (deterministic filters).
+    now-ms: u64,
+  }
+}
+
+/// Typed object access. Every call is checked against the module's object grants
+/// and, for user-initiated invocations, the caller's permissions.
+interface objects {
+  use types.{error, payload, object-id};
+
+  /// A host-held database transaction or read snapshot. The guest only holds a handle;
+  /// commit/rollback is decided by the host from the handler's result.
+  resource tx {
+    /// Fetch one object by id. `none` if missing or not visible.
+    get: func(type-id: string, id: object-id) -> result<option<payload>, error>;
+    /// Run a query AST (see data-model.md §9.2); returns an encoded page { items, next-cursor }.
+    find: func(type-id: string, query: payload) -> result<payload, error>;
+    /// Count rows matching a filter. [I]
+    count: func(type-id: string, filter: payload) -> result<u64, error>;
+    /// Create; returns the new id. Runs validation, interceptors, revision/audit, outbox.
+    create: func(type-id: string, data: payload) -> result<object-id, error>;
+    /// Partial update with optimistic locking.
+    update: func(type-id: string, id: object-id, patch: payload, expected-version: u32) -> result<_, error>;
+    /// Delete (trash for editorial, soft delete for records with soft_delete). [I]
+    delete: func(type-id: string, id: object-id) -> result<_, error>;
+    /// Bounded bulk delete; fails with `too-many` above the host limit. Returns rows affected. [I]
+    delete-where: func(type-id: string, filter: payload) -> result<u64, error>;
+    /// True for snapshots returned by `read-only` and for filter/query invocations. [I]
+    is-read-only: func() -> bool;
+  }
+
+  /// A read-only snapshot for code that runs without a host-opened transaction
+  /// (filters, queries). Limited to declared reads for filters.
+  read-only: func() -> tx;
+}
+
+/// Transactional email. Inside a write transaction the send is deferred until commit.
+interface email {
+  use types.{error, payload};
+  /// `template` is a module- or theme-provided email template id; `data` its encoded context.
+  send: func(template: string, to: string, data: payload) -> result<_, error>;
+}
+
+/// Background jobs (Postgres SKIP LOCKED queue). Enqueue inside a write tx is transactional.
+interface jobs {
+  use types.{error, payload};
+
+  record enqueue-options {             // [I]
+    run-at-ms: option<u64>,
+    idempotency-key: option<string>,
+    max-attempts: option<u32>,
+    queue: option<string>,
+  }
+
+  /// PLAN §8.2 signature.
+  enqueue: func(name: string, payload: payload, run-at: option<u64>) -> result<_, error>;
+  /// Extended form; returns the job id. [I]
+  enqueue-with: func(name: string, payload: payload, opts: enqueue-options) -> result<string, error>;
+}
+
+/// Outbound HTTP to allow-listed hosts only. Refused inside interceptors and filters. [I]
+interface http-egress {
+  use types.{error, payload};
+  /// `req` encodes HttpRequest { method, url, headers, body, timeout-ms, auth-secret? };
+  /// returns HttpResponse { status, headers, body }. Host checks the allow-list;
+  /// the egress proxy enforces it again.
+  fetch: func(req: payload) -> result<payload, error>;
+}
+
+/// Typed module settings (own module's keys, plus keys granted by `settings:<module>:r`).
+interface settings {
+  use types.{payload};
+  get: func(key: string) -> option<payload>;
+}
+
+/// Structured logging, attributed to the module by the host.
+interface log {
+  use types.{payload};
+  /// level: 0 trace, 1 debug, 2 info, 3 warn, 4 error. `fields` is an encoded map.
+  emit: func(level: u8, msg: string, fields: payload);
+}
+
+/// Permission checks for the current invocation's caller. [I]
+interface context {
+  use types.{object-id};
+  /// Does the caller hold `permission` (optionally on a specific object)?
+  can: func(permission: string, scope: option<object-id>) -> bool;
+}

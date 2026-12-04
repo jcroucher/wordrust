@@ -1,0 +1,7 @@
+{#- schema
+name = "Content"
+description = "The post's or page's body."
+cache = "public"
+pages = false
+-#}
+<div class="wp-post-content prose" data-cms-id="{{ section.cms_id }}">{{ page.body_html }}</div>

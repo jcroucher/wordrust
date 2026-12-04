@@ -1,0 +1,16 @@
+{#- schema
+name = "Article header"
+cache = "public"
+
+[queries.article]
+name = "content.by_slug@1"
+args = { type = "core.article", slug = { setting = "slug" } }
+
+[settings]
+slug = { type = "text", max = 200, default = "" }
+-#}
+<header class="article-header" data-cms-id="{{ section.cms_id }}">
+  <h1>{{ queries.article.item.title }}</h1>
+  <time datetime="{{ queries.article.item.published_at }}">{{ queries.article.item.published_at }}</time>
+  {% if queries.article.item.excerpt is not none %}<p class="lede">{{ queries.article.item.excerpt }}</p>{% endif %}
+</header>

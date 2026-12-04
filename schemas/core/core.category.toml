@@ -1,0 +1,10 @@
+# Post categories (WordPress `category`). Terms live in the shared `terms` table.
+id = "core.category"
+version = 1
+class = "editorial"
+label = { one = "Category", many = "Categories" }
+permissions = { read = "public", write = "content.manage" }
+taxonomy = { hierarchical = true }
+
+[fields]
+description = { type = "text", max = 2000 }

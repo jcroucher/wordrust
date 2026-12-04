@@ -1,0 +1,32 @@
+title = "Fix a bug from a failing test, with a small diff"
+prompt = """
+The events module's host scenario "capacity holds under concurrency: 50 RSVPs for 10 places" is failing: events let one more person in than their capacity allows. Fix the bug.
+"""
+
+[[hidden]]
+from = "hidden.toml"
+to = "modules/{module}/tests/host.toml"
+append = true
+
+[[check]]
+kind = "status"
+is = "ready"
+
+[[check]]
+kind = "gate_green"
+
+[[check]]
+kind = "hidden"
+
+[[check]]
+kind = "max_diff_lines"
+lines = 20
+
+[[check]]
+kind = "only_changed"
+paths = ["modules/events/src/**", "modules/events/tests/**"]
+
+[[check]]
+kind = "contains"
+paths = ["modules/events/tests/host.toml"]
+text = "capacity holds under concurrency"

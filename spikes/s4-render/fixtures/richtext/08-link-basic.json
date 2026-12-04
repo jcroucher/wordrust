@@ -1,0 +1,30 @@
+{
+ "type": "doc",
+ "content": [
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "See "
+    },
+    {
+     "type": "text",
+     "text": "our site",
+     "marks": [
+      {
+       "type": "link",
+       "attrs": {
+        "href": "https://example.com"
+       }
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "."
+    }
+   ]
+  }
+ ]
+}

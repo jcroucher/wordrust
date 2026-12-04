@@ -1,0 +1,8 @@
+Hello,
+
+Someone signed up to {{ site.title }} with this email address. To confirm
+it, open this link within {{ expires_in_hours }} hours:
+
+{{ url }}
+
+If you didn't sign up, ignore this email and the account won't be activated.

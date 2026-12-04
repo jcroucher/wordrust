@@ -1,0 +1,9 @@
+# Never committed: uploads, secrets, dumps, build output.
+uploads/
+.env
+.env.*
+*.sql
+*.dump
+target/
+.worktrees/
+.DS_Store

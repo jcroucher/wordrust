@@ -1,0 +1,16 @@
+[
+  {
+    "id": "dashboard-lyric",
+    "as": "administrator",
+    "request": { "method": "GET", "path": "/wp-admin/" },
+    "select": "#dolly",
+    "record": ["http", "db"]
+  },
+  {
+    "id": "front-page-untouched",
+    "as": "anonymous",
+    "request": { "method": "GET", "path": "/" },
+    "select": "#dolly",
+    "record": ["http"]
+  }
+]

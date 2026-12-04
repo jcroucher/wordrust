@@ -1,0 +1,11 @@
+id = "events.venue"
+version = 1
+class = "editorial"
+label = { one = "Venue", many = "Venues" }
+permissions = { read = "public:published", write = "events.manage" }
+
+[fields]
+name    = { type = "text", required = true, max = 120, searchable = true }
+address = { type = "text", max = 500, multiline = true }
+kind    = { type = "enum", options = ["indoor", "outdoor", "online"] }
+website = { type = "url", schemes = ["https"] }

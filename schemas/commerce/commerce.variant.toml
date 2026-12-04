@@ -1,0 +1,26 @@
+# One purchasable version of a product: its SKU, price and option values.
+# Amounts are integer minor units of the store's currency. A published
+# variant of a published product can be put in a cart.
+id = "commerce.variant"
+version = 1
+class = "editorial"
+label = { one = "Variant", many = "Variants" }
+description = "A purchasable version of a product, with its own SKU and price."
+permissions = { read = "public:published", write = "content.manage" }
+
+[fields]
+title             = { type = "text", required = true, max = 300 }
+product           = { type = "ref", to = "commerce.product", required = true, on_delete = "cascade", index = true }
+sku               = { type = "text", required = true, max = 100, unique = true }
+# {name: value}, against the product's options.
+option_values     = { type = "json" }
+price             = { type = "int", required = true, min = 0 }
+# The price while on sale (below `price`), or empty.
+sale_price        = { type = "int", min = 0 }
+requires_shipping = { type = "bool", default = true }
+weight_g          = { type = "int", min = 0 }
+image             = { type = "media", on_delete = "set_null" }
+position          = { type = "int", default = 0 }
+
+[admin]
+list_columns = ["title", "sku", "price", "status"]

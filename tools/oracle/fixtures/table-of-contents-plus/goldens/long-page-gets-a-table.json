@@ -1,0 +1,30 @@
+{
+  "as": "anonymous",
+  "cron": {
+    "scheduled": [],
+    "unscheduled": []
+  },
+  "db": {},
+  "egress": [],
+  "http": {
+    "body": [
+      "<div id=\"toc_container\" role=\"navigation\" aria-label=\"Table of Contents\" data-nosnippet class=\"no_bullets toc_numbered\"><p class=\"toc_title\">Contents</p><ul class=\"toc_list\"><li><a href=\"#getting-there\"><span class=\"toc_number toc_depth_1\">1.</span> Getting there</a></li><li><a href=\"#where-to-stay\"><span class=\"toc_number toc_depth_1\">2.</span> Where to stay</a></li><li><a href=\"#what-to-eat\"><span class=\"toc_number toc_depth_1\">3.</span> What to eat</a></li><li><a href=\"#things-to-see\"><span class=\"toc_number toc_depth_1\">4.</span> Things to see</a></li><li><a href=\"#going-home\"><span class=\"toc_number toc_depth_1\">5.</span> Going home</a></li></ul></div>"
+    ],
+    "headers": {
+      "content-type": "text/html; charset=UTF-8"
+    },
+    "select": "#toc_container",
+    "status": 200
+  },
+  "id": "long-page-gets-a-table",
+  "mail": [],
+  "record": [
+    "http",
+    "db"
+  ],
+  "request": {
+    "method": "GET",
+    "path": "/long-page/"
+  },
+  "select": "#toc_container"
+}

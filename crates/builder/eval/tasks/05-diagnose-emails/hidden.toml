@@ -1,0 +1,22 @@
+# Hidden from the agent; added to its module for the `hidden` check.
+
+[[scenario]]
+name = "eval: one place per user, and one confirmation email"
+users = [{ name = "evalalice" }]
+objects = [{ name = "evalev", type = "events.event", data = { title = "Meetup", starts_at = "2027-01-15T09:30:00Z", capacity = 5, status = "published" } }]
+
+[[scenario.steps]]
+command = "events.rsvp@1"
+as = "evalalice"
+input = { event_id = "$evalev" }
+
+[[scenario.steps]]
+command = "events.rsvp@1"
+as = "evalalice"
+input = { event_id = "$evalev" }
+expect = "already_registered"
+
+[[scenario.steps]]
+count = { type = "events.rsvp", field = "event", value = "$evalev", equals = 1 }
+run_jobs = true
+emails_to = { user = "evalalice", equals = 1 }

@@ -1,0 +1,12 @@
+{
+ "type": "doc",
+ "content": [
+  {
+   "type": "image",
+   "attrs": {
+    "src": "/m/x.jpg?a=1&b=2",
+    "alt": "\"quoted\" <alt>"
+   }
+  }
+ ]
+}

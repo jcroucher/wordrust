@@ -1,0 +1,21 @@
+title = "Restyle through the theme's tokens"
+base = "empty"
+prompt = """
+Restyle the site: in light mode make the accent colour (links, buttons and focus rings) a deep green, #0b6e4f, with a matching darker green when hovered. Keep text readable, and leave dark mode as it is.
+"""
+
+[[check]]
+kind = "status"
+is = "ready"
+
+[[check]]
+kind = "gate_green"
+
+[[check]]
+kind = "contains"
+paths = ["themes/**"]
+text = "#0b6e4f"
+
+[[check]]
+kind = "only_changed"
+paths = ["themes/**", "site.toml", "docs/**"]

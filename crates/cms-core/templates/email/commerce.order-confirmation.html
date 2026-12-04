@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<body style="font-family: system-ui, sans-serif; line-height: 1.5; color: #1a1a1a;">
+  <p>Thank you for your order.</p>
+  <h1 style="font-size: 1.25rem;">Order {{ number }}</h1>
+  <table style="border-collapse: collapse;">
+    <thead><tr><th scope="col" style="text-align: left; padding: 4px 12px 4px 0;">Item</th><th scope="col" style="text-align: right; padding: 4px 12px;">Qty</th><th scope="col" style="text-align: right; padding: 4px 0;">Total</th></tr></thead>
+    <tbody>
+    {%- for l in lines %}
+      <tr><td style="padding: 4px 12px 4px 0;">{{ l.title }}</td><td style="text-align: right; padding: 4px 12px;">{{ l.qty }}</td><td style="text-align: right; padding: 4px 0;">{{ l.total }} {{ currency }}</td></tr>
+    {%- endfor %}
+    </tbody>
+  </table>
+  <p>Subtotal: {{ subtotal }} {{ currency }}<br>
+  {%- if has_discount %}Discount: −{{ discount }} {{ currency }}<br>{% endif %}
+  Shipping: {{ shipping }} {{ currency }}<br>
+  Tax: {{ tax }} {{ currency }}<br>
+  <strong>Total: {{ total }} {{ currency }}</strong></p>
+  {%- if shipping_address %}
+  <p>We'll send it to:<br>{{ shipping_address.name }}<br>{{ shipping_address.line1 }}{% if shipping_address.line2 %}, {{ shipping_address.line2 }}{% endif %}<br>{{ shipping_address.city }} {{ shipping_address.state }} {{ shipping_address.postcode }}<br>{{ shipping_address.country }}</p>
+  {%- endif %}
+  <p><a href="{{ url }}">See your order</a></p>
+</body>
+</html>

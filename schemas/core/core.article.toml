@@ -1,0 +1,31 @@
+# Blog posts (WordPress `post`). Route matches WordPress's common
+# /%year%/%monthnum%/%postname%/ permalink; {yyyy}/{mm} come from published_at.
+id = "core.article"
+version = 3
+class = "editorial"
+label = { one = "Post", many = "Posts" }
+description = "A dated blog post."
+permissions = { read = "public:published", write = "content.manage" }
+routes = { public = "/{yyyy}/{mm}/{slug}" }
+
+[fields]
+title           = { type = "text", required = true, max = 300, searchable = true }
+slug            = { type = "slug", from = "title", unique = true }
+excerpt         = { type = "text", max = 5000 }
+body            = { type = "richtext", searchable = true }
+featured_image  = { type = "media", on_delete = "set_null" }
+categories      = { type = "terms", taxonomy = "core.category" }
+tags            = { type = "terms", taxonomy = "core.tag" }
+seo_title       = { type = "text", max = 300 }
+seo_description = { type = "text", max = 1000 }
+# v2 (M1): sticky posts sort first in post lists; noindex keeps an item out of
+# search engines and the sitemap; og_image overrides the share image.
+sticky          = { type = "bool", default = false }
+noindex         = { type = "bool", default = false }
+og_image        = { type = "media", on_delete = "set_null" }
+# v3 (M5, E14-06): a section-list body, as pages have. WordPress's dynamic
+# blocks (Latest Posts, Categories, Tag Cloud) import as live sections.
+sections        = { type = "json", widget = "sections", label = "Sections", help = "Build the post from the theme's sections. They replace the rich-text body; add a Body section to place it among them." }
+
+[admin]
+list_columns = ["title", "status", "published_at", "updated_at"]

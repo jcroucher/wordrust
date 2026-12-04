@@ -1,0 +1,33 @@
+id = "events"
+version = "1.4.0"
+contract = "cms@1"
+license = "Apache-2.0"
+description = "Events with venues, RSVPs and capacity checks."
+language = "rust"
+requires = { core = "^0.1" }
+capabilities = ["objects:events.*:rw", "objects:core.user:r", "jobs", "email:send"]
+provides = { object_types = ["events.event", "events.venue", "events.rsvp"], commands = ["events.rsvp@1"], queries = ["events.attendees@1"] }
+subscribes = { events = ["user.deleted@1"], interceptors = [{ name = "content.before-save@1", types = ["events.event"] }] }
+origin = { kind = "human" }
+
+[commands."events.rsvp@1"]
+permission = "authenticated"
+input = "RsvpInput"
+output = "RsvpOutput"
+errors = ["not_found", "event_full", "already_registered"]
+label = "RSVP"
+
+# The admin's action form (E07-04); `event_id` puts the action on event screens.
+[commands."events.rsvp@1".fields]
+event_id = { type = "ref", to = "events.event", required = true, label = "Event" }
+
+[queries."events.attendees@1"]
+permission = "events.manage"
+input = "AttendeesInput"
+output = "AttendeesOutput"
+
+[jobs]
+"events.send-confirmation" = { max_attempts = 5 }
+
+[settings]
+confirmation_template = { type = "text", default = "events.rsvp-confirmation" }

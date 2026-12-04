@@ -1,0 +1,4 @@
+# Plugins the oracle self-test records (slug version sha256 of the zip from
+# downloads.wordpress.org), checked on download.
+hello-dolly 1.7.2 73847b0868f335d597c77a95aaa8c18eb1656c4b646e492ed1d65752d3236427
+table-of-contents-plus 202609.1 e4c25acfe833803eae633bd668250791ec325b987cf937e0b1acea668041ad48

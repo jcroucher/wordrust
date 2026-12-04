@@ -1,0 +1,17 @@
+{
+ "type": "doc",
+ "content": [
+  {
+   "type": "codeBlock",
+   "attrs": {
+    "language": "rust"
+   },
+   "content": [
+    {
+     "type": "text",
+     "text": "let x = 1;"
+    }
+   ]
+  }
+ ]
+}

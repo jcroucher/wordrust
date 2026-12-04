@@ -1,0 +1,3 @@
+ok        events.rsvp@1: minor 0 → 1
+BREAKING  events.rsvp@1: required field `note` added: a minor may only add optional fields (make it optional, or add it in events.rsvp@2)
+result: breaking

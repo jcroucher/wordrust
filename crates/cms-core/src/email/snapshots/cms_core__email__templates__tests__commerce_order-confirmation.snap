@@ -1,0 +1,44 @@
+---
+source: crates/cms-core/src/email/templates.rs
+expression: "format!(\"Subject: {}\\n\\n{}\\n---- html ----\\n{}\", r.subject, r.text,\nr.html.unwrap())"
+---
+Subject: Your order 1001 from Example Site
+
+Thank you for your order.
+
+Order 1001
+
+2 × Harbour tee – M  44.00 AUD
+
+Subtotal: 44.00 AUD
+Shipping: 10.00 AUD
+Tax: 5.40 AUD
+Total: 59.40 AUD
+
+We'll send it to:
+Ada
+1 Harbour St
+Brisbane QLD 4000
+AU
+
+See your order at any time: https://example.com/order/00000000-0000-0000-0000-000000000000?key=k
+---- html ----
+<!doctype html>
+<html lang="en">
+<body style="font-family: system-ui, sans-serif; line-height: 1.5; color: #1a1a1a;">
+  <p>Thank you for your order.</p>
+  <h1 style="font-size: 1.25rem;">Order 1001</h1>
+  <table style="border-collapse: collapse;">
+    <thead><tr><th scope="col" style="text-align: left; padding: 4px 12px 4px 0;">Item</th><th scope="col" style="text-align: right; padding: 4px 12px;">Qty</th><th scope="col" style="text-align: right; padding: 4px 0;">Total</th></tr></thead>
+    <tbody>
+      <tr><td style="padding: 4px 12px 4px 0;">Harbour tee – M</td><td style="text-align: right; padding: 4px 12px;">2</td><td style="text-align: right; padding: 4px 0;">44.00 AUD</td></tr>
+    </tbody>
+  </table>
+  <p>Subtotal: 44.00 AUD<br>
+  Shipping: 10.00 AUD<br>
+  Tax: 5.40 AUD<br>
+  <strong>Total: 59.40 AUD</strong></p>
+  <p>We'll send it to:<br>Ada<br>1 Harbour St<br>Brisbane QLD 4000<br>AU</p>
+  <p><a href="https:&#x2f;&#x2f;example.com&#x2f;order&#x2f;00000000-0000-0000-0000-000000000000?key=k">See your order</a></p>
+</body>
+</html>

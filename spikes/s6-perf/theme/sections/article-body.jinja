@@ -1,0 +1,12 @@
+{#- schema
+name = "Article body"
+cache = "public"
+
+[queries.article]
+name = "content.by_slug@1"
+args = { type = "core.article", slug = { setting = "slug" } }
+
+[settings]
+slug = { type = "text", max = 200, default = "" }
+-#}
+<div class="prose" data-cms-id="{{ section.cms_id }}">{{ queries.article.item.body | richtext }}</div>

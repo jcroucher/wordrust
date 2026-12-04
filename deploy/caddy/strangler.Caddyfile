@@ -1,0 +1,34 @@
+# The strangler for a WordPress cutover (E14-14, docs/ops/cutover.md): paths
+# not moved yet keep being served by the old site, now at legacy.<domain>;
+# everything else is wordrust. Configured by environment variables:
+#
+#   SITE_ADDRESS     the public domain(s), e.g. "example.com, www.example.com"
+#   LEGACY_PATHS     paths still on WordPress, e.g. "/forums/* /members/*"
+#   LEGACY_UPSTREAM  where the old site answers, e.g. https://legacy.example.com
+#   LEGACY_HOST      the Host header it expects, e.g. legacy.example.com
+#   LEGACY_URL       its public address, for the admin redirect
+#   CMS_UPSTREAM     wordrust (default cms:8080, the compose service)
+#
+# Shrink LEGACY_PATHS as parts move over; when it's empty, drop the strangler.
+{$SITE_ADDRESS} {
+	# Unmigrated paths → the old WordPress.
+	@legacy path {$LEGACY_PATHS}
+	handle @legacy {
+		# X-Forwarded-Host carries the public domain (Caddy's default).
+		reverse_proxy {$LEGACY_UPSTREAM} {
+			header_up Host {$LEGACY_HOST}
+		}
+	}
+
+	# WordPress's admin and login are never proxied from the public domain:
+	# people sign in on the old site's own address.
+	@wpadmin path /wp-admin /wp-admin/* /wp-login.php
+	handle @wpadmin {
+		redir {$LEGACY_URL}{uri} 302
+	}
+
+	# Everything else → wordrust.
+	handle {
+		reverse_proxy {$CMS_UPSTREAM:cms:8080}
+	}
+}

@@ -1,0 +1,49 @@
+{#- schema
+name = "Buy box"
+description = "A product's price, its variants to choose from, and Add to cart (Commerce)."
+pages = false
+cache = "public"
+
+[queries.product]
+name = "commerce.product@1"
+args = { product = { context = "object_id" } }
+-#}
+{%- set p = queries.product -%}
+{%- set buyable = p.variants | selectattr("in_stock") | list -%}
+<section class="shop-buy container" data-cms-id="{{ section.cms_id }}" aria-labelledby="buy-{{ section.cms_id }}">
+  <h2 id="buy-{{ section.cms_id }}" class="visually-hidden">Buy</h2>
+  {%- if not p.enabled or not p.variants %}
+  <p class="shop-note">Not available to buy right now.</p>
+  {%- else %}
+  <form class="form shop-buy__form" action="{{ p.action | url }}" method="post">
+    {%- if p.variants | length == 1 %}{% set v = p.variants[0] %}
+    <p class="shop-price">
+      {%- if v.on_sale %}<span class="visually-hidden">Sale price:</span> {% endif %}<strong>{{ v.price }} {{ p.currency }}</strong>
+      {%- if v.on_sale %} <s><span class="visually-hidden">was</span> {{ v.regular_price }} {{ p.currency }}</s>{% endif %}
+    </p>
+    <input type="hidden" name="variant" value="{{ v.id }}">
+    {%- else %}
+    <fieldset class="form__choices shop-variants">
+      <legend>Choose one</legend>
+      {%- for v in p.variants %}
+      <label>
+        <input type="radio" name="variant" value="{{ v.id }}" required{% if not v.in_stock %} disabled{% elif v == buyable[0] %} checked{% endif %}>
+        {{ v.title }} – {{ v.price }} {{ p.currency }}
+        {%- if v.on_sale %} <s><span class="visually-hidden">was</span> {{ v.regular_price }}</s>{% endif %}
+        {%- if not v.in_stock %} <span class="shop-out">(sold out)</span>{% endif %}
+      </label>
+      {%- endfor %}
+    </fieldset>
+    {%- endif %}
+    {%- if buyable %}
+    <div class="form__field shop-qty">
+      <label for="qty-{{ section.cms_id }}">Quantity</label>
+      <input id="qty-{{ section.cms_id }}" type="number" name="qty" value="1" min="1" max="10000" inputmode="numeric" required>
+    </div>
+    <button type="submit" class="button">Add to cart</button>
+    {%- else %}
+    <p class="shop-out">Sold out.</p>
+    {%- endif %}
+  </form>
+  {%- endif %}
+</section>

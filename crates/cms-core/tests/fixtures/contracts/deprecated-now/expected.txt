@@ -1,0 +1,2 @@
+ok        events.upcoming@1: deprecated since core 0.7, use events.upcoming@2; removable from core 0.9
+result: compatible

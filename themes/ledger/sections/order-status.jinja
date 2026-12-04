@@ -1,0 +1,42 @@
+{#- schema
+name = "Order"
+description = "An order's status and contents, for the customer (Commerce). Never cached."
+pages = false
+-#}
+{%- set o = page.commerce -%}
+<section class="shop-order container" data-cms-id="{{ section.cms_id }}" aria-labelledby="order-title">
+  <h1 id="order-title">Order {{ o.number }}</h1>
+  {%- if o.status in ["paid", "fulfilled"] %}
+  <p class="shop-ok" role="status">{% if o.status == "paid" %}Thank you: your order is paid. We've sent a confirmation to your email.{% else %}Your order is on its way.{% endif %}</p>
+  {%- elif o.status in ["refunded", "partially_refunded"] %}
+  <p role="status">{{ o.refunded }} {{ o.currency }} has been refunded.</p>
+  {%- elif o.status == "cancelled" %}
+  <p role="status">This order was cancelled.</p>
+  {%- elif o.unpaid %}
+  {%- if o.payment_error %}<p class="shop-error" role="alert">We couldn't start the payment. Please try again.</p>
+  {%- elif o.cancelled_payment %}<p class="shop-error" role="alert">The payment wasn't finished.</p>
+  {%- else %}<p role="status">Waiting for your payment.</p>{% endif %}
+  <form action="{{ ("/order/" ~ o.id ~ "/pay") | url }}" method="post">
+    <input type="hidden" name="key" value="{{ o.key }}">
+    <button type="submit" class="button">Pay {{ o.total }} {{ o.currency }}</button>
+  </form>
+  {%- endif %}
+  <table class="shop-lines">
+    <caption class="visually-hidden">What you ordered</caption>
+    <thead><tr><th scope="col">Item</th><th scope="col">Quantity</th><th scope="col">Total</th></tr></thead>
+    <tbody>
+    {%- for l in o.lines %}<tr><th scope="row">{{ l.title }}</th><td>{{ l.qty }}</td><td>{{ l.total }}</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  <dl class="shop-totals">
+    <div><dt>Subtotal</dt><dd>{{ o.subtotal }} {{ o.currency }}</dd></div>
+    {%- if o.has_discount %}<div><dt>Discount</dt><dd>−{{ o.discount }} {{ o.currency }}</dd></div>{% endif %}
+    <div><dt>Shipping</dt><dd>{{ o.shipping }} {{ o.currency }}</dd></div>
+    <div><dt>Tax</dt><dd>{{ o.tax }} {{ o.currency }}</dd></div>
+    <div class="shop-totals__total"><dt>Total</dt><dd>{{ o.total }} {{ o.currency }}</dd></div>
+  </dl>
+  {%- if o.shipping_address %}{% set a = o.shipping_address %}
+  <h2>Sending to</h2>
+  <address>{{ a.name }}<br>{{ a.line1 }}{% if a.line2 %}, {{ a.line2 }}{% endif %}<br>{{ a.city }} {{ a.state }} {{ a.postcode }}<br>{{ a.country }}</address>
+  {%- endif %}
+</section>

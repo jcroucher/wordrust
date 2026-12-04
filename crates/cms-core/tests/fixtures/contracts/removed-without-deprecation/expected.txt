@@ -1,0 +1,2 @@
+BREAKING  events.upcoming@1: removed without a deprecation: deprecate it first, and remove it no earlier than two core minor releases later
+result: breaking

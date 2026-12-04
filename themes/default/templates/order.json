@@ -1,0 +1,7 @@
+{
+  "sections": [
+    { "id": "header", "type": "site-header" },
+    { "id": "order", "type": "order-status" },
+    { "id": "footer", "type": "site-footer" }
+  ]
+}

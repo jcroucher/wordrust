@@ -1,0 +1,3 @@
+ok        events.upcoming@1: removed after its deprecation
+ok        events.upcoming@2: added (query)
+result: compatible

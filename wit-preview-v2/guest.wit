@@ -1,0 +1,60 @@
+package cms:guest@2.0.0;
+
+interface handlers {
+  use cms:host/types@2.0.0.{error, payload, invocation};
+  use cms:host/objects@2.0.0.{tx};
+
+  enum lifecycle-phase { install, migrate, start, stop, uninstall }
+
+  variant interceptor-outcome {
+    /// Continue with the payload unchanged.
+    proceed,
+    /// Continue with a replacement payload of the same schema.
+    enrich(payload),
+    /// Abort the transaction with a typed domain error.
+    veto(error),
+  }
+
+  /// Static self-description (contract names + versions handled). The registry builder
+  /// cross-checks it against module.toml. [I]
+  describe: func() -> payload;
+
+  /// Event delivery (at-least-once). `tx` is a host-opened write transaction.
+  on-event: func(inv: invocation, name: string, event-id: string, event: payload, tx: borrow<tx>) -> result<_, error>;
+
+  /// Interceptor inside the caller's transaction.
+  run-interceptor: func(inv: invocation, name: string, input: payload, tx: borrow<tx>) -> interceptor-outcome;
+
+  /// Pure filter. Reads only via objects.read-only().
+  run-filter: func(inv: invocation, name: string, input: payload) -> result<payload, error>;
+
+  /// Command; host commits on ok, rolls back on err.
+  run-command: func(inv: invocation, name: string, input: payload, tx: borrow<tx>) -> result<payload, error>;
+
+  /// Query; reads only via objects.read-only().
+  run-query: func(inv: invocation, name: string, input: payload) -> result<payload, error>;
+
+  /// Background job handler (jobs enqueued by this module, and cron jobs from module.toml). [I]
+  run-job: func(inv: invocation, name: string, job-id: string, attempt: u32, job: payload, tx: borrow<tx>) -> result<_, error>;
+
+  /// Lifecycle phase. `tx` is write for install/migrate/uninstall, read-only for start/stop.
+  lifecycle: func(inv: invocation, phase: lifecycle-phase, from-version: option<string>, tx: borrow<tx>) -> result<_, error>;
+}
+
+/// The world every module targets. wit-component drops imports a module never
+/// calls, and the SDK gates capability APIs behind Cargo features, so a built
+/// component imports only what it uses. The host links only the interfaces the
+/// manifest's capabilities allow (extension-api §4.3).
+world module {
+  import cms:host/types@2.0.0;
+  import cms:host/objects@2.0.0;
+  import cms:host/email@2.0.0;
+  import cms:host/jobs@2.0.0;
+  import cms:host/http-egress@2.0.0;
+  import cms:host/settings@2.0.0;
+  import cms:host/log@2.0.0;
+  import cms:host/context@2.0.0;
+
+
+  export handlers;
+}

@@ -1,0 +1,18 @@
+{#- schema
+name = "Listing title"
+description = "The archive's term, or the search query, as the page's heading."
+pages = false
+
+[settings]
+kind = { type = "select", label = "For", options = ["archive", "search"], default = "archive" }
+blog_heading = { type = "text", label = "Heading when there's no term", default = "Blog", max = 120 }
+-#}
+<h1 class="wp-query-title" data-cms-id="{{ section.cms_id }}">
+{%- if section.settings.kind == "search" -%}
+{%- if page.search %}Results for “{{ page.search }}”{% else %}Search{% endif -%}
+{%- elif page.term -%}
+<span class="wp-query-title__label">{{ page.term.label }}:</span> {{ page.term.name }}
+{%- else -%}
+{{ section.settings.blog_heading }}
+{%- endif -%}
+</h1>

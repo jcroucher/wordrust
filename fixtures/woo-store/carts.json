@@ -1,0 +1,3108 @@
+[
+    {
+        "id": 1,
+        "address": {
+            "country": "NZ",
+            "state": "",
+            "postcode": "6011"
+        },
+        "lines": [
+            {
+                "sku": "BOOK",
+                "qty": 4
+            },
+            {
+                "sku": "TEE-L",
+                "qty": 5
+            }
+        ],
+        "coupons_asked": [],
+        "coupons": [],
+        "shipping": "flat_rate:5",
+        "shipping_rates": [
+            "flat_rate:5"
+        ],
+        "result": {
+            "lines": [
+                {
+                    "sku": "BOOK",
+                    "qty": 4,
+                    "line_subtotal": "51.96",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "51.96",
+                    "line_tax": "0.00"
+                },
+                {
+                    "sku": "TEE-L",
+                    "qty": 5,
+                    "line_subtotal": "137.50",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "137.50",
+                    "line_tax": "0.00"
+                }
+            ],
+            "subtotal": "189.46",
+            "subtotal_tax": "0.00",
+            "discount_total": "0.00",
+            "discount_tax": "0.00",
+            "shipping_total": "25.00",
+            "shipping_tax": "0.00",
+            "cart_contents_total": "189.46",
+            "cart_contents_tax": "0.00",
+            "fee_total": "0.00",
+            "total_tax": "0.00",
+            "total": "214.46",
+            "taxes": []
+        }
+    },
+    {
+        "id": 2,
+        "address": {
+            "country": "GB",
+            "state": "",
+            "postcode": "SW1A 1AA"
+        },
+        "lines": [
+            {
+                "sku": "GIFT",
+                "qty": 3
+            }
+        ],
+        "coupons_asked": [
+            "pct10",
+            "pct10"
+        ],
+        "coupons": [
+            "pct10"
+        ],
+        "shipping": null,
+        "shipping_rates": [],
+        "result": {
+            "lines": [
+                {
+                    "sku": "GIFT",
+                    "qty": 3,
+                    "line_subtotal": "150.00",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "135.00",
+                    "line_tax": "0.00"
+                }
+            ],
+            "subtotal": "150.00",
+            "subtotal_tax": "0.00",
+            "discount_total": "15.00",
+            "discount_tax": "0.00",
+            "shipping_total": "0.00",
+            "shipping_tax": "0.00",
+            "cart_contents_total": "135.00",
+            "cart_contents_tax": "0.00",
+            "fee_total": "0.00",
+            "total_tax": "0.00",
+            "total": "135.00",
+            "taxes": []
+        }
+    },
+    {
+        "id": 3,
+        "address": {
+            "country": "NZ",
+            "state": "",
+            "postcode": "6011"
+        },
+        "lines": [
+            {
+                "sku": "TEE-M",
+                "qty": 5
+            },
+            {
+                "sku": "POSTER",
+                "qty": 4
+            },
+            {
+                "sku": "MUG",
+                "qty": 5
+            }
+        ],
+        "coupons_asked": [],
+        "coupons": [],
+        "shipping": "flat_rate:5",
+        "shipping_rates": [
+            "flat_rate:5"
+        ],
+        "result": {
+            "lines": [
+                {
+                    "sku": "TEE-M",
+                    "qty": 5,
+                    "line_subtotal": "110.00",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "110.00",
+                    "line_tax": "0.00"
+                },
+                {
+                    "sku": "POSTER",
+                    "qty": 4,
+                    "line_subtotal": "29.32",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "29.32",
+                    "line_tax": "0.00"
+                },
+                {
+                    "sku": "MUG",
+                    "qty": 5,
+                    "line_subtotal": "99.75",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "99.75",
+                    "line_tax": "0.00"
+                }
+            ],
+            "subtotal": "239.07",
+            "subtotal_tax": "0.00",
+            "discount_total": "0.00",
+            "discount_tax": "0.00",
+            "shipping_total": "25.00",
+            "shipping_tax": "0.00",
+            "cart_contents_total": "239.07",
+            "cart_contents_tax": "0.00",
+            "fee_total": "0.00",
+            "total_tax": "0.00",
+            "total": "264.07",
+            "taxes": []
+        }
+    },
+    {
+        "id": 4,
+        "address": {
+            "country": "NZ",
+            "state": "",
+            "postcode": "6011"
+        },
+        "lines": [
+            {
+                "sku": "BOOK",
+                "qty": 1
+            },
+            {
+                "sku": "TEE-L",
+                "qty": 2
+            },
+            {
+                "sku": "BOOK",
+                "qty": 1
+            }
+        ],
+        "coupons_asked": [],
+        "coupons": [],
+        "shipping": "flat_rate:5",
+        "shipping_rates": [
+            "flat_rate:5"
+        ],
+        "result": {
+            "lines": [
+                {
+                    "sku": "BOOK",
+                    "qty": 2,
+                    "line_subtotal": "25.98",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "25.98",
+                    "line_tax": "0.00"
+                },
+                {
+                    "sku": "TEE-L",
+                    "qty": 2,
+                    "line_subtotal": "55.00",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "55.00",
+                    "line_tax": "0.00"
+                }
+            ],
+            "subtotal": "80.98",
+            "subtotal_tax": "0.00",
+            "discount_total": "0.00",
+            "discount_tax": "0.00",
+            "shipping_total": "25.00",
+            "shipping_tax": "0.00",
+            "cart_contents_total": "80.98",
+            "cart_contents_tax": "0.00",
+            "fee_total": "0.00",
+            "total_tax": "0.00",
+            "total": "105.98",
+            "taxes": []
+        }
+    },
+    {
+        "id": 5,
+        "address": {
+            "country": "AU",
+            "state": "NSW",
+            "postcode": "2000"
+        },
+        "lines": [
+            {
+                "sku": "LAMP",
+                "qty": 5
+            },
+            {
+                "sku": "GIFT",
+                "qty": 5
+            }
+        ],
+        "coupons_asked": [],
+        "coupons": [],
+        "shipping": "free_shipping:2",
+        "shipping_rates": [
+            "flat_rate:1",
+            "free_shipping:2"
+        ],
+        "result": {
+            "lines": [
+                {
+                    "sku": "LAMP",
+                    "qty": 5,
+                    "line_subtotal": "745.00",
+                    "line_subtotal_tax": "74.50",
+                    "line_total": "745.00",
+                    "line_tax": "74.50"
+                },
+                {
+                    "sku": "GIFT",
+                    "qty": 5,
+                    "line_subtotal": "250.00",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "250.00",
+                    "line_tax": "0.00"
+                }
+            ],
+            "subtotal": "995.00",
+            "subtotal_tax": "74.50",
+            "discount_total": "0.00",
+            "discount_tax": "0.00",
+            "shipping_total": "0.00",
+            "shipping_tax": "0.00",
+            "cart_contents_total": "995.00",
+            "cart_contents_tax": "74.50",
+            "fee_total": "0.00",
+            "total_tax": "74.50",
+            "total": "1069.50",
+            "taxes": {
+                "1": "74.50"
+            }
+        }
+    },
+    {
+        "id": 6,
+        "address": {
+            "country": "GB",
+            "state": "",
+            "postcode": "SW1A 1AA"
+        },
+        "lines": [
+            {
+                "sku": "GIFT",
+                "qty": 3
+            },
+            {
+                "sku": "TEE-S",
+                "qty": 2
+            },
+            {
+                "sku": "POSTER",
+                "qty": 1
+            }
+        ],
+        "coupons_asked": [],
+        "coupons": [],
+        "shipping": "flat_rate:5",
+        "shipping_rates": [
+            "flat_rate:5"
+        ],
+        "result": {
+            "lines": [
+                {
+                    "sku": "GIFT",
+                    "qty": 3,
+                    "line_subtotal": "150.00",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "150.00",
+                    "line_tax": "0.00"
+                },
+                {
+                    "sku": "TEE-S",
+                    "qty": 2,
+                    "line_subtotal": "50.00",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "50.00",
+                    "line_tax": "0.00"
+                },
+                {
+                    "sku": "POSTER",
+                    "qty": 1,
+                    "line_subtotal": "7.33",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "7.33",
+                    "line_tax": "0.00"
+                }
+            ],
+            "subtotal": "207.33",
+            "subtotal_tax": "0.00",
+            "discount_total": "0.00",
+            "discount_tax": "0.00",
+            "shipping_total": "25.00",
+            "shipping_tax": "0.00",
+            "cart_contents_total": "207.33",
+            "cart_contents_tax": "0.00",
+            "fee_total": "0.00",
+            "total_tax": "0.00",
+            "total": "232.33",
+            "taxes": []
+        }
+    },
+    {
+        "id": 7,
+        "address": {
+            "country": "GB",
+            "state": "",
+            "postcode": "SW1A 1AA"
+        },
+        "lines": [
+            {
+                "sku": "LAMP",
+                "qty": 3
+            }
+        ],
+        "coupons_asked": [],
+        "coupons": [],
+        "shipping": "flat_rate:5",
+        "shipping_rates": [
+            "flat_rate:5"
+        ],
+        "result": {
+            "lines": [
+                {
+                    "sku": "LAMP",
+                    "qty": 3,
+                    "line_subtotal": "447.00",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "447.00",
+                    "line_tax": "0.00"
+                }
+            ],
+            "subtotal": "447.00",
+            "subtotal_tax": "0.00",
+            "discount_total": "0.00",
+            "discount_tax": "0.00",
+            "shipping_total": "25.00",
+            "shipping_tax": "0.00",
+            "cart_contents_total": "447.00",
+            "cart_contents_tax": "0.00",
+            "fee_total": "0.00",
+            "total_tax": "0.00",
+            "total": "472.00",
+            "taxes": []
+        }
+    },
+    {
+        "id": 8,
+        "address": {
+            "country": "US",
+            "state": "NY",
+            "postcode": "10001"
+        },
+        "lines": [
+            {
+                "sku": "MUG",
+                "qty": 4
+            },
+            {
+                "sku": "LAMP",
+                "qty": 5
+            }
+        ],
+        "coupons_asked": [],
+        "coupons": [],
+        "shipping": "flat_rate:3",
+        "shipping_rates": [
+            "flat_rate:3"
+        ],
+        "result": {
+            "lines": [
+                {
+                    "sku": "MUG",
+                    "qty": 4,
+                    "line_subtotal": "79.80",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "79.80",
+                    "line_tax": "0.00"
+                },
+                {
+                    "sku": "LAMP",
+                    "qty": 5,
+                    "line_subtotal": "745.00",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "745.00",
+                    "line_tax": "0.00"
+                }
+            ],
+            "subtotal": "824.80",
+            "subtotal_tax": "0.00",
+            "discount_total": "0.00",
+            "discount_tax": "0.00",
+            "shipping_total": "15.00",
+            "shipping_tax": "0.00",
+            "cart_contents_total": "824.80",
+            "cart_contents_tax": "0.00",
+            "fee_total": "0.00",
+            "total_tax": "0.00",
+            "total": "839.80",
+            "taxes": []
+        }
+    },
+    {
+        "id": 9,
+        "address": {
+            "country": "NZ",
+            "state": "",
+            "postcode": "6011"
+        },
+        "lines": [
+            {
+                "sku": "TEE-S",
+                "qty": 4
+            },
+            {
+                "sku": "GIFT",
+                "qty": 3
+            }
+        ],
+        "coupons_asked": [
+            "cart5",
+            "line2"
+        ],
+        "coupons": [
+            "cart5",
+            "line2"
+        ],
+        "shipping": "flat_rate:5",
+        "shipping_rates": [
+            "flat_rate:5"
+        ],
+        "result": {
+            "lines": [
+                {
+                    "sku": "TEE-S",
+                    "qty": 4,
+                    "line_subtotal": "100.00",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "89.16",
+                    "line_tax": "0.00"
+                },
+                {
+                    "sku": "GIFT",
+                    "qty": 3,
+                    "line_subtotal": "150.00",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "141.84",
+                    "line_tax": "0.00"
+                }
+            ],
+            "subtotal": "250.00",
+            "subtotal_tax": "0.00",
+            "discount_total": "19.00",
+            "discount_tax": "0.00",
+            "shipping_total": "25.00",
+            "shipping_tax": "0.00",
+            "cart_contents_total": "231.00",
+            "cart_contents_tax": "0.00",
+            "fee_total": "0.00",
+            "total_tax": "0.00",
+            "total": "256.00",
+            "taxes": []
+        }
+    },
+    {
+        "id": 10,
+        "address": {
+            "country": "US",
+            "state": "NY",
+            "postcode": "10001"
+        },
+        "lines": [
+            {
+                "sku": "GIFT",
+                "qty": 1
+            }
+        ],
+        "coupons_asked": [
+            "solo20"
+        ],
+        "coupons": [
+            "solo20"
+        ],
+        "shipping": null,
+        "shipping_rates": [],
+        "result": {
+            "lines": [
+                {
+                    "sku": "GIFT",
+                    "qty": 1,
+                    "line_subtotal": "50.00",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "40.00",
+                    "line_tax": "0.00"
+                }
+            ],
+            "subtotal": "50.00",
+            "subtotal_tax": "0.00",
+            "discount_total": "10.00",
+            "discount_tax": "0.00",
+            "shipping_total": "0.00",
+            "shipping_tax": "0.00",
+            "cart_contents_total": "40.00",
+            "cart_contents_tax": "0.00",
+            "fee_total": "0.00",
+            "total_tax": "0.00",
+            "total": "40.00",
+            "taxes": []
+        }
+    },
+    {
+        "id": 11,
+        "address": {
+            "country": "US",
+            "state": "CA",
+            "postcode": "90210"
+        },
+        "lines": [
+            {
+                "sku": "POSTER",
+                "qty": 4
+            },
+            {
+                "sku": "POSTER",
+                "qty": 1
+            }
+        ],
+        "coupons_asked": [
+            "line2",
+            "cart5"
+        ],
+        "coupons": [
+            "line2",
+            "cart5"
+        ],
+        "shipping": "flat_rate:3",
+        "shipping_rates": [
+            "flat_rate:3"
+        ],
+        "result": {
+            "lines": [
+                {
+                    "sku": "POSTER",
+                    "qty": 5,
+                    "line_subtotal": "36.65",
+                    "line_subtotal_tax": "3.05",
+                    "line_total": "21.65",
+                    "line_tax": "1.80"
+                }
+            ],
+            "subtotal": "36.65",
+            "subtotal_tax": "3.05",
+            "discount_total": "15.00",
+            "discount_tax": "1.25",
+            "shipping_total": "15.00",
+            "shipping_tax": "1.09",
+            "cart_contents_total": "21.65",
+            "cart_contents_tax": "1.80",
+            "fee_total": "0.00",
+            "total_tax": "2.89",
+            "total": "39.54",
+            "taxes": {
+                "3": "2.66",
+                "4": "0.23"
+            }
+        }
+    },
+    {
+        "id": 12,
+        "address": {
+            "country": "GB",
+            "state": "",
+            "postcode": "SW1A 1AA"
+        },
+        "lines": [
+            {
+                "sku": "TEE-S",
+                "qty": 1
+            },
+            {
+                "sku": "TEE-L",
+                "qty": 5
+            }
+        ],
+        "coupons_asked": [
+            "solo20",
+            "solo20"
+        ],
+        "coupons": [
+            "solo20"
+        ],
+        "shipping": "flat_rate:5",
+        "shipping_rates": [
+            "flat_rate:5"
+        ],
+        "result": {
+            "lines": [
+                {
+                    "sku": "TEE-S",
+                    "qty": 1,
+                    "line_subtotal": "25.00",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "20.00",
+                    "line_tax": "0.00"
+                },
+                {
+                    "sku": "TEE-L",
+                    "qty": 5,
+                    "line_subtotal": "137.50",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "110.00",
+                    "line_tax": "0.00"
+                }
+            ],
+            "subtotal": "162.50",
+            "subtotal_tax": "0.00",
+            "discount_total": "32.50",
+            "discount_tax": "0.00",
+            "shipping_total": "25.00",
+            "shipping_tax": "0.00",
+            "cart_contents_total": "130.00",
+            "cart_contents_tax": "0.00",
+            "fee_total": "0.00",
+            "total_tax": "0.00",
+            "total": "155.00",
+            "taxes": []
+        }
+    },
+    {
+        "id": 13,
+        "address": {
+            "country": "US",
+            "state": "NY",
+            "postcode": "10001"
+        },
+        "lines": [
+            {
+                "sku": "LAMP",
+                "qty": 5
+            },
+            {
+                "sku": "BOOK",
+                "qty": 2
+            }
+        ],
+        "coupons_asked": [
+            "pct15nosale",
+            "line2"
+        ],
+        "coupons": [
+            "pct15nosale",
+            "line2"
+        ],
+        "shipping": "flat_rate:3",
+        "shipping_rates": [
+            "flat_rate:3"
+        ],
+        "result": {
+            "lines": [
+                {
+                    "sku": "LAMP",
+                    "qty": 5,
+                    "line_subtotal": "745.00",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "623.24",
+                    "line_tax": "0.00"
+                },
+                {
+                    "sku": "BOOK",
+                    "qty": 2,
+                    "line_subtotal": "25.98",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "18.09",
+                    "line_tax": "0.00"
+                }
+            ],
+            "subtotal": "770.98",
+            "subtotal_tax": "0.00",
+            "discount_total": "129.65",
+            "discount_tax": "0.00",
+            "shipping_total": "15.00",
+            "shipping_tax": "0.00",
+            "cart_contents_total": "641.33",
+            "cart_contents_tax": "0.00",
+            "fee_total": "0.00",
+            "total_tax": "0.00",
+            "total": "656.33",
+            "taxes": []
+        }
+    },
+    {
+        "id": 14,
+        "address": {
+            "country": "GB",
+            "state": "",
+            "postcode": "SW1A 1AA"
+        },
+        "lines": [
+            {
+                "sku": "TEE-S",
+                "qty": 2
+            },
+            {
+                "sku": "POSTER",
+                "qty": 1
+            },
+            {
+                "sku": "TEE-S",
+                "qty": 5
+            },
+            {
+                "sku": "MUG",
+                "qty": 4
+            }
+        ],
+        "coupons_asked": [],
+        "coupons": [],
+        "shipping": "flat_rate:5",
+        "shipping_rates": [
+            "flat_rate:5"
+        ],
+        "result": {
+            "lines": [
+                {
+                    "sku": "TEE-S",
+                    "qty": 7,
+                    "line_subtotal": "175.00",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "175.00",
+                    "line_tax": "0.00"
+                },
+                {
+                    "sku": "POSTER",
+                    "qty": 1,
+                    "line_subtotal": "7.33",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "7.33",
+                    "line_tax": "0.00"
+                },
+                {
+                    "sku": "MUG",
+                    "qty": 4,
+                    "line_subtotal": "79.80",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "79.80",
+                    "line_tax": "0.00"
+                }
+            ],
+            "subtotal": "262.13",
+            "subtotal_tax": "0.00",
+            "discount_total": "0.00",
+            "discount_tax": "0.00",
+            "shipping_total": "25.00",
+            "shipping_tax": "0.00",
+            "cart_contents_total": "262.13",
+            "cart_contents_tax": "0.00",
+            "fee_total": "0.00",
+            "total_tax": "0.00",
+            "total": "287.13",
+            "taxes": []
+        }
+    },
+    {
+        "id": 15,
+        "address": {
+            "country": "NZ",
+            "state": "",
+            "postcode": "6011"
+        },
+        "lines": [
+            {
+                "sku": "GIFT",
+                "qty": 2
+            }
+        ],
+        "coupons_asked": [
+            "line2",
+            "pct15nosale"
+        ],
+        "coupons": [
+            "line2",
+            "pct15nosale"
+        ],
+        "shipping": null,
+        "shipping_rates": [],
+        "result": {
+            "lines": [
+                {
+                    "sku": "GIFT",
+                    "qty": 2,
+                    "line_subtotal": "100.00",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "81.00",
+                    "line_tax": "0.00"
+                }
+            ],
+            "subtotal": "100.00",
+            "subtotal_tax": "0.00",
+            "discount_total": "19.00",
+            "discount_tax": "0.00",
+            "shipping_total": "0.00",
+            "shipping_tax": "0.00",
+            "cart_contents_total": "81.00",
+            "cart_contents_tax": "0.00",
+            "fee_total": "0.00",
+            "total_tax": "0.00",
+            "total": "81.00",
+            "taxes": []
+        }
+    },
+    {
+        "id": 16,
+        "address": {
+            "country": "GB",
+            "state": "",
+            "postcode": "SW1A 1AA"
+        },
+        "lines": [
+            {
+                "sku": "LAMP",
+                "qty": 2
+            }
+        ],
+        "coupons_asked": [
+            "solo20",
+            "pct15nosale"
+        ],
+        "coupons": [
+            "solo20"
+        ],
+        "shipping": "flat_rate:5",
+        "shipping_rates": [
+            "flat_rate:5"
+        ],
+        "result": {
+            "lines": [
+                {
+                    "sku": "LAMP",
+                    "qty": 2,
+                    "line_subtotal": "298.00",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "238.40",
+                    "line_tax": "0.00"
+                }
+            ],
+            "subtotal": "298.00",
+            "subtotal_tax": "0.00",
+            "discount_total": "59.60",
+            "discount_tax": "0.00",
+            "shipping_total": "25.00",
+            "shipping_tax": "0.00",
+            "cart_contents_total": "238.40",
+            "cart_contents_tax": "0.00",
+            "fee_total": "0.00",
+            "total_tax": "0.00",
+            "total": "263.40",
+            "taxes": []
+        }
+    },
+    {
+        "id": 17,
+        "address": {
+            "country": "US",
+            "state": "CA",
+            "postcode": "90210"
+        },
+        "lines": [
+            {
+                "sku": "POSTER",
+                "qty": 2
+            },
+            {
+                "sku": "TEE-S",
+                "qty": 2
+            }
+        ],
+        "coupons_asked": [
+            "solo20"
+        ],
+        "coupons": [
+            "solo20"
+        ],
+        "shipping": "flat_rate:3",
+        "shipping_rates": [
+            "flat_rate:3"
+        ],
+        "result": {
+            "lines": [
+                {
+                    "sku": "POSTER",
+                    "qty": 2,
+                    "line_subtotal": "14.66",
+                    "line_subtotal_tax": "1.22",
+                    "line_total": "11.73",
+                    "line_tax": "0.98"
+                },
+                {
+                    "sku": "TEE-S",
+                    "qty": 2,
+                    "line_subtotal": "50.00",
+                    "line_subtotal_tax": "4.17",
+                    "line_total": "40.00",
+                    "line_tax": "3.33"
+                }
+            ],
+            "subtotal": "64.66",
+            "subtotal_tax": "5.39",
+            "discount_total": "12.93",
+            "discount_tax": "1.08",
+            "shipping_total": "15.00",
+            "shipping_tax": "1.09",
+            "cart_contents_total": "51.73",
+            "cart_contents_tax": "4.31",
+            "fee_total": "0.00",
+            "total_tax": "5.40",
+            "total": "72.13",
+            "taxes": {
+                "3": "4.84",
+                "4": "0.56"
+            }
+        }
+    },
+    {
+        "id": 18,
+        "address": {
+            "country": "NZ",
+            "state": "",
+            "postcode": "6011"
+        },
+        "lines": [
+            {
+                "sku": "TEE-L",
+                "qty": 2
+            },
+            {
+                "sku": "GIFT",
+                "qty": 4
+            },
+            {
+                "sku": "TEE-L",
+                "qty": 1
+            }
+        ],
+        "coupons_asked": [],
+        "coupons": [],
+        "shipping": "flat_rate:5",
+        "shipping_rates": [
+            "flat_rate:5"
+        ],
+        "result": {
+            "lines": [
+                {
+                    "sku": "TEE-L",
+                    "qty": 3,
+                    "line_subtotal": "82.50",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "82.50",
+                    "line_tax": "0.00"
+                },
+                {
+                    "sku": "GIFT",
+                    "qty": 4,
+                    "line_subtotal": "200.00",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "200.00",
+                    "line_tax": "0.00"
+                }
+            ],
+            "subtotal": "282.50",
+            "subtotal_tax": "0.00",
+            "discount_total": "0.00",
+            "discount_tax": "0.00",
+            "shipping_total": "25.00",
+            "shipping_tax": "0.00",
+            "cart_contents_total": "282.50",
+            "cart_contents_tax": "0.00",
+            "fee_total": "0.00",
+            "total_tax": "0.00",
+            "total": "307.50",
+            "taxes": []
+        }
+    },
+    {
+        "id": 19,
+        "address": {
+            "country": "AU",
+            "state": "QLD",
+            "postcode": "4000"
+        },
+        "lines": [
+            {
+                "sku": "LAMP",
+                "qty": 3
+            },
+            {
+                "sku": "BOOK",
+                "qty": 3
+            }
+        ],
+        "coupons_asked": [
+            "line2"
+        ],
+        "coupons": [
+            "line2"
+        ],
+        "shipping": "flat_rate:1",
+        "shipping_rates": [
+            "flat_rate:1",
+            "free_shipping:2"
+        ],
+        "result": {
+            "lines": [
+                {
+                    "sku": "LAMP",
+                    "qty": 3,
+                    "line_subtotal": "447.00",
+                    "line_subtotal_tax": "44.70",
+                    "line_total": "441.00",
+                    "line_tax": "44.10"
+                },
+                {
+                    "sku": "BOOK",
+                    "qty": 3,
+                    "line_subtotal": "38.97",
+                    "line_subtotal_tax": "1.95",
+                    "line_total": "32.97",
+                    "line_tax": "1.65"
+                }
+            ],
+            "subtotal": "485.97",
+            "subtotal_tax": "46.65",
+            "discount_total": "12.00",
+            "discount_tax": "0.90",
+            "shipping_total": "10.00",
+            "shipping_tax": "1.00",
+            "cart_contents_total": "473.97",
+            "cart_contents_tax": "45.75",
+            "fee_total": "0.00",
+            "total_tax": "46.75",
+            "total": "530.72",
+            "taxes": {
+                "1": "45.10",
+                "2": "1.65"
+            }
+        }
+    },
+    {
+        "id": 20,
+        "address": {
+            "country": "NZ",
+            "state": "",
+            "postcode": "6011"
+        },
+        "lines": [
+            {
+                "sku": "TEE-S",
+                "qty": 3
+            },
+            {
+                "sku": "TEE-S",
+                "qty": 3
+            },
+            {
+                "sku": "BOOK",
+                "qty": 3
+            },
+            {
+                "sku": "TEE-L",
+                "qty": 1
+            }
+        ],
+        "coupons_asked": [
+            "pct10",
+            "pct10"
+        ],
+        "coupons": [
+            "pct10"
+        ],
+        "shipping": "flat_rate:5",
+        "shipping_rates": [
+            "flat_rate:5"
+        ],
+        "result": {
+            "lines": [
+                {
+                    "sku": "TEE-S",
+                    "qty": 6,
+                    "line_subtotal": "150.00",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "135.00",
+                    "line_tax": "0.00"
+                },
+                {
+                    "sku": "BOOK",
+                    "qty": 3,
+                    "line_subtotal": "38.97",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "35.08",
+                    "line_tax": "0.00"
+                },
+                {
+                    "sku": "TEE-L",
+                    "qty": 1,
+                    "line_subtotal": "27.50",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "24.74",
+                    "line_tax": "0.00"
+                }
+            ],
+            "subtotal": "216.47",
+            "subtotal_tax": "0.00",
+            "discount_total": "21.65",
+            "discount_tax": "0.00",
+            "shipping_total": "25.00",
+            "shipping_tax": "0.00",
+            "cart_contents_total": "194.82",
+            "cart_contents_tax": "0.00",
+            "fee_total": "0.00",
+            "total_tax": "0.00",
+            "total": "219.82",
+            "taxes": []
+        }
+    },
+    {
+        "id": 21,
+        "address": {
+            "country": "AU",
+            "state": "NSW",
+            "postcode": "2000"
+        },
+        "lines": [
+            {
+                "sku": "TEE-S",
+                "qty": 3
+            },
+            {
+                "sku": "BOOK",
+                "qty": 3
+            },
+            {
+                "sku": "BOOK",
+                "qty": 2
+            }
+        ],
+        "coupons_asked": [
+            "solo20",
+            "pct15nosale"
+        ],
+        "coupons": [
+            "solo20"
+        ],
+        "shipping": "free_shipping:2",
+        "shipping_rates": [
+            "flat_rate:1",
+            "free_shipping:2"
+        ],
+        "result": {
+            "lines": [
+                {
+                    "sku": "TEE-S",
+                    "qty": 3,
+                    "line_subtotal": "75.00",
+                    "line_subtotal_tax": "7.50",
+                    "line_total": "60.00",
+                    "line_tax": "6.00"
+                },
+                {
+                    "sku": "BOOK",
+                    "qty": 5,
+                    "line_subtotal": "64.95",
+                    "line_subtotal_tax": "3.25",
+                    "line_total": "51.96",
+                    "line_tax": "2.60"
+                }
+            ],
+            "subtotal": "139.95",
+            "subtotal_tax": "10.75",
+            "discount_total": "27.99",
+            "discount_tax": "2.15",
+            "shipping_total": "0.00",
+            "shipping_tax": "0.00",
+            "cart_contents_total": "111.96",
+            "cart_contents_tax": "8.60",
+            "fee_total": "0.00",
+            "total_tax": "8.60",
+            "total": "120.56",
+            "taxes": {
+                "1": "6.00",
+                "2": "2.60"
+            }
+        }
+    },
+    {
+        "id": 22,
+        "address": {
+            "country": "US",
+            "state": "NY",
+            "postcode": "10001"
+        },
+        "lines": [
+            {
+                "sku": "GIFT",
+                "qty": 5
+            },
+            {
+                "sku": "TEE-S",
+                "qty": 1
+            }
+        ],
+        "coupons_asked": [
+            "pct10"
+        ],
+        "coupons": [
+            "pct10"
+        ],
+        "shipping": "flat_rate:3",
+        "shipping_rates": [
+            "flat_rate:3"
+        ],
+        "result": {
+            "lines": [
+                {
+                    "sku": "GIFT",
+                    "qty": 5,
+                    "line_subtotal": "250.00",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "225.00",
+                    "line_tax": "0.00"
+                },
+                {
+                    "sku": "TEE-S",
+                    "qty": 1,
+                    "line_subtotal": "25.00",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "22.50",
+                    "line_tax": "0.00"
+                }
+            ],
+            "subtotal": "275.00",
+            "subtotal_tax": "0.00",
+            "discount_total": "27.50",
+            "discount_tax": "0.00",
+            "shipping_total": "15.00",
+            "shipping_tax": "0.00",
+            "cart_contents_total": "247.50",
+            "cart_contents_tax": "0.00",
+            "fee_total": "0.00",
+            "total_tax": "0.00",
+            "total": "262.50",
+            "taxes": []
+        }
+    },
+    {
+        "id": 23,
+        "address": {
+            "country": "US",
+            "state": "CA",
+            "postcode": "90210"
+        },
+        "lines": [
+            {
+                "sku": "MUG",
+                "qty": 1
+            },
+            {
+                "sku": "GIFT",
+                "qty": 3
+            },
+            {
+                "sku": "MUG",
+                "qty": 3
+            }
+        ],
+        "coupons_asked": [
+            "freeship",
+            "line2"
+        ],
+        "coupons": [
+            "freeship",
+            "line2"
+        ],
+        "shipping": "flat_rate:3",
+        "shipping_rates": [
+            "flat_rate:3",
+            "free_shipping:4"
+        ],
+        "result": {
+            "lines": [
+                {
+                    "sku": "MUG",
+                    "qty": 4,
+                    "line_subtotal": "79.80",
+                    "line_subtotal_tax": "6.65",
+                    "line_total": "71.80",
+                    "line_tax": "5.98"
+                },
+                {
+                    "sku": "GIFT",
+                    "qty": 3,
+                    "line_subtotal": "150.00",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "144.00",
+                    "line_tax": "0.00"
+                }
+            ],
+            "subtotal": "229.80",
+            "subtotal_tax": "6.65",
+            "discount_total": "14.00",
+            "discount_tax": "0.67",
+            "shipping_total": "15.00",
+            "shipping_tax": "1.09",
+            "cart_contents_total": "215.80",
+            "cart_contents_tax": "5.98",
+            "fee_total": "0.00",
+            "total_tax": "7.07",
+            "total": "237.87",
+            "taxes": {
+                "3": "6.30",
+                "4": "0.77"
+            }
+        }
+    },
+    {
+        "id": 24,
+        "address": {
+            "country": "US",
+            "state": "NY",
+            "postcode": "10001"
+        },
+        "lines": [
+            {
+                "sku": "TEE-S",
+                "qty": 5
+            },
+            {
+                "sku": "TEE-S",
+                "qty": 2
+            }
+        ],
+        "coupons_asked": [
+            "pct10"
+        ],
+        "coupons": [
+            "pct10"
+        ],
+        "shipping": "flat_rate:3",
+        "shipping_rates": [
+            "flat_rate:3"
+        ],
+        "result": {
+            "lines": [
+                {
+                    "sku": "TEE-S",
+                    "qty": 7,
+                    "line_subtotal": "175.00",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "157.50",
+                    "line_tax": "0.00"
+                }
+            ],
+            "subtotal": "175.00",
+            "subtotal_tax": "0.00",
+            "discount_total": "17.50",
+            "discount_tax": "0.00",
+            "shipping_total": "15.00",
+            "shipping_tax": "0.00",
+            "cart_contents_total": "157.50",
+            "cart_contents_tax": "0.00",
+            "fee_total": "0.00",
+            "total_tax": "0.00",
+            "total": "172.50",
+            "taxes": []
+        }
+    },
+    {
+        "id": 25,
+        "address": {
+            "country": "GB",
+            "state": "",
+            "postcode": "SW1A 1AA"
+        },
+        "lines": [
+            {
+                "sku": "GIFT",
+                "qty": 2
+            },
+            {
+                "sku": "POSTER",
+                "qty": 2
+            },
+            {
+                "sku": "LAMP",
+                "qty": 3
+            },
+            {
+                "sku": "TEE-S",
+                "qty": 3
+            }
+        ],
+        "coupons_asked": [
+            "pct15nosale"
+        ],
+        "coupons": [
+            "pct15nosale"
+        ],
+        "shipping": "flat_rate:5",
+        "shipping_rates": [
+            "flat_rate:5"
+        ],
+        "result": {
+            "lines": [
+                {
+                    "sku": "GIFT",
+                    "qty": 2,
+                    "line_subtotal": "100.00",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "85.00",
+                    "line_tax": "0.00"
+                },
+                {
+                    "sku": "POSTER",
+                    "qty": 2,
+                    "line_subtotal": "14.66",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "12.47",
+                    "line_tax": "0.00"
+                },
+                {
+                    "sku": "LAMP",
+                    "qty": 3,
+                    "line_subtotal": "447.00",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "379.94",
+                    "line_tax": "0.00"
+                },
+                {
+                    "sku": "TEE-S",
+                    "qty": 3,
+                    "line_subtotal": "75.00",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "63.75",
+                    "line_tax": "0.00"
+                }
+            ],
+            "subtotal": "636.66",
+            "subtotal_tax": "0.00",
+            "discount_total": "95.50",
+            "discount_tax": "0.00",
+            "shipping_total": "25.00",
+            "shipping_tax": "0.00",
+            "cart_contents_total": "541.16",
+            "cart_contents_tax": "0.00",
+            "fee_total": "0.00",
+            "total_tax": "0.00",
+            "total": "566.16",
+            "taxes": []
+        }
+    },
+    {
+        "id": 26,
+        "address": {
+            "country": "AU",
+            "state": "QLD",
+            "postcode": "4000"
+        },
+        "lines": [
+            {
+                "sku": "TEE-S",
+                "qty": 3
+            },
+            {
+                "sku": "LAMP",
+                "qty": 1
+            }
+        ],
+        "coupons_asked": [
+            "pct10",
+            "pct15nosale"
+        ],
+        "coupons": [
+            "pct10",
+            "pct15nosale"
+        ],
+        "shipping": "flat_rate:1",
+        "shipping_rates": [
+            "flat_rate:1",
+            "free_shipping:2"
+        ],
+        "result": {
+            "lines": [
+                {
+                    "sku": "TEE-S",
+                    "qty": 3,
+                    "line_subtotal": "75.00",
+                    "line_subtotal_tax": "7.50",
+                    "line_total": "56.25",
+                    "line_tax": "5.63"
+                },
+                {
+                    "sku": "LAMP",
+                    "qty": 1,
+                    "line_subtotal": "149.00",
+                    "line_subtotal_tax": "14.90",
+                    "line_total": "111.75",
+                    "line_tax": "11.18"
+                }
+            ],
+            "subtotal": "224.00",
+            "subtotal_tax": "22.40",
+            "discount_total": "56.00",
+            "discount_tax": "5.60",
+            "shipping_total": "10.00",
+            "shipping_tax": "1.00",
+            "cart_contents_total": "168.00",
+            "cart_contents_tax": "16.81",
+            "fee_total": "0.00",
+            "total_tax": "17.81",
+            "total": "195.81",
+            "taxes": {
+                "1": "17.81"
+            }
+        }
+    },
+    {
+        "id": 27,
+        "address": {
+            "country": "AU",
+            "state": "NSW",
+            "postcode": "2000"
+        },
+        "lines": [
+            {
+                "sku": "BOOK",
+                "qty": 3
+            }
+        ],
+        "coupons_asked": [
+            "solo20"
+        ],
+        "coupons": [
+            "solo20"
+        ],
+        "shipping": "flat_rate:1",
+        "shipping_rates": [
+            "flat_rate:1"
+        ],
+        "result": {
+            "lines": [
+                {
+                    "sku": "BOOK",
+                    "qty": 3,
+                    "line_subtotal": "38.97",
+                    "line_subtotal_tax": "1.95",
+                    "line_total": "31.18",
+                    "line_tax": "1.56"
+                }
+            ],
+            "subtotal": "38.97",
+            "subtotal_tax": "1.95",
+            "discount_total": "7.79",
+            "discount_tax": "0.39",
+            "shipping_total": "10.00",
+            "shipping_tax": "0.50",
+            "cart_contents_total": "31.18",
+            "cart_contents_tax": "1.56",
+            "fee_total": "0.00",
+            "total_tax": "2.06",
+            "total": "43.24",
+            "taxes": {
+                "2": "2.06"
+            }
+        }
+    },
+    {
+        "id": 28,
+        "address": {
+            "country": "AU",
+            "state": "QLD",
+            "postcode": "4000"
+        },
+        "lines": [
+            {
+                "sku": "GIFT",
+                "qty": 4
+            }
+        ],
+        "coupons_asked": [
+            "pct10"
+        ],
+        "coupons": [
+            "pct10"
+        ],
+        "shipping": null,
+        "shipping_rates": [],
+        "result": {
+            "lines": [
+                {
+                    "sku": "GIFT",
+                    "qty": 4,
+                    "line_subtotal": "200.00",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "180.00",
+                    "line_tax": "0.00"
+                }
+            ],
+            "subtotal": "200.00",
+            "subtotal_tax": "0.00",
+            "discount_total": "20.00",
+            "discount_tax": "0.00",
+            "shipping_total": "0.00",
+            "shipping_tax": "0.00",
+            "cart_contents_total": "180.00",
+            "cart_contents_tax": "0.00",
+            "fee_total": "0.00",
+            "total_tax": "0.00",
+            "total": "180.00",
+            "taxes": []
+        }
+    },
+    {
+        "id": 29,
+        "address": {
+            "country": "AU",
+            "state": "NSW",
+            "postcode": "2000"
+        },
+        "lines": [
+            {
+                "sku": "TEE-M",
+                "qty": 1
+            }
+        ],
+        "coupons_asked": [],
+        "coupons": [],
+        "shipping": "flat_rate:1",
+        "shipping_rates": [
+            "flat_rate:1"
+        ],
+        "result": {
+            "lines": [
+                {
+                    "sku": "TEE-M",
+                    "qty": 1,
+                    "line_subtotal": "22.00",
+                    "line_subtotal_tax": "2.20",
+                    "line_total": "22.00",
+                    "line_tax": "2.20"
+                }
+            ],
+            "subtotal": "22.00",
+            "subtotal_tax": "2.20",
+            "discount_total": "0.00",
+            "discount_tax": "0.00",
+            "shipping_total": "10.00",
+            "shipping_tax": "1.00",
+            "cart_contents_total": "22.00",
+            "cart_contents_tax": "2.20",
+            "fee_total": "0.00",
+            "total_tax": "3.20",
+            "total": "35.20",
+            "taxes": {
+                "1": "3.20"
+            }
+        }
+    },
+    {
+        "id": 30,
+        "address": {
+            "country": "AU",
+            "state": "NSW",
+            "postcode": "2000"
+        },
+        "lines": [
+            {
+                "sku": "TEE-M",
+                "qty": 2
+            },
+            {
+                "sku": "TEE-S",
+                "qty": 3
+            },
+            {
+                "sku": "GIFT",
+                "qty": 1
+            },
+            {
+                "sku": "LAMP",
+                "qty": 5
+            }
+        ],
+        "coupons_asked": [
+            "freeship",
+            "pct10"
+        ],
+        "coupons": [
+            "freeship",
+            "pct10"
+        ],
+        "shipping": "free_shipping:2",
+        "shipping_rates": [
+            "flat_rate:1",
+            "free_shipping:2"
+        ],
+        "result": {
+            "lines": [
+                {
+                    "sku": "TEE-M",
+                    "qty": 2,
+                    "line_subtotal": "44.00",
+                    "line_subtotal_tax": "4.40",
+                    "line_total": "39.60",
+                    "line_tax": "3.96"
+                },
+                {
+                    "sku": "TEE-S",
+                    "qty": 3,
+                    "line_subtotal": "75.00",
+                    "line_subtotal_tax": "7.50",
+                    "line_total": "67.50",
+                    "line_tax": "6.75"
+                },
+                {
+                    "sku": "GIFT",
+                    "qty": 1,
+                    "line_subtotal": "50.00",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "45.00",
+                    "line_tax": "0.00"
+                },
+                {
+                    "sku": "LAMP",
+                    "qty": 5,
+                    "line_subtotal": "745.00",
+                    "line_subtotal_tax": "74.50",
+                    "line_total": "670.50",
+                    "line_tax": "67.05"
+                }
+            ],
+            "subtotal": "914.00",
+            "subtotal_tax": "86.40",
+            "discount_total": "91.40",
+            "discount_tax": "8.64",
+            "shipping_total": "0.00",
+            "shipping_tax": "0.00",
+            "cart_contents_total": "822.60",
+            "cart_contents_tax": "77.76",
+            "fee_total": "0.00",
+            "total_tax": "77.76",
+            "total": "900.36",
+            "taxes": {
+                "1": "77.76"
+            }
+        }
+    },
+    {
+        "id": 31,
+        "address": {
+            "country": "GB",
+            "state": "",
+            "postcode": "SW1A 1AA"
+        },
+        "lines": [
+            {
+                "sku": "TEE-S",
+                "qty": 2
+            },
+            {
+                "sku": "TEE-S",
+                "qty": 2
+            },
+            {
+                "sku": "BOOK",
+                "qty": 2
+            }
+        ],
+        "coupons_asked": [],
+        "coupons": [],
+        "shipping": "flat_rate:5",
+        "shipping_rates": [
+            "flat_rate:5"
+        ],
+        "result": {
+            "lines": [
+                {
+                    "sku": "TEE-S",
+                    "qty": 4,
+                    "line_subtotal": "100.00",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "100.00",
+                    "line_tax": "0.00"
+                },
+                {
+                    "sku": "BOOK",
+                    "qty": 2,
+                    "line_subtotal": "25.98",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "25.98",
+                    "line_tax": "0.00"
+                }
+            ],
+            "subtotal": "125.98",
+            "subtotal_tax": "0.00",
+            "discount_total": "0.00",
+            "discount_tax": "0.00",
+            "shipping_total": "25.00",
+            "shipping_tax": "0.00",
+            "cart_contents_total": "125.98",
+            "cart_contents_tax": "0.00",
+            "fee_total": "0.00",
+            "total_tax": "0.00",
+            "total": "150.98",
+            "taxes": []
+        }
+    },
+    {
+        "id": 32,
+        "address": {
+            "country": "US",
+            "state": "NY",
+            "postcode": "10001"
+        },
+        "lines": [
+            {
+                "sku": "LAMP",
+                "qty": 2
+            },
+            {
+                "sku": "POSTER",
+                "qty": 2
+            },
+            {
+                "sku": "TEE-L",
+                "qty": 2
+            }
+        ],
+        "coupons_asked": [
+            "cart5",
+            "line2"
+        ],
+        "coupons": [
+            "cart5",
+            "line2"
+        ],
+        "shipping": "flat_rate:3",
+        "shipping_rates": [
+            "flat_rate:3"
+        ],
+        "result": {
+            "lines": [
+                {
+                    "sku": "LAMP",
+                    "qty": 2,
+                    "line_subtotal": "298.00",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "292.32",
+                    "line_tax": "0.00"
+                },
+                {
+                    "sku": "POSTER",
+                    "qty": 2,
+                    "line_subtotal": "14.66",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "9.00",
+                    "line_tax": "0.00"
+                },
+                {
+                    "sku": "TEE-L",
+                    "qty": 2,
+                    "line_subtotal": "55.00",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "49.34",
+                    "line_tax": "0.00"
+                }
+            ],
+            "subtotal": "367.66",
+            "subtotal_tax": "0.00",
+            "discount_total": "17.00",
+            "discount_tax": "0.00",
+            "shipping_total": "15.00",
+            "shipping_tax": "0.00",
+            "cart_contents_total": "350.66",
+            "cart_contents_tax": "0.00",
+            "fee_total": "0.00",
+            "total_tax": "0.00",
+            "total": "365.66",
+            "taxes": []
+        }
+    },
+    {
+        "id": 33,
+        "address": {
+            "country": "AU",
+            "state": "QLD",
+            "postcode": "4000"
+        },
+        "lines": [
+            {
+                "sku": "LAMP",
+                "qty": 3
+            },
+            {
+                "sku": "POSTER",
+                "qty": 4
+            },
+            {
+                "sku": "BOOK",
+                "qty": 1
+            }
+        ],
+        "coupons_asked": [
+            "pct10",
+            "freeship"
+        ],
+        "coupons": [
+            "pct10",
+            "freeship"
+        ],
+        "shipping": "free_shipping:2",
+        "shipping_rates": [
+            "flat_rate:1",
+            "free_shipping:2"
+        ],
+        "result": {
+            "lines": [
+                {
+                    "sku": "LAMP",
+                    "qty": 3,
+                    "line_subtotal": "447.00",
+                    "line_subtotal_tax": "44.70",
+                    "line_total": "402.29",
+                    "line_tax": "40.23"
+                },
+                {
+                    "sku": "POSTER",
+                    "qty": 4,
+                    "line_subtotal": "29.32",
+                    "line_subtotal_tax": "2.93",
+                    "line_total": "26.39",
+                    "line_tax": "2.64"
+                },
+                {
+                    "sku": "BOOK",
+                    "qty": 1,
+                    "line_subtotal": "12.99",
+                    "line_subtotal_tax": "0.65",
+                    "line_total": "11.70",
+                    "line_tax": "0.59"
+                }
+            ],
+            "subtotal": "489.31",
+            "subtotal_tax": "48.28",
+            "discount_total": "48.93",
+            "discount_tax": "4.83",
+            "shipping_total": "0.00",
+            "shipping_tax": "0.00",
+            "cart_contents_total": "440.38",
+            "cart_contents_tax": "43.46",
+            "fee_total": "0.00",
+            "total_tax": "43.46",
+            "total": "483.84",
+            "taxes": {
+                "1": "42.87",
+                "2": "0.59"
+            }
+        }
+    },
+    {
+        "id": 34,
+        "address": {
+            "country": "NZ",
+            "state": "",
+            "postcode": "6011"
+        },
+        "lines": [
+            {
+                "sku": "TEE-L",
+                "qty": 2
+            },
+            {
+                "sku": "TEE-L",
+                "qty": 4
+            }
+        ],
+        "coupons_asked": [
+            "freeship",
+            "freeship"
+        ],
+        "coupons": [
+            "freeship"
+        ],
+        "shipping": "flat_rate:5",
+        "shipping_rates": [
+            "flat_rate:5"
+        ],
+        "result": {
+            "lines": [
+                {
+                    "sku": "TEE-L",
+                    "qty": 6,
+                    "line_subtotal": "165.00",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "165.00",
+                    "line_tax": "0.00"
+                }
+            ],
+            "subtotal": "165.00",
+            "subtotal_tax": "0.00",
+            "discount_total": "0.00",
+            "discount_tax": "0.00",
+            "shipping_total": "25.00",
+            "shipping_tax": "0.00",
+            "cart_contents_total": "165.00",
+            "cart_contents_tax": "0.00",
+            "fee_total": "0.00",
+            "total_tax": "0.00",
+            "total": "190.00",
+            "taxes": []
+        }
+    },
+    {
+        "id": 35,
+        "address": {
+            "country": "NZ",
+            "state": "",
+            "postcode": "6011"
+        },
+        "lines": [
+            {
+                "sku": "BOOK",
+                "qty": 5
+            }
+        ],
+        "coupons_asked": [],
+        "coupons": [],
+        "shipping": "flat_rate:5",
+        "shipping_rates": [
+            "flat_rate:5"
+        ],
+        "result": {
+            "lines": [
+                {
+                    "sku": "BOOK",
+                    "qty": 5,
+                    "line_subtotal": "64.95",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "64.95",
+                    "line_tax": "0.00"
+                }
+            ],
+            "subtotal": "64.95",
+            "subtotal_tax": "0.00",
+            "discount_total": "0.00",
+            "discount_tax": "0.00",
+            "shipping_total": "25.00",
+            "shipping_tax": "0.00",
+            "cart_contents_total": "64.95",
+            "cart_contents_tax": "0.00",
+            "fee_total": "0.00",
+            "total_tax": "0.00",
+            "total": "89.95",
+            "taxes": []
+        }
+    },
+    {
+        "id": 36,
+        "address": {
+            "country": "GB",
+            "state": "",
+            "postcode": "SW1A 1AA"
+        },
+        "lines": [
+            {
+                "sku": "GIFT",
+                "qty": 1
+            },
+            {
+                "sku": "MUG",
+                "qty": 5
+            },
+            {
+                "sku": "MUG",
+                "qty": 2
+            }
+        ],
+        "coupons_asked": [
+            "freeship"
+        ],
+        "coupons": [
+            "freeship"
+        ],
+        "shipping": "flat_rate:5",
+        "shipping_rates": [
+            "flat_rate:5"
+        ],
+        "result": {
+            "lines": [
+                {
+                    "sku": "GIFT",
+                    "qty": 1,
+                    "line_subtotal": "50.00",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "50.00",
+                    "line_tax": "0.00"
+                },
+                {
+                    "sku": "MUG",
+                    "qty": 7,
+                    "line_subtotal": "139.65",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "139.65",
+                    "line_tax": "0.00"
+                }
+            ],
+            "subtotal": "189.65",
+            "subtotal_tax": "0.00",
+            "discount_total": "0.00",
+            "discount_tax": "0.00",
+            "shipping_total": "25.00",
+            "shipping_tax": "0.00",
+            "cart_contents_total": "189.65",
+            "cart_contents_tax": "0.00",
+            "fee_total": "0.00",
+            "total_tax": "0.00",
+            "total": "214.65",
+            "taxes": []
+        }
+    },
+    {
+        "id": 37,
+        "address": {
+            "country": "AU",
+            "state": "NSW",
+            "postcode": "2000"
+        },
+        "lines": [
+            {
+                "sku": "POSTER",
+                "qty": 1
+            },
+            {
+                "sku": "MUG",
+                "qty": 2
+            }
+        ],
+        "coupons_asked": [
+            "pct10"
+        ],
+        "coupons": [
+            "pct10"
+        ],
+        "shipping": "flat_rate:1",
+        "shipping_rates": [
+            "flat_rate:1"
+        ],
+        "result": {
+            "lines": [
+                {
+                    "sku": "POSTER",
+                    "qty": 1,
+                    "line_subtotal": "7.33",
+                    "line_subtotal_tax": "0.73",
+                    "line_total": "6.60",
+                    "line_tax": "0.66"
+                },
+                {
+                    "sku": "MUG",
+                    "qty": 2,
+                    "line_subtotal": "39.90",
+                    "line_subtotal_tax": "3.99",
+                    "line_total": "35.91",
+                    "line_tax": "3.59"
+                }
+            ],
+            "subtotal": "47.23",
+            "subtotal_tax": "4.72",
+            "discount_total": "4.72",
+            "discount_tax": "0.47",
+            "shipping_total": "10.00",
+            "shipping_tax": "1.00",
+            "cart_contents_total": "42.51",
+            "cart_contents_tax": "4.25",
+            "fee_total": "0.00",
+            "total_tax": "5.25",
+            "total": "57.76",
+            "taxes": {
+                "1": "5.25"
+            }
+        }
+    },
+    {
+        "id": 38,
+        "address": {
+            "country": "US",
+            "state": "CA",
+            "postcode": "90210"
+        },
+        "lines": [
+            {
+                "sku": "TEE-L",
+                "qty": 5
+            }
+        ],
+        "coupons_asked": [
+            "solo20"
+        ],
+        "coupons": [
+            "solo20"
+        ],
+        "shipping": "flat_rate:3",
+        "shipping_rates": [
+            "flat_rate:3"
+        ],
+        "result": {
+            "lines": [
+                {
+                    "sku": "TEE-L",
+                    "qty": 5,
+                    "line_subtotal": "137.50",
+                    "line_subtotal_tax": "11.44",
+                    "line_total": "110.00",
+                    "line_tax": "9.16"
+                }
+            ],
+            "subtotal": "137.50",
+            "subtotal_tax": "11.44",
+            "discount_total": "27.50",
+            "discount_tax": "2.29",
+            "shipping_total": "15.00",
+            "shipping_tax": "1.09",
+            "cart_contents_total": "110.00",
+            "cart_contents_tax": "9.16",
+            "fee_total": "0.00",
+            "total_tax": "10.25",
+            "total": "135.25",
+            "taxes": {
+                "3": "9.07",
+                "4": "1.18"
+            }
+        }
+    },
+    {
+        "id": 39,
+        "address": {
+            "country": "AU",
+            "state": "QLD",
+            "postcode": "4000"
+        },
+        "lines": [
+            {
+                "sku": "GIFT",
+                "qty": 3
+            },
+            {
+                "sku": "GIFT",
+                "qty": 5
+            },
+            {
+                "sku": "BOOK",
+                "qty": 1
+            }
+        ],
+        "coupons_asked": [
+            "cart5"
+        ],
+        "coupons": [
+            "cart5"
+        ],
+        "shipping": "free_shipping:2",
+        "shipping_rates": [
+            "flat_rate:1",
+            "free_shipping:2"
+        ],
+        "result": {
+            "lines": [
+                {
+                    "sku": "GIFT",
+                    "qty": 8,
+                    "line_subtotal": "400.00",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "395.55",
+                    "line_tax": "0.00"
+                },
+                {
+                    "sku": "BOOK",
+                    "qty": 1,
+                    "line_subtotal": "12.99",
+                    "line_subtotal_tax": "0.65",
+                    "line_total": "12.44",
+                    "line_tax": "0.62"
+                }
+            ],
+            "subtotal": "412.99",
+            "subtotal_tax": "0.65",
+            "discount_total": "5.00",
+            "discount_tax": "0.03",
+            "shipping_total": "0.00",
+            "shipping_tax": "0.00",
+            "cart_contents_total": "407.99",
+            "cart_contents_tax": "0.62",
+            "fee_total": "0.00",
+            "total_tax": "0.62",
+            "total": "408.61",
+            "taxes": {
+                "2": "0.62"
+            }
+        }
+    },
+    {
+        "id": 40,
+        "address": {
+            "country": "US",
+            "state": "CA",
+            "postcode": "90210"
+        },
+        "lines": [
+            {
+                "sku": "TEE-S",
+                "qty": 2
+            },
+            {
+                "sku": "TEE-L",
+                "qty": 4
+            },
+            {
+                "sku": "GIFT",
+                "qty": 4
+            }
+        ],
+        "coupons_asked": [
+            "solo20"
+        ],
+        "coupons": [
+            "solo20"
+        ],
+        "shipping": "flat_rate:3",
+        "shipping_rates": [
+            "flat_rate:3"
+        ],
+        "result": {
+            "lines": [
+                {
+                    "sku": "TEE-S",
+                    "qty": 2,
+                    "line_subtotal": "50.00",
+                    "line_subtotal_tax": "4.17",
+                    "line_total": "40.00",
+                    "line_tax": "3.33"
+                },
+                {
+                    "sku": "TEE-L",
+                    "qty": 4,
+                    "line_subtotal": "110.00",
+                    "line_subtotal_tax": "9.16",
+                    "line_total": "88.00",
+                    "line_tax": "7.32"
+                },
+                {
+                    "sku": "GIFT",
+                    "qty": 4,
+                    "line_subtotal": "200.00",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "160.00",
+                    "line_tax": "0.00"
+                }
+            ],
+            "subtotal": "360.00",
+            "subtotal_tax": "13.33",
+            "discount_total": "72.00",
+            "discount_tax": "2.66",
+            "shipping_total": "15.00",
+            "shipping_tax": "1.09",
+            "cart_contents_total": "288.00",
+            "cart_contents_tax": "10.65",
+            "fee_total": "0.00",
+            "total_tax": "11.74",
+            "total": "314.74",
+            "taxes": {
+                "3": "10.37",
+                "4": "1.37"
+            }
+        }
+    },
+    {
+        "id": 41,
+        "address": {
+            "country": "GB",
+            "state": "",
+            "postcode": "SW1A 1AA"
+        },
+        "lines": [
+            {
+                "sku": "TEE-S",
+                "qty": 1
+            },
+            {
+                "sku": "BOOK",
+                "qty": 3
+            }
+        ],
+        "coupons_asked": [
+            "freeship",
+            "freeship"
+        ],
+        "coupons": [
+            "freeship"
+        ],
+        "shipping": "flat_rate:5",
+        "shipping_rates": [
+            "flat_rate:5"
+        ],
+        "result": {
+            "lines": [
+                {
+                    "sku": "TEE-S",
+                    "qty": 1,
+                    "line_subtotal": "25.00",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "25.00",
+                    "line_tax": "0.00"
+                },
+                {
+                    "sku": "BOOK",
+                    "qty": 3,
+                    "line_subtotal": "38.97",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "38.97",
+                    "line_tax": "0.00"
+                }
+            ],
+            "subtotal": "63.97",
+            "subtotal_tax": "0.00",
+            "discount_total": "0.00",
+            "discount_tax": "0.00",
+            "shipping_total": "25.00",
+            "shipping_tax": "0.00",
+            "cart_contents_total": "63.97",
+            "cart_contents_tax": "0.00",
+            "fee_total": "0.00",
+            "total_tax": "0.00",
+            "total": "88.97",
+            "taxes": []
+        }
+    },
+    {
+        "id": 42,
+        "address": {
+            "country": "NZ",
+            "state": "",
+            "postcode": "6011"
+        },
+        "lines": [
+            {
+                "sku": "LAMP",
+                "qty": 4
+            },
+            {
+                "sku": "BOOK",
+                "qty": 3
+            }
+        ],
+        "coupons_asked": [
+            "cart5"
+        ],
+        "coupons": [
+            "cart5"
+        ],
+        "shipping": "flat_rate:5",
+        "shipping_rates": [
+            "flat_rate:5"
+        ],
+        "result": {
+            "lines": [
+                {
+                    "sku": "LAMP",
+                    "qty": 4,
+                    "line_subtotal": "596.00",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "593.13",
+                    "line_tax": "0.00"
+                },
+                {
+                    "sku": "BOOK",
+                    "qty": 3,
+                    "line_subtotal": "38.97",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "36.84",
+                    "line_tax": "0.00"
+                }
+            ],
+            "subtotal": "634.97",
+            "subtotal_tax": "0.00",
+            "discount_total": "5.00",
+            "discount_tax": "0.00",
+            "shipping_total": "25.00",
+            "shipping_tax": "0.00",
+            "cart_contents_total": "629.97",
+            "cart_contents_tax": "0.00",
+            "fee_total": "0.00",
+            "total_tax": "0.00",
+            "total": "654.97",
+            "taxes": []
+        }
+    },
+    {
+        "id": 43,
+        "address": {
+            "country": "GB",
+            "state": "",
+            "postcode": "SW1A 1AA"
+        },
+        "lines": [
+            {
+                "sku": "POSTER",
+                "qty": 4
+            },
+            {
+                "sku": "POSTER",
+                "qty": 2
+            },
+            {
+                "sku": "TEE-S",
+                "qty": 2
+            },
+            {
+                "sku": "POSTER",
+                "qty": 3
+            }
+        ],
+        "coupons_asked": [
+            "cart5"
+        ],
+        "coupons": [
+            "cart5"
+        ],
+        "shipping": "flat_rate:5",
+        "shipping_rates": [
+            "flat_rate:5"
+        ],
+        "result": {
+            "lines": [
+                {
+                    "sku": "POSTER",
+                    "qty": 9,
+                    "line_subtotal": "65.97",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "61.89",
+                    "line_tax": "0.00"
+                },
+                {
+                    "sku": "TEE-S",
+                    "qty": 2,
+                    "line_subtotal": "50.00",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "49.08",
+                    "line_tax": "0.00"
+                }
+            ],
+            "subtotal": "115.97",
+            "subtotal_tax": "0.00",
+            "discount_total": "5.00",
+            "discount_tax": "0.00",
+            "shipping_total": "25.00",
+            "shipping_tax": "0.00",
+            "cart_contents_total": "110.97",
+            "cart_contents_tax": "0.00",
+            "fee_total": "0.00",
+            "total_tax": "0.00",
+            "total": "135.97",
+            "taxes": []
+        }
+    },
+    {
+        "id": 44,
+        "address": {
+            "country": "AU",
+            "state": "QLD",
+            "postcode": "4000"
+        },
+        "lines": [
+            {
+                "sku": "TEE-S",
+                "qty": 2
+            },
+            {
+                "sku": "POSTER",
+                "qty": 2
+            },
+            {
+                "sku": "MUG",
+                "qty": 2
+            }
+        ],
+        "coupons_asked": [],
+        "coupons": [],
+        "shipping": "flat_rate:1",
+        "shipping_rates": [
+            "flat_rate:1",
+            "free_shipping:2"
+        ],
+        "result": {
+            "lines": [
+                {
+                    "sku": "TEE-S",
+                    "qty": 2,
+                    "line_subtotal": "50.00",
+                    "line_subtotal_tax": "5.00",
+                    "line_total": "50.00",
+                    "line_tax": "5.00"
+                },
+                {
+                    "sku": "POSTER",
+                    "qty": 2,
+                    "line_subtotal": "14.66",
+                    "line_subtotal_tax": "1.47",
+                    "line_total": "14.66",
+                    "line_tax": "1.47"
+                },
+                {
+                    "sku": "MUG",
+                    "qty": 2,
+                    "line_subtotal": "39.90",
+                    "line_subtotal_tax": "3.99",
+                    "line_total": "39.90",
+                    "line_tax": "3.99"
+                }
+            ],
+            "subtotal": "104.56",
+            "subtotal_tax": "10.46",
+            "discount_total": "0.00",
+            "discount_tax": "0.00",
+            "shipping_total": "10.00",
+            "shipping_tax": "1.00",
+            "cart_contents_total": "104.56",
+            "cart_contents_tax": "10.46",
+            "fee_total": "0.00",
+            "total_tax": "11.46",
+            "total": "126.02",
+            "taxes": {
+                "1": "11.46"
+            }
+        }
+    },
+    {
+        "id": 45,
+        "address": {
+            "country": "NZ",
+            "state": "",
+            "postcode": "6011"
+        },
+        "lines": [
+            {
+                "sku": "GIFT",
+                "qty": 1
+            },
+            {
+                "sku": "TEE-L",
+                "qty": 3
+            },
+            {
+                "sku": "TEE-L",
+                "qty": 2
+            },
+            {
+                "sku": "MUG",
+                "qty": 5
+            }
+        ],
+        "coupons_asked": [],
+        "coupons": [],
+        "shipping": "flat_rate:5",
+        "shipping_rates": [
+            "flat_rate:5"
+        ],
+        "result": {
+            "lines": [
+                {
+                    "sku": "GIFT",
+                    "qty": 1,
+                    "line_subtotal": "50.00",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "50.00",
+                    "line_tax": "0.00"
+                },
+                {
+                    "sku": "TEE-L",
+                    "qty": 5,
+                    "line_subtotal": "137.50",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "137.50",
+                    "line_tax": "0.00"
+                },
+                {
+                    "sku": "MUG",
+                    "qty": 5,
+                    "line_subtotal": "99.75",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "99.75",
+                    "line_tax": "0.00"
+                }
+            ],
+            "subtotal": "287.25",
+            "subtotal_tax": "0.00",
+            "discount_total": "0.00",
+            "discount_tax": "0.00",
+            "shipping_total": "25.00",
+            "shipping_tax": "0.00",
+            "cart_contents_total": "287.25",
+            "cart_contents_tax": "0.00",
+            "fee_total": "0.00",
+            "total_tax": "0.00",
+            "total": "312.25",
+            "taxes": []
+        }
+    },
+    {
+        "id": 46,
+        "address": {
+            "country": "GB",
+            "state": "",
+            "postcode": "SW1A 1AA"
+        },
+        "lines": [
+            {
+                "sku": "LAMP",
+                "qty": 4
+            },
+            {
+                "sku": "TEE-M",
+                "qty": 3
+            },
+            {
+                "sku": "MUG",
+                "qty": 3
+            },
+            {
+                "sku": "TEE-M",
+                "qty": 3
+            }
+        ],
+        "coupons_asked": [
+            "cart5",
+            "line2"
+        ],
+        "coupons": [
+            "cart5",
+            "line2"
+        ],
+        "shipping": "flat_rate:5",
+        "shipping_rates": [
+            "flat_rate:5"
+        ],
+        "result": {
+            "lines": [
+                {
+                    "sku": "LAMP",
+                    "qty": 4,
+                    "line_subtotal": "596.00",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "586.44",
+                    "line_tax": "0.00"
+                },
+                {
+                    "sku": "TEE-M",
+                    "qty": 6,
+                    "line_subtotal": "132.00",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "117.70",
+                    "line_tax": "0.00"
+                },
+                {
+                    "sku": "MUG",
+                    "qty": 3,
+                    "line_subtotal": "59.85",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "52.71",
+                    "line_tax": "0.00"
+                }
+            ],
+            "subtotal": "787.85",
+            "subtotal_tax": "0.00",
+            "discount_total": "31.00",
+            "discount_tax": "0.00",
+            "shipping_total": "25.00",
+            "shipping_tax": "0.00",
+            "cart_contents_total": "756.85",
+            "cart_contents_tax": "0.00",
+            "fee_total": "0.00",
+            "total_tax": "0.00",
+            "total": "781.85",
+            "taxes": []
+        }
+    },
+    {
+        "id": 47,
+        "address": {
+            "country": "AU",
+            "state": "NSW",
+            "postcode": "2000"
+        },
+        "lines": [
+            {
+                "sku": "BOOK",
+                "qty": 3
+            },
+            {
+                "sku": "TEE-L",
+                "qty": 4
+            },
+            {
+                "sku": "TEE-M",
+                "qty": 5
+            },
+            {
+                "sku": "GIFT",
+                "qty": 1
+            }
+        ],
+        "coupons_asked": [
+            "freeship",
+            "pct15nosale"
+        ],
+        "coupons": [
+            "freeship",
+            "pct15nosale"
+        ],
+        "shipping": "flat_rate:1",
+        "shipping_rates": [
+            "flat_rate:1",
+            "free_shipping:2"
+        ],
+        "result": {
+            "lines": [
+                {
+                    "sku": "BOOK",
+                    "qty": 3,
+                    "line_subtotal": "38.97",
+                    "line_subtotal_tax": "1.95",
+                    "line_total": "33.13",
+                    "line_tax": "1.66"
+                },
+                {
+                    "sku": "TEE-L",
+                    "qty": 4,
+                    "line_subtotal": "110.00",
+                    "line_subtotal_tax": "11.00",
+                    "line_total": "93.50",
+                    "line_tax": "9.35"
+                },
+                {
+                    "sku": "TEE-M",
+                    "qty": 5,
+                    "line_subtotal": "110.00",
+                    "line_subtotal_tax": "11.00",
+                    "line_total": "110.00",
+                    "line_tax": "11.00"
+                },
+                {
+                    "sku": "GIFT",
+                    "qty": 1,
+                    "line_subtotal": "50.00",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "42.49",
+                    "line_tax": "0.00"
+                }
+            ],
+            "subtotal": "308.97",
+            "subtotal_tax": "23.95",
+            "discount_total": "29.85",
+            "discount_tax": "1.94",
+            "shipping_total": "10.00",
+            "shipping_tax": "1.00",
+            "cart_contents_total": "279.12",
+            "cart_contents_tax": "22.01",
+            "fee_total": "0.00",
+            "total_tax": "23.01",
+            "total": "312.13",
+            "taxes": {
+                "1": "21.35",
+                "2": "1.66"
+            }
+        }
+    },
+    {
+        "id": 48,
+        "address": {
+            "country": "US",
+            "state": "NY",
+            "postcode": "10001"
+        },
+        "lines": [
+            {
+                "sku": "BOOK",
+                "qty": 3
+            }
+        ],
+        "coupons_asked": [
+            "pct10",
+            "pct10"
+        ],
+        "coupons": [
+            "pct10"
+        ],
+        "shipping": "flat_rate:3",
+        "shipping_rates": [
+            "flat_rate:3"
+        ],
+        "result": {
+            "lines": [
+                {
+                    "sku": "BOOK",
+                    "qty": 3,
+                    "line_subtotal": "38.97",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "35.07",
+                    "line_tax": "0.00"
+                }
+            ],
+            "subtotal": "38.97",
+            "subtotal_tax": "0.00",
+            "discount_total": "3.90",
+            "discount_tax": "0.00",
+            "shipping_total": "15.00",
+            "shipping_tax": "0.00",
+            "cart_contents_total": "35.07",
+            "cart_contents_tax": "0.00",
+            "fee_total": "0.00",
+            "total_tax": "0.00",
+            "total": "50.07",
+            "taxes": []
+        }
+    },
+    {
+        "id": 49,
+        "address": {
+            "country": "US",
+            "state": "CA",
+            "postcode": "90210"
+        },
+        "lines": [
+            {
+                "sku": "LAMP",
+                "qty": 4
+            }
+        ],
+        "coupons_asked": [],
+        "coupons": [],
+        "shipping": "flat_rate:3",
+        "shipping_rates": [
+            "flat_rate:3"
+        ],
+        "result": {
+            "lines": [
+                {
+                    "sku": "LAMP",
+                    "qty": 4,
+                    "line_subtotal": "596.00",
+                    "line_subtotal_tax": "49.60",
+                    "line_total": "596.00",
+                    "line_tax": "49.60"
+                }
+            ],
+            "subtotal": "596.00",
+            "subtotal_tax": "49.60",
+            "discount_total": "0.00",
+            "discount_tax": "0.00",
+            "shipping_total": "15.00",
+            "shipping_tax": "1.09",
+            "cart_contents_total": "596.00",
+            "cart_contents_tax": "49.60",
+            "fee_total": "0.00",
+            "total_tax": "50.69",
+            "total": "661.69",
+            "taxes": {
+                "3": "44.30",
+                "4": "6.39"
+            }
+        }
+    },
+    {
+        "id": 50,
+        "address": {
+            "country": "GB",
+            "state": "",
+            "postcode": "SW1A 1AA"
+        },
+        "lines": [
+            {
+                "sku": "LAMP",
+                "qty": 5
+            },
+            {
+                "sku": "GIFT",
+                "qty": 3
+            },
+            {
+                "sku": "MUG",
+                "qty": 1
+            },
+            {
+                "sku": "LAMP",
+                "qty": 1
+            }
+        ],
+        "coupons_asked": [],
+        "coupons": [],
+        "shipping": "flat_rate:5",
+        "shipping_rates": [
+            "flat_rate:5"
+        ],
+        "result": {
+            "lines": [
+                {
+                    "sku": "LAMP",
+                    "qty": 6,
+                    "line_subtotal": "894.00",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "894.00",
+                    "line_tax": "0.00"
+                },
+                {
+                    "sku": "GIFT",
+                    "qty": 3,
+                    "line_subtotal": "150.00",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "150.00",
+                    "line_tax": "0.00"
+                },
+                {
+                    "sku": "MUG",
+                    "qty": 1,
+                    "line_subtotal": "19.95",
+                    "line_subtotal_tax": "0.00",
+                    "line_total": "19.95",
+                    "line_tax": "0.00"
+                }
+            ],
+            "subtotal": "1063.95",
+            "subtotal_tax": "0.00",
+            "discount_total": "0.00",
+            "discount_tax": "0.00",
+            "shipping_total": "25.00",
+            "shipping_tax": "0.00",
+            "cart_contents_total": "1063.95",
+            "cart_contents_tax": "0.00",
+            "fee_total": "0.00",
+            "total_tax": "0.00",
+            "total": "1088.95",
+            "taxes": []
+        }
+    }
+]

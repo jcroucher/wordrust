@@ -1,0 +1,14 @@
+{#- schema
+name = "Date and terms"
+description = "When the post was published, and its categories and tags."
+cache = "public"
+pages = false
+
+[settings]
+show_terms = { type = "bool", label = "Show categories and tags", default = true }
+-#}
+{%- set o = page.object -%}
+<p class="wp-post-meta" data-cms-id="{{ section.cms_id }}">
+{%- if o.published_at %}<time class="wp-post-date" datetime="{{ o.published_at }}">{{ o.published_at | date }}</time>{% endif -%}
+{%- if section.settings.show_terms %}{% for group in page.terms %} · {% for t in group["items"] %}<a href="{{ t.path | url }}">{{ t.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% endfor %}{% endif -%}
+</p>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="120" viewBox="0 0 460 120" role="img" aria-label="wordrust">
+  <title>wordrust</title>
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F0703A"/>
+      <stop offset="1" stop-color="#A8381A"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="120" height="120" rx="28" fill="url(#tile)"/>
+  <rect x="24" y="28" width="72" height="13" rx="6.5" fill="#FFFFFF"/>
+  <rect x="24" y="53" width="34" height="13" rx="6.5" fill="#FFFFFF" fill-opacity="0.82"/>
+  <rect x="24" y="78" width="28" height="13" rx="6.5" fill="#FFFFFF" fill-opacity="0.64"/>
+  <polygon points="96.45,70.50 96.45,89.50 80.00,99.00 63.55,89.50 63.55,70.50 80.00,61.00" fill="#FFFFFF"/>
+  <polygon points="87.79,75.50 87.79,84.50 80.00,89.00 72.21,84.50 72.21,75.50 80.00,71.00" fill="#B9461F"/>
+  <text x="146" y="83" font-family='Inter, &quot;Segoe UI&quot;, -apple-system, BlinkMacSystemFont, &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif' font-size="66" font-weight="700" letter-spacing="-2" fill="#F0F3F6">word<tspan fill="#D9562A">rust</tspan></text>
+</svg>

@@ -1,0 +1,14 @@
+{#- schema
+name = "Text"
+description = "An optional heading and a block of rich text."
+cache = "public"
+
+[settings]
+heading = { type = "text", label = "Heading (optional)", default = "", max = 120 }
+body = { type = "richtext", label = "Text" }
+width = { type = "select", label = "Width", options = ["normal", "wide"], default = "normal" }
+-#}
+<section class="text-section container{% if section.settings.width == "wide" %} wide{% endif %}" data-cms-id="{{ section.cms_id }}">
+  {% if section.settings.heading %}<h2>{{ section.settings.heading }}</h2>{% endif %}
+  <div class="prose">{{ section.settings.body }}</div>
+</section>

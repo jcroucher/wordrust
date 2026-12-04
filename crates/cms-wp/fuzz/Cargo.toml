@@ -1,0 +1,34 @@
+# cargo-fuzz targets for cms-wp (nightly only). Not a workspace member:
+#   cd crates/cms-wp/fuzz && cargo fuzz run wxr corpus/wxr ../../../fixtures/wp-site -- -dict=wxr.dict
+#   cd crates/cms-wp/fuzz && cargo fuzz run unserialize corpus/unserialize -- -dict=unserialize.dict
+[package]
+name = "cms-wp-fuzz"
+version = "0.0.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+cms-wp = { path = ".." }
+
+# Its own workspace, so the main one (crates/*) never builds it.
+[workspace]
+members = ["."]
+
+[[bin]]
+name = "wxr"
+path = "fuzz_targets/wxr.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "unserialize"
+path = "fuzz_targets/unserialize.rs"
+test = false
+doc = false
+bench = false

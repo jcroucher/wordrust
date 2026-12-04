@@ -1,0 +1,2 @@
+BREAKING  events.upcoming@1: changed from a query to a command
+result: breaking

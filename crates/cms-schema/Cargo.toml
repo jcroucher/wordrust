@@ -1,0 +1,19 @@
+[package]
+name = "cms-schema"
+description = "Object-type schemas: TOML loader, JSON Schema validation, DDL generation, expand-only classifier, codegen."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+serde.workspace = true
+serde_json = { workspace = true, features = ["preserve_order"] }
+toml.workspace = true
+jsonschema.workspace = true
+sha2.workspace = true
+indexmap.workspace = true
+
+[dev-dependencies]
+insta.workspace = true
+postgres.workspace = true

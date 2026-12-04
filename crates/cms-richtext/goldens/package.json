@@ -1,0 +1,13 @@
+{
+  "name": "cms-richtext-goldens",
+  "private": true,
+  "type": "module",
+  "scripts": { "goldens": "node generate.mjs" },
+  "dependencies": {
+    "@tiptap/html": "3.31.4",
+    "@tiptap/starter-kit": "3.31.4",
+    "@tiptap/extension-image": "3.31.4",
+    "@tiptap/core": "3.31.4",
+    "@tiptap/pm": "3.31.4"
+  }
+}

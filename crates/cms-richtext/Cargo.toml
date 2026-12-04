@@ -1,0 +1,16 @@
+[package]
+name = "cms-richtext"
+description = "Tiptap JSON → HTML renderer, byte-compatible with @tiptap/html"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+serde_json.workspace = true
+ammonia.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+insta.workspace = true

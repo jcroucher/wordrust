@@ -1,0 +1,31 @@
+# Test fixture for the module host. Never install this on a site.
+id = "hostile"
+version = "0.1.0"
+contract = "cms@1"
+license = "Apache-2.0"
+description = "Misbehaves on purpose, for host tests."
+requires = { core = "^0.1" }
+capabilities = ["objects:events.*:rw", "http:egress.test", "secret:api_token"]
+provides = { commands = ["hostile.spin@1", "hostile.trap@1", "hostile.write-then-fail@1", "hostile.write-article@1", "hostile.publish-event@1", "hostile.delete-event@1", "hostile.delete-titled@1", "hostile.echo@1", "hostile.fetch@1"] }
+
+[commands."hostile.spin@1"]
+permission = "public"
+[commands."hostile.trap@1"]
+permission = "public"
+[commands."hostile.write-then-fail@1"]
+permission = "public"
+[commands."hostile.write-article@1"]
+permission = "public"
+[commands."hostile.publish-event@1"]
+permission = "public"
+[commands."hostile.echo@1"]
+permission = "public"
+[commands."hostile.delete-event@1"]
+permission = "public"
+[commands."hostile.delete-titled@1"]
+permission = "public"
+[commands."hostile.fetch@1"]
+permission = "public"
+
+[settings]
+api_token = { type = "secret", label = "API token" }

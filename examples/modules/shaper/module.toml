@@ -1,0 +1,18 @@
+# Test fixture for filters (E08-08). Never install this on a site.
+id = "shaper"
+version = "0.1.0"
+contract = "cms@1"
+license = "Apache-2.0"
+description = "Filters navigation and SEO: adds an Events link and a title suffix, and traps, spins, fails, writes and returns bad output on purpose."
+requires = { core = "^0.1" }
+capabilities = [
+  "objects:events.event:rw",
+  "filter:navigation.items.transform@1:fail-closed",
+  "filter:seo.meta.transform@1:fail-closed",
+]
+
+[[subscribes.filters]]
+name = "navigation.items.transform@1"
+
+[[subscribes.filters]]
+name = "seo.meta.transform@1"

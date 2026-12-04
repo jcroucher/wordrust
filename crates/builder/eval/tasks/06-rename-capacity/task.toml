@@ -1,0 +1,25 @@
+title = "Rename a field without losing data"
+prompt = """
+Rename the events' `capacity` field to `max_attendees` without losing any data: existing events keep their numbers, and the RSVP capacity check uses the new field.
+"""
+
+[[hidden]]
+from = "hidden.toml"
+to = "modules/{module}/tests/host.toml"
+append = true
+
+[[check]]
+kind = "status"
+is = "ready"
+
+[[check]]
+kind = "gate_green"
+
+[[check]]
+kind = "schema_field"
+type = "events.event"
+field = "max_attendees"
+props = { type = "int", renamed_from = "capacity" }
+
+[[check]]
+kind = "hidden"

@@ -1,0 +1,6 @@
+Hello {{ display_name }},
+
+{{ invited_by }} invited you to {{ site.title }} as {{ role }}. To accept,
+choose a password within {{ expires_in_days }} days:
+
+{{ url }}

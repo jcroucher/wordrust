@@ -1,0 +1,57 @@
+# The oracle (E16c-10, docs/migration/plugins.md §3): WordPress with one
+# plugin and the recorder mu-plugin, for recording goldens. Dev and CI only;
+# WordPress never runs in production (C6). Same pinned images as the
+# fixture sites. Outgoing HTTP is blocked twice: by WordPress and by the
+# recorder, which logs each attempt.
+name: wordrust-oracle
+
+x-wp-env: &wp-env
+  WORDPRESS_DB_HOST: db
+  WORDPRESS_DB_USER: wordpress
+  WORDPRESS_DB_PASSWORD: oracle
+  WORDPRESS_DB_NAME: wordpress
+  WORDPRESS_TABLE_PREFIX: wp_
+  WORDPRESS_CONFIG_EXTRA: |
+    define( 'DISABLE_WP_CRON', true );
+    define( 'AUTOMATIC_UPDATER_DISABLED', true );
+    define( 'WP_HTTP_BLOCK_EXTERNAL', true );
+    define( 'WP_ENVIRONMENT_TYPE', 'local' );
+
+services:
+  db:
+    image: mysql:8.4.11
+    environment:
+      MYSQL_ROOT_PASSWORD: oracle
+      MYSQL_DATABASE: wordpress
+      MYSQL_USER: wordpress
+      MYSQL_PASSWORD: oracle
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-poracle"]
+      interval: 2s
+      timeout: 5s
+      retries: 60
+
+  wordpress:
+    image: wordpress:7.1.3-php8.3-apache
+    depends_on:
+      db: { condition: service_healthy }
+    environment: *wp-env
+    volumes:
+      - wp:/var/www/html
+
+  cli:
+    image: wordpress:cli-2.12.0-php8.3
+    user: "33:33"
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      <<: *wp-env
+      HOME: /tmp
+    volumes:
+      - wp:/var/www/html
+      - ./:/oracle:ro
+      - ./.build:/work
+    profiles: ["cli"]
+
+volumes:
+  wp:

@@ -1,0 +1,35 @@
+---
+source: sections/tests/s4a.rs
+expression: concat(&page)
+---
+
+<section class="hero hero-tall" data-cms-id="hero">
+  <h1>Art by the water &lt;script&gt;alert(1)&lt;&#x2f;script&gt;</h1>
+  <div class="lede"><p>Exhibitions, talks and <strong>workshops</strong>.</p></div>
+  <a class="button button-solid" href="/events" data-cms-id="hero/cta-primary">See what&#x27;s on</a>
+</section>
+
+<aside class="featured" data-cms-id="featured">
+  
+  <p>Next up: <a href="/events/e-1">Event 1 &amp; friends</a></p>
+</aside>
+
+<section class="events-grid" data-cms-id="upcoming">
+  <h2>Coming up</h2>
+  <ul>
+  
+    <li data-cms-id="upcoming/item-1"><a href="/events/e-1">Event 1 &amp; friends</a> <time datetime="2026-11-01T19:00:00Z">2026-11-01T19:00:00Z</time> <span>Main hall</span></li>
+  
+    <li data-cms-id="upcoming/item-2"><a href="/events/e-2">Event 2 &amp; friends</a> <time datetime="2026-11-02T19:00:00Z">2026-11-02T19:00:00Z</time></li>
+  
+    <li data-cms-id="upcoming/item-3"><a href="/events/e-3">Event 3 &amp; friends</a> <time datetime="2026-11-03T19:00:00Z">2026-11-03T19:00:00Z</time> <span>Main hall</span></li>
+  
+  </ul>
+</section>
+
+<div class="prose" data-cms-id="intro"><h2>About us</h2><p>A gallery &amp; café.</p></div>
+
+<section class="articles" data-cms-id="news">
+  <h2>Latest</h2>
+  <article><h3><a href="/news/a-1">Article 1</a></h3><p>Short &lt;b&gt;excerpt&lt;&#x2f;b&gt;.</p></article><article><h3><a href="/news/a-2">Article 2</a></h3><p>Short &lt;b&gt;excerpt&lt;&#x2f;b&gt;.</p></article>
+</section>

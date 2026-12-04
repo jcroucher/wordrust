@@ -1,0 +1,5 @@
+---
+source: crates/cms-richtext/tests/slice_nodes.rs
+expression: "render(&json!({\"type\":\"legacyHtml\",\"attrs\":{\n        \"html\":\"<div class=\\\"callout\\\" onclick=\\\"alert(1)\\\"><script>alert('x')</script>Custom <b>HTML</b> <img src=x onerror=alert(1)></div>\",\n        \"source\":\"block:core/html\"\n    }}))"
+---
+<div class="legacy-html"><div class="callout">Custom <b>HTML</b> <img src="x"></div></div>

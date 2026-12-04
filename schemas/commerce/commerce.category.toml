@@ -1,0 +1,11 @@
+# Product categories (WooCommerce `product_cat`). Terms live in the shared
+# `terms` table.
+id = "commerce.category"
+version = 1
+class = "editorial"
+label = { one = "Product category", many = "Product categories" }
+permissions = { read = "public", write = "content.manage" }
+taxonomy = { hierarchical = true }
+
+[fields]
+description = { type = "text", max = 2000 }

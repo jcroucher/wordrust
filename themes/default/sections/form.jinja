@@ -1,0 +1,67 @@
+{#- schema
+name = "Form"
+description = "A form visitors fill in (Forms in the admin). Submissions are stored and mailed as the form says."
+cache = "public"
+
+[queries.form]
+name = "forms.form@1"
+args = { slug = { setting = "form" } }
+
+[settings]
+form = { type = "text", label = "Form (its slug, from Forms)", default = "", max = 64 }
+heading = { type = "text", label = "Heading", default = "", max = 120 }
+-#}
+{%- set q = queries.form -%}
+{%- if q.form %}{% set f = q.form %}{% set fid = "form-" ~ f.slug %}
+<section class="form-section container" data-cms-id="{{ section.cms_id }}" aria-labelledby="{{ fid }}-title">
+  <h2 id="{{ fid }}-title"{% if not section.settings.heading %} class="visually-hidden"{% endif %}>{{ section.settings.heading or f.title }}</h2>
+  <p id="{{ fid }}-sent" class="form__note form__note--sent" role="status" tabindex="-1">{{ f.messages.sent or "Thank you. Your message was sent." }}</p>
+  <p id="{{ fid }}-invalid" class="form__note form__note--invalid" role="alert" tabindex="-1">{{ f.messages.invalid or "Please check the fields and try again." }}</p>
+  <form class="form" action="{{ q.action | url }}" method="post"{% if f.fields | selectattr("type", "equalto", "file") | list %} enctype="multipart/form-data"{% endif %}>
+    <input type="hidden" name="{{ q.token_field }}" value="{{ q.token }}">
+    <input type="hidden" name="{{ q.return_field }}" value="{{ page.path | url }}">
+    <div class="form__hp" aria-hidden="true">
+      <label for="{{ fid }}-hp">Leave this empty</label>
+      <input id="{{ fid }}-hp" type="text" name="{{ q.honeypot }}" tabindex="-1" autocomplete="off">
+    </div>
+    {%- for field in f.fields %}{% set id = fid ~ "-" ~ field.name %}
+    {%- set req %}{% if field.required %} required{% endif %}{% endset %}
+    {%- set mark %}{% if field.required %} <span class="form__required">(required)</span>{% endif %}{% endset %}
+    {%- if field.type in ["checkbox", "radio"] %}
+    <fieldset class="form__field form__choices">
+      <legend>{{ field.label or field.name }}{{ mark }}</legend>
+      {%- for o in field.options %}
+      <label><input type="{{ field.type }}" name="{{ field.name }}" value="{{ o }}"{% if field.type == "radio" and field.required %} required{% endif %}> {{ o }}</label>
+      {%- endfor %}
+    </fieldset>
+    {%- elif field.type == "consent" %}
+    <div class="form__field form__consent">
+      <label><input type="checkbox" name="{{ field.name }}" value="yes"{{ req }}> {{ field.label }}</label>
+    </div>
+    {%- else %}
+    <div class="form__field">
+      <label for="{{ id }}">{{ field.label or field.name }}{{ mark }}</label>
+      {%- if field.type == "textarea" %}
+      <textarea id="{{ id }}" name="{{ field.name }}" rows="6"{{ req }}{% if field.maxlength %} maxlength="{{ field.maxlength }}"{% endif %}{% if field.placeholder %} placeholder="{{ field.placeholder }}"{% endif %}>{{ field.default or "" }}</textarea>
+      {%- elif field.type == "select" %}
+      <select id="{{ id }}" name="{{ field.name }}"{{ req }}{% if field.multiple %} multiple{% endif %}>
+        {%- if not field.multiple %}<option value="">Choose…</option>{% endif %}
+        {%- for o in field.options %}<option{% if o == field.default %} selected{% endif %}>{{ o }}</option>{% endfor %}
+      </select>
+      {%- elif field.type == "file" %}
+      <input id="{{ id }}" type="file" name="{{ field.name }}"{{ req }}{% if field.file_types %} accept="{% for t in field.file_types %}.{{ t }}{% if not loop.last %},{% endif %}{% endfor %}"{% endif %}>
+      {%- else %}
+      <input id="{{ id }}" type="{{ field.type }}" name="{{ field.name }}"{{ req }}
+        {%- if field.type == "email" %} autocomplete="email"{% endif %}
+        {%- if field.min is not none %} min="{{ field.min }}"{% endif %}{% if field.max is not none %} max="{{ field.max }}"{% endif %}
+        {%- if field.maxlength %} maxlength="{{ field.maxlength }}"{% endif %}
+        {%- if field.placeholder %} placeholder="{{ field.placeholder }}"{% endif %}
+        {%- if field.default %} value="{{ field.default }}"{% endif %}>
+      {%- endif %}
+    </div>
+    {%- endif %}
+    {%- endfor %}
+    <button type="submit" class="button">{{ f.submit_label }}</button>
+  </form>
+</section>
+{%- endif %}

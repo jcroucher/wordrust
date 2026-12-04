@@ -1,0 +1,26 @@
+{#- schema
+name = "Latest posts"
+description = "A short list of the newest posts, to place inside a page (WordPress's Latest Posts block)."
+cache = "public"
+
+[queries.posts]
+name = "content.latest@1"
+args = { type = "core.article", limit = { setting = "count" } }
+
+[settings]
+heading = { type = "text", label = "Heading (optional)", default = "", max = 120 }
+count = { type = "range", label = "Posts", min = 1, max = 20, default = 5 }
+show_dates = { type = "bool", label = "Show dates", default = true }
+-#}
+<section class="latest-posts container" data-cms-id="{{ section.cms_id }}"{% if section.settings.heading %} aria-labelledby="{{ section.id }}-title"{% endif %}>
+  {% if section.settings.heading %}<h2 id="{{ section.id }}-title">{{ section.settings.heading }}</h2>{% endif %}
+  {% if queries.posts["items"] %}
+  <ul>
+    {% for item in queries.posts["items"] %}
+    <li><a href="{{ item.path | url }}">{{ item.title }}</a>{% if section.settings.show_dates and item.published_at %} <time datetime="{{ item.published_at }}">{{ item.published_at | date }}</time>{% endif %}</li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="empty">Nothing has been published yet.</p>
+  {% endif %}
+</section>

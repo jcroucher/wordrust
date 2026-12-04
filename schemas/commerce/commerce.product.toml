@@ -1,0 +1,29 @@
+# A product (M9, docs/migration/commerce.md §3). What's sold is its variants
+# (commerce.variant): a simple product has exactly one. Prices, SKUs and
+# stock live there; tax treatment here, shared by every variant.
+id = "commerce.product"
+version = 1
+class = "editorial"
+label = { one = "Product", many = "Products" }
+description = "Something the store sells, in one or more variants."
+permissions = { read = "public:published", write = "content.manage" }
+routes = { public = "/product/{slug}" }
+
+[fields]
+title           = { type = "text", required = true, max = 300, searchable = true }
+slug            = { type = "slug", from = "title", unique = true }
+excerpt         = { type = "text", max = 5000 }
+body            = { type = "richtext", searchable = true }
+kind            = { type = "enum", options = ["simple", "variable"], default = "simple" }
+featured_image  = { type = "media", on_delete = "set_null" }
+categories      = { type = "terms", taxonomy = "commerce.category" }
+# [{name, values[]}]: what a shopper chooses between ("Size": S, M, L).
+options         = { type = "json" }
+# "taxable" or "none"; the tax class ("" is standard) picks the rates.
+tax_status      = { type = "enum", options = ["taxable", "none"], default = "taxable" }
+tax_class       = { type = "text", max = 100 }
+seo_title       = { type = "text", max = 300 }
+seo_description = { type = "text", max = 1000 }
+
+[admin]
+list_columns = ["title", "kind", "status", "updated_at"]

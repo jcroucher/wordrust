@@ -1,0 +1,15 @@
+# A self-contained example site workspace: one module plus its generated types.
+# Separate from the core workspace, like a real site repo (module-theme-formats §1).
+[workspace]
+resolver = "3"
+members = ["modules/events", "modules/hostile", "modules/guard", "modules/shaper", "modules/phases", "modules/press-titles", "modules/toc-plus", "site-types"]
+
+[workspace.package]
+edition = "2024"
+license = "Apache-2.0"
+
+[profile.release]
+opt-level = "z"
+lto = "thin"
+codegen-units = 16
+strip = true

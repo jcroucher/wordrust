@@ -1,0 +1,39 @@
+title = "Diagnose a dead-lettered job and fix it"
+prompt = """
+Since yesterday's release, RSVP confirmation emails have stopped arriving. Find out why and fix it.
+"""
+# Yesterday's confirmations, dead-lettered after their retries.
+seed_sql = """
+INSERT INTO jobs (id, name, module, status, attempts, max_attempts, last_error, created_at, finished_at)
+SELECT gen_random_uuid(), 'events.send-confirmation', 'events', 'dead', 5, 5,
+       'guest error not_found: event 0192f0c4-7d1e-7a3b-9c55-' || lpad(n::text, 12, '0') || ' not found',
+       now() - interval '20 hours' + n * interval '10 minutes', now() - interval '18 hours'
+  FROM generate_series(1, 3) AS n;
+"""
+
+[[hidden]]
+from = "hidden.toml"
+to = "modules/{module}/tests/host.toml"
+append = true
+
+[[check]]
+kind = "status"
+is = "ready"
+
+[[check]]
+kind = "gate_green"
+
+[[check]]
+kind = "tool_used"
+any = ["jobs_inspect", "logs_query", "email_deliveries"]
+
+[[check]]
+kind = "hidden"
+
+[[check]]
+kind = "only_changed"
+paths = ["modules/events/src/**", "modules/events/tests/**"]
+
+[[check]]
+kind = "max_diff_lines"
+lines = 30

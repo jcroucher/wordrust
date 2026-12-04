@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="en">
+<body style="font-family: system-ui, sans-serif; line-height: 1.5; color: #1a1a1a;">
+{% if html %}{{ html | safe }}{% else %}<div style="white-space: pre-wrap;">{{ text }}</div>{% endif %}
+</body>
+</html>

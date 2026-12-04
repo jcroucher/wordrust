@@ -1,0 +1,30 @@
+[package]
+name = "cms-deploy"
+description = "Loads release artifacts into a live set: modules through cms-host, the theme through cms-theme (E10-03)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+cms-core = { path = "../cms-core" }
+cms-host = { path = "../cms-host" }
+cms-theme = { path = "../cms-theme" }
+anyhow.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+cms-release = { path = "../cms-release" }
+cms-schema = { path = "../cms-schema" }
+cms-sdk = { path = "../cms-sdk" }
+axum.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
+uuid.workspace = true
+chrono.workspace = true
+tempfile.workspace = true
+tower.workspace = true
+url.workspace = true
+http-body-util = "0.1"

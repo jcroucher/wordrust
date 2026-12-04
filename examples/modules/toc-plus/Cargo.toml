@@ -1,0 +1,13 @@
+[package]
+name = "toc-plus"
+version = "0.1.0"
+edition.workspace = true
+license = "GPL-2.0-or-later"
+description = "A reference conversion of Table of Contents Plus (E16c-13)."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+cms-sdk = { path = "../../../crates/cms-sdk" }
+serde_json = "1"

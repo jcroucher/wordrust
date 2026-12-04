@@ -1,0 +1,36 @@
+{
+ "type": "doc",
+ "content": [
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "a",
+     "marks": [
+      {
+       "type": "bold"
+      }
+     ]
+    },
+    {
+     "type": "hardBreak",
+     "marks": [
+      {
+       "type": "bold"
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "b",
+     "marks": [
+      {
+       "type": "bold"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

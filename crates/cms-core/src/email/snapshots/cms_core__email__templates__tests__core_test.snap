@@ -1,0 +1,16 @@
+---
+source: crates/cms-core/src/email/templates.rs
+expression: "format!(\"Subject: {}\\n\\n{}\\n---- html ----\\n{}\", r.subject, r.text,\nr.html.unwrap())"
+---
+Subject: Test email from Example Site
+
+This is a test email sent by Grace from Example Site (https://example.com).
+If you can read it, outgoing email works.
+---- html ----
+<!doctype html>
+<html lang="en">
+<body style="font-family: system-ui, sans-serif; line-height: 1.5; color: #1a1a1a;">
+  <p>This is a test email sent by Grace from <a href="https:&#x2f;&#x2f;example.com">Example Site</a>.</p>
+  <p>If you can read it, outgoing email works.</p>
+</body>
+</html>

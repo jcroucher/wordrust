@@ -1,0 +1,30 @@
+{
+  "as": "anonymous",
+  "cron": {
+    "scheduled": [],
+    "unscheduled": []
+  },
+  "db": {},
+  "egress": [],
+  "http": {
+    "body": [
+      "<title>Opening night (Press) – Harbour</title>"
+    ],
+    "headers": {
+      "content-type": "text/html; charset=UTF-8"
+    },
+    "select": "title",
+    "status": 200
+  },
+  "id": "page-title-is-marked",
+  "mail": [],
+  "mode": "structural",
+  "record": [
+    "http"
+  ],
+  "request": {
+    "method": "GET",
+    "path": "/opening-night/"
+  },
+  "select": "title"
+}

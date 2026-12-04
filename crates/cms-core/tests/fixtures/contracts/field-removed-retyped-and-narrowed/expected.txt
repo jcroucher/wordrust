@@ -1,0 +1,7 @@
+BREAKING  events.rsvp@1: input type changed from "RsvpInput" to "RsvpInput2" (a new major is needed)
+BREAKING  events.rsvp@1: field `event`: to changed from "events.event" to "events.venue"
+BREAKING  events.rsvp@1: field `seats`: type changed from "int" to "text"
+BREAKING  events.rsvp@1: field `seats` became required (a new major is needed)
+BREAKING  events.rsvp@1: field `seats`: its allowed range narrowed (a new major is needed)
+BREAKING  events.rsvp@1: field `kind` was removed or renamed (a new major is needed)
+result: breaking

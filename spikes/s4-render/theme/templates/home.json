@@ -1,0 +1,25 @@
+{
+  "layout": "default",
+  "sections": [
+    {
+      "id": "hero",
+      "type": "hero",
+      "settings": {
+        "heading": "Art by the water <script>alert(1)</script>",
+        "subheading": { "type": "doc", "content": [ { "type": "paragraph", "content": [ { "type": "text", "text": "Exhibitions, talks and " }, { "type": "text", "text": "workshops", "marks": [ { "type": "bold" } ] }, { "type": "text", "text": "." } ] } ] },
+        "height": "tall"
+      },
+      "blocks": [
+        { "id": "cta-primary", "type": "button", "settings": { "label": "See what's on", "link": "/events", "style": "solid" } }
+      ]
+    },
+    { "id": "featured", "type": "featured-event", "settings": { "pool": 3 } },
+    { "id": "upcoming", "type": "upcoming-events", "settings": { "heading": "Coming up", "count": 3 } },
+    {
+      "id": "intro",
+      "type": "rich-text",
+      "settings": { "body": { "type": "doc", "content": [ { "type": "heading", "attrs": { "level": 2 }, "content": [ { "type": "text", "text": "About us" } ] }, { "type": "paragraph", "content": [ { "type": "text", "text": "A gallery & café." } ] } ] } }
+    },
+    { "id": "news", "type": "latest-articles", "settings": { "count": 2 } }
+  ]
+}

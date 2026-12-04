@@ -1,0 +1,14 @@
+{
+ "type": "doc",
+ "content": [
+  {
+   "type": "codeBlock",
+   "content": [
+    {
+     "type": "text",
+     "text": "fn main() {\n    println!(\"<hi>\");\n}"
+    }
+   ]
+  }
+ ]
+}

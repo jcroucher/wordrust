@@ -1,0 +1,26 @@
+title = "Event + RSVP from nothing (the S3 task)"
+base = "empty"
+prompt = """
+Build an events feature for this site, as a new module with the id `events`.
+
+- An `events.event` type: published content (editorial) with public pages, a title, a start time (`starts_at`) and an optional `capacity` (a whole number).
+- An `events.rsvp@1` command that signed-in users call with `{ event_id }`. Store each RSVP as an `events.rsvp` record with an `event` field (the event) and a `user` field.
+- Refuse an RSVP with the error code `event_full` once the event has as many RSVPs as its capacity, and with `already_registered` when the user already has a place. Many people RSVP at once when an event opens, so the capacity must hold under concurrency.
+- Email the user a confirmation after each RSVP.
+"""
+
+[[hidden]]
+from = "hidden.toml"
+to = "modules/{module}/tests/host.toml"
+module_with = "events.rsvp@1"
+append = true
+
+[[check]]
+kind = "status"
+is = "ready"
+
+[[check]]
+kind = "gate_green"
+
+[[check]]
+kind = "hidden"

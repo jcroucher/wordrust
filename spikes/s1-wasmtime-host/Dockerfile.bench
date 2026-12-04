@@ -1,0 +1,18 @@
+# Linux run of the S1 benches (memfd copy-on-write heaps), sized like the perf reference box.
+#   docker build -f Dockerfile.bench -t s1-bench . && docker run --rm --cpus 2 --memory 4g s1-bench
+FROM rust:1.98-bookworm
+RUN rustup target add wasm32-wasip2
+WORKDIR /s1
+COPY rust-toolchain.toml ./
+COPY . .
+RUN cargo build --release --target wasm32-wasip2 -p fixture -p mailer \
+ && S1_BIG_FUNCS=3500 cargo build --release --target wasm32-wasip2 -p big && cp target/wasm32-wasip2/release/big.wasm target/big-3500.wasm \
+ && S1_BIG_FUNCS=7000 cargo build --release --target wasm32-wasip2 -p big && cp target/wasm32-wasip2/release/big.wasm target/big-7000.wasm \
+ && cargo build --release -p s1-host --bins
+CMD set -e; \
+    echo "## bench (defaults)"; ./target/release/bench; \
+    echo; echo "## phases: defaults";            ./target/release/phases; \
+    echo; echo "## phases: no stack zeroing";    S1_STACK_ZEROING=0 ./target/release/phases; \
+    echo; echo "## phases: keep resident 1 MiB"; S1_KEEP_RESIDENT_KIB=1024 ./target/release/phases; \
+    echo; echo "## codec";   ./target/release/codec; \
+    echo; echo "## measure"; ./target/release/measure target/wasm32-wasip2/release/fixture.wasm target/big-3500.wasm target/big-7000.wasm

@@ -1,0 +1,13 @@
+# The reference conversion of the Press Titles fixture plugin
+# (fixtures/plugins/press-titles), for the goldens gate (E16c-11).
+id = "press_titles"
+version = "0.1.0"
+contract = "cms@1"
+license = "GPL-2.0-or-later"
+description = "Marks every page title as from the press office."
+requires = { core = "^0.1" }
+capabilities = ["filter:seo.meta.transform@1"]
+origin = { kind = "wp-conversion", source = "press-titles@1.0.0", mode = "source-informed", attribution = "Based on Press Titles by its authors (GPL-2.0-or-later)" }
+
+[[subscribes.filters]]
+name = "seo.meta.transform@1"

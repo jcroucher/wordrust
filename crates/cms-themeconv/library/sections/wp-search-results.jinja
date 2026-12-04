@@ -1,0 +1,37 @@
+{#- schema
+name = "Search results"
+description = "The matching posts and pages, best match first, with pagination. Converted from the search template's query loop."
+pages = false
+
+[queries.results]
+name = "content.search@1"
+args = { q = { context = "search" }, page = { context = "page_number" }, limit = { setting = "per_page" } }
+
+[settings]
+per_page = { type = "range", label = "Results per page", min = 1, max = 50, default = 10 }
+-#}
+{%- set results = queries.results -%}
+<section class="wp-query" data-cms-id="{{ section.cms_id }}" aria-label="Search results">
+  {% if results.query %}
+  {% if results["items"] %}
+  <ol class="wp-query__list">
+    {% for item in results["items"] %}
+    <li>
+      <article class="wp-query__item">
+        <h2 class="wp-post-title"><a href="{{ item.path | url }}">{{ item.title or "(no title)" }}</a></h2>
+        {% if item.excerpt %}<p class="wp-query__excerpt">{{ item.excerpt }}</p>{% endif %}
+      </article>
+    </li>
+    {% endfor %}
+  </ol>
+  {% else %}
+  <p class="wp-query__empty">Nothing matched your search. Try different or fewer words.</p>
+  {% endif %}
+  {% endif %}
+  {% if results.prev_path or results.next_path %}
+  <nav class="wp-pagination" aria-label="Search results pages">
+    {% if results.prev_path %}<a rel="prev" href="{{ results.prev_path | url }}">← Better matches</a>{% endif %}
+    {% if results.next_path %}<a rel="next" href="{{ results.next_path | url }}">More results →</a>{% endif %}
+  </nav>
+  {% endif %}
+</section>

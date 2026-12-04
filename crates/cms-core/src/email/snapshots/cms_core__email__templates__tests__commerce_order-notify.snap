@@ -1,0 +1,22 @@
+---
+source: crates/cms-core/src/email/templates.rs
+expression: "format!(\"Subject: {}\\n\\n{}\\n---- html ----\\n{}\", r.subject, r.text,\nr.html.unwrap())"
+---
+Subject: New order 1001: 59.40 AUD
+
+Order 1001 was paid: 59.40 AUD.
+
+2 × Harbour tee – M (TEE-M)
+
+Open Orders in the admin to send it.
+---- html ----
+<!doctype html>
+<html lang="en">
+<body style="font-family: system-ui, sans-serif; line-height: 1.5; color: #1a1a1a;">
+  <p>Order 1001 was paid: <strong>59.40 AUD</strong>.</p>
+  <ul>
+    <li>2 × Harbour tee – M (TEE-M)</li>
+  </ul>
+  <p>Open Orders in the admin to send it.</p>
+</body>
+</html>

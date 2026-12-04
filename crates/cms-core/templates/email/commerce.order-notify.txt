@@ -1,0 +1,6 @@
+Order {{ number }} was paid: {{ total }} {{ currency }}.
+{% for l in lines %}
+{{ l.qty }} × {{ l.title }} ({{ l.sku }})
+{%- endfor %}
+
+Open Orders in the admin to send it.

@@ -1,0 +1,21 @@
+---
+source: crates/cms-core/src/email/templates.rs
+expression: "format!(\"Subject: {}\\n\\n{}\\n---- html ----\\n{}\", r.subject, r.text,\nr.html.unwrap())"
+---
+Subject: Grace invited you to Example Site
+
+Hello Ada,
+
+Grace invited you to Example Site as editor. To accept,
+choose a password within 7 days:
+
+https://example.com/admin/reset-password?token=t&invite=1
+---- html ----
+<!doctype html>
+<html lang="en">
+<body style="font-family: system-ui, sans-serif; line-height: 1.5; color: #1a1a1a;">
+  <p>Hello Ada,</p>
+  <p>Grace invited you to Example Site as editor. To accept, choose a password within 7 days:</p>
+  <p><a href="https:&#x2f;&#x2f;example.com&#x2f;admin&#x2f;reset-password?token=t&amp;invite=1">Accept the invitation</a></p>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# Workspace for this site's modules. Each module is a crate under modules/<id>
+# compiled to wasm32-wasip2 in the sandbox (never on the builder).
+[workspace]
+resolver = "3"
+members = ["modules/*"]
+
+[workspace.package]
+edition = "2024"
+
+[profile.release]
+opt-level = "z"
+lto = true
+strip = true

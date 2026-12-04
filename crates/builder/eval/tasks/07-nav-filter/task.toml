@@ -1,0 +1,25 @@
+title = "A navigation filter"
+prompt = """
+Add an "Events" link to the site's navigation, pointing at /events, after the links the site already has. Don't add it a second time if the menu already has it.
+"""
+
+[[hidden]]
+from = "hidden.toml"
+to = "modules/{module}/tests/host.toml"
+module_with = "navigation.items.transform@1"
+append = true
+
+[[check]]
+kind = "status"
+is = "ready"
+
+[[check]]
+kind = "gate_green"
+
+[[check]]
+kind = "hidden"
+
+[[check]]
+kind = "contains"
+paths = ["modules/*/module.toml"]
+text = "core.menus"

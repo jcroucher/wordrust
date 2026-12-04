@@ -1,0 +1,38 @@
+---
+source: schema/tests/ddl.rs
+expression: "ddl::render(&ddl::create_type(t))"
+---
+CREATE TABLE obj_events_venue (
+  id uuid PRIMARY KEY,
+  status text NOT NULL DEFAULT 'draft'
+    CHECK (status IN ('draft','pending','private','scheduled','published','archived','trash')),
+  locale text NOT NULL DEFAULT 'en',
+  translation_group uuid NOT NULL,
+  author_id uuid REFERENCES users(id) ON DELETE SET NULL,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  published_at timestamptz,
+  version integer NOT NULL DEFAULT 1,
+  name text NOT NULL,
+  address text,
+  kind text,
+  website text,
+  ext jsonb NOT NULL DEFAULT '{}'::jsonb,
+  search_text text NOT NULL DEFAULT '',
+  search tsvector GENERATED ALWAYS AS (
+    setweight(to_tsvector('simple'::regconfig, coalesce(name, '')), 'A') ||
+    setweight(to_tsvector('simple'::regconfig, search_text), 'B')
+  ) STORED,
+  CONSTRAINT obj_events_venue_name_check CHECK (char_length(name) <= 120),
+  CONSTRAINT obj_events_venue_address_check CHECK (address IS NULL OR (char_length(address) <= 500)),
+  CONSTRAINT obj_events_venue_kind_check CHECK (kind IS NULL OR (kind IN ('indoor', 'outdoor', 'online'))),
+  CONSTRAINT obj_events_venue_website_check CHECK (website IS NULL OR (char_length(website) <= 2048 AND website ~ '^(https)://'))
+);
+
+CREATE INDEX obj_events_venue_translation_group_idx ON obj_events_venue (translation_group);
+
+CREATE INDEX obj_events_venue_status_published_at_idx ON obj_events_venue (status, published_at);
+
+CREATE INDEX obj_events_venue_search_idx ON obj_events_venue USING gin (search);
+
+COMMENT ON TABLE obj_events_venue IS 'cms:type=events.venue version=1';

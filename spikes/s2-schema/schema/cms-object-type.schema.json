@@ -1,0 +1,1527 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cms.example/schema/object-type/1.json",
+  "title": "wordrust object type (S2 spike)",
+  "type": "object",
+  "required": [
+    "id",
+    "version",
+    "class",
+    "label",
+    "permissions",
+    "fields"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*$"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "class": {
+      "enum": [
+        "editorial",
+        "record"
+      ]
+    },
+    "label": {
+      "type": "object",
+      "required": [
+        "one",
+        "many"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "one": {
+          "type": "string"
+        },
+        "many": {
+          "type": "string"
+        }
+      }
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "permissions": {
+      "type": "object",
+      "required": [
+        "read",
+        "write"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "read": {
+          "type": "string"
+        },
+        "write": {
+          "type": "string"
+        },
+        "create": {
+          "type": "string"
+        },
+        "update": {
+          "type": "string"
+        },
+        "delete": {
+          "type": "string"
+        },
+        "publish": {
+          "type": "string"
+        }
+      }
+    },
+    "routes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^/"
+      }
+    },
+    "indexes": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/indexColumn"
+        },
+        "minItems": 1
+      }
+    },
+    "unique": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/indexColumn"
+        },
+        "minItems": 1
+      }
+    },
+    "soft_delete": {
+      "type": "boolean"
+    },
+    "idempotency": {
+      "type": "boolean"
+    },
+    "revisions": {
+      "type": "object",
+      "properties": {
+        "keep": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "search": {
+      "type": "object",
+      "properties": {
+        "config": {
+          "type": "string"
+        }
+      }
+    },
+    "taxonomy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "hierarchical": {
+          "type": "boolean"
+        }
+      }
+    },
+    "admin": {
+      "type": "object"
+    },
+    "aliases": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/fieldName"
+      }
+    },
+    "deprecated": {
+      "type": [
+        "boolean",
+        "string"
+      ]
+    },
+    "fields": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "#/$defs/fieldName"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/field"
+      }
+    }
+  },
+  "$defs": {
+    "fieldName": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,47}$"
+    },
+    "field": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "text",
+            "slug",
+            "richtext",
+            "int",
+            "bool",
+            "date",
+            "datetime",
+            "enum",
+            "email",
+            "url",
+            "uuid",
+            "ref",
+            "refs",
+            "user",
+            "terms",
+            "json"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "text"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "unique": {
+                "type": "boolean"
+              },
+              "index": {
+                "type": "boolean"
+              },
+              "searchable": {
+                "type": "boolean"
+              },
+              "weight": {
+                "enum": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              },
+              "pii": {
+                "type": "boolean"
+              },
+              "hidden": {
+                "type": "boolean"
+              },
+              "deprecated": {
+                "type": [
+                  "boolean",
+                  "string"
+                ]
+              },
+              "label": {
+                "type": "string"
+              },
+              "help": {
+                "type": "string"
+              },
+              "rules": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z_]+(:.+)?$"
+                }
+              },
+              "read": {
+                "type": "string"
+              },
+              "write": {
+                "type": "string"
+              },
+              "translatable": {
+                "type": "boolean"
+              },
+              "renamed_from": {
+                "$ref": "#/$defs/fieldName"
+              },
+              "max": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 65535
+              },
+              "min": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "multiline": {
+                "type": "boolean"
+              },
+              "pattern": {
+                "type": "string"
+              },
+              "default": {
+                "type": "string"
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "slug"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "unique": {
+                "type": "boolean"
+              },
+              "index": {
+                "type": "boolean"
+              },
+              "searchable": {
+                "type": "boolean"
+              },
+              "weight": {
+                "enum": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              },
+              "pii": {
+                "type": "boolean"
+              },
+              "hidden": {
+                "type": "boolean"
+              },
+              "deprecated": {
+                "type": [
+                  "boolean",
+                  "string"
+                ]
+              },
+              "label": {
+                "type": "string"
+              },
+              "help": {
+                "type": "string"
+              },
+              "rules": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z_]+(:.+)?$"
+                }
+              },
+              "read": {
+                "type": "string"
+              },
+              "write": {
+                "type": "string"
+              },
+              "translatable": {
+                "type": "boolean"
+              },
+              "renamed_from": {
+                "$ref": "#/$defs/fieldName"
+              },
+              "from": {
+                "$ref": "#/$defs/fieldName"
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "richtext"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "unique": {
+                "type": "boolean"
+              },
+              "index": {
+                "type": "boolean"
+              },
+              "searchable": {
+                "type": "boolean"
+              },
+              "weight": {
+                "enum": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              },
+              "pii": {
+                "type": "boolean"
+              },
+              "hidden": {
+                "type": "boolean"
+              },
+              "deprecated": {
+                "type": [
+                  "boolean",
+                  "string"
+                ]
+              },
+              "label": {
+                "type": "string"
+              },
+              "help": {
+                "type": "string"
+              },
+              "rules": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z_]+(:.+)?$"
+                }
+              },
+              "read": {
+                "type": "string"
+              },
+              "write": {
+                "type": "string"
+              },
+              "translatable": {
+                "type": "boolean"
+              },
+              "renamed_from": {
+                "$ref": "#/$defs/fieldName"
+              },
+              "max_bytes": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "int"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "unique": {
+                "type": "boolean"
+              },
+              "index": {
+                "type": "boolean"
+              },
+              "searchable": {
+                "type": "boolean"
+              },
+              "weight": {
+                "enum": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              },
+              "pii": {
+                "type": "boolean"
+              },
+              "hidden": {
+                "type": "boolean"
+              },
+              "deprecated": {
+                "type": [
+                  "boolean",
+                  "string"
+                ]
+              },
+              "label": {
+                "type": "string"
+              },
+              "help": {
+                "type": "string"
+              },
+              "rules": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z_]+(:.+)?$"
+                }
+              },
+              "read": {
+                "type": "string"
+              },
+              "write": {
+                "type": "string"
+              },
+              "translatable": {
+                "type": "boolean"
+              },
+              "renamed_from": {
+                "$ref": "#/$defs/fieldName"
+              },
+              "min": {
+                "type": "integer"
+              },
+              "max": {
+                "type": "integer"
+              },
+              "big": {
+                "type": "boolean"
+              },
+              "default": {
+                "type": "integer"
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "bool"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "unique": {
+                "type": "boolean"
+              },
+              "index": {
+                "type": "boolean"
+              },
+              "searchable": {
+                "type": "boolean"
+              },
+              "weight": {
+                "enum": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              },
+              "pii": {
+                "type": "boolean"
+              },
+              "hidden": {
+                "type": "boolean"
+              },
+              "deprecated": {
+                "type": [
+                  "boolean",
+                  "string"
+                ]
+              },
+              "label": {
+                "type": "string"
+              },
+              "help": {
+                "type": "string"
+              },
+              "rules": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z_]+(:.+)?$"
+                }
+              },
+              "read": {
+                "type": "string"
+              },
+              "write": {
+                "type": "string"
+              },
+              "translatable": {
+                "type": "boolean"
+              },
+              "renamed_from": {
+                "$ref": "#/$defs/fieldName"
+              },
+              "default": {
+                "type": "boolean"
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "date"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "unique": {
+                "type": "boolean"
+              },
+              "index": {
+                "type": "boolean"
+              },
+              "searchable": {
+                "type": "boolean"
+              },
+              "weight": {
+                "enum": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              },
+              "pii": {
+                "type": "boolean"
+              },
+              "hidden": {
+                "type": "boolean"
+              },
+              "deprecated": {
+                "type": [
+                  "boolean",
+                  "string"
+                ]
+              },
+              "label": {
+                "type": "string"
+              },
+              "help": {
+                "type": "string"
+              },
+              "rules": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z_]+(:.+)?$"
+                }
+              },
+              "read": {
+                "type": "string"
+              },
+              "write": {
+                "type": "string"
+              },
+              "translatable": {
+                "type": "boolean"
+              },
+              "renamed_from": {
+                "$ref": "#/$defs/fieldName"
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "datetime"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "unique": {
+                "type": "boolean"
+              },
+              "index": {
+                "type": "boolean"
+              },
+              "searchable": {
+                "type": "boolean"
+              },
+              "weight": {
+                "enum": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              },
+              "pii": {
+                "type": "boolean"
+              },
+              "hidden": {
+                "type": "boolean"
+              },
+              "deprecated": {
+                "type": [
+                  "boolean",
+                  "string"
+                ]
+              },
+              "label": {
+                "type": "string"
+              },
+              "help": {
+                "type": "string"
+              },
+              "rules": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z_]+(:.+)?$"
+                }
+              },
+              "read": {
+                "type": "string"
+              },
+              "write": {
+                "type": "string"
+              },
+              "translatable": {
+                "type": "boolean"
+              },
+              "renamed_from": {
+                "$ref": "#/$defs/fieldName"
+              },
+              "default": {
+                "const": "now"
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "enum"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "unique": {
+                "type": "boolean"
+              },
+              "index": {
+                "type": "boolean"
+              },
+              "searchable": {
+                "type": "boolean"
+              },
+              "weight": {
+                "enum": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              },
+              "pii": {
+                "type": "boolean"
+              },
+              "hidden": {
+                "type": "boolean"
+              },
+              "deprecated": {
+                "type": [
+                  "boolean",
+                  "string"
+                ]
+              },
+              "label": {
+                "type": "string"
+              },
+              "help": {
+                "type": "string"
+              },
+              "rules": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z_]+(:.+)?$"
+                }
+              },
+              "read": {
+                "type": "string"
+              },
+              "write": {
+                "type": "string"
+              },
+              "translatable": {
+                "type": "boolean"
+              },
+              "renamed_from": {
+                "$ref": "#/$defs/fieldName"
+              },
+              "options": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_-]+$"
+                }
+              },
+              "default": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "options"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "email"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "unique": {
+                "type": "boolean"
+              },
+              "index": {
+                "type": "boolean"
+              },
+              "searchable": {
+                "type": "boolean"
+              },
+              "weight": {
+                "enum": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              },
+              "pii": {
+                "type": "boolean"
+              },
+              "hidden": {
+                "type": "boolean"
+              },
+              "deprecated": {
+                "type": [
+                  "boolean",
+                  "string"
+                ]
+              },
+              "label": {
+                "type": "string"
+              },
+              "help": {
+                "type": "string"
+              },
+              "rules": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z_]+(:.+)?$"
+                }
+              },
+              "read": {
+                "type": "string"
+              },
+              "write": {
+                "type": "string"
+              },
+              "translatable": {
+                "type": "boolean"
+              },
+              "renamed_from": {
+                "$ref": "#/$defs/fieldName"
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "url"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "unique": {
+                "type": "boolean"
+              },
+              "index": {
+                "type": "boolean"
+              },
+              "searchable": {
+                "type": "boolean"
+              },
+              "weight": {
+                "enum": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              },
+              "pii": {
+                "type": "boolean"
+              },
+              "hidden": {
+                "type": "boolean"
+              },
+              "deprecated": {
+                "type": [
+                  "boolean",
+                  "string"
+                ]
+              },
+              "label": {
+                "type": "string"
+              },
+              "help": {
+                "type": "string"
+              },
+              "rules": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z_]+(:.+)?$"
+                }
+              },
+              "read": {
+                "type": "string"
+              },
+              "write": {
+                "type": "string"
+              },
+              "translatable": {
+                "type": "boolean"
+              },
+              "renamed_from": {
+                "$ref": "#/$defs/fieldName"
+              },
+              "schemes": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "http",
+                    "https"
+                  ]
+                }
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "uuid"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "unique": {
+                "type": "boolean"
+              },
+              "index": {
+                "type": "boolean"
+              },
+              "searchable": {
+                "type": "boolean"
+              },
+              "weight": {
+                "enum": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              },
+              "pii": {
+                "type": "boolean"
+              },
+              "hidden": {
+                "type": "boolean"
+              },
+              "deprecated": {
+                "type": [
+                  "boolean",
+                  "string"
+                ]
+              },
+              "label": {
+                "type": "string"
+              },
+              "help": {
+                "type": "string"
+              },
+              "rules": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z_]+(:.+)?$"
+                }
+              },
+              "read": {
+                "type": "string"
+              },
+              "write": {
+                "type": "string"
+              },
+              "translatable": {
+                "type": "boolean"
+              },
+              "renamed_from": {
+                "$ref": "#/$defs/fieldName"
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "ref"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "unique": {
+                "type": "boolean"
+              },
+              "index": {
+                "type": "boolean"
+              },
+              "searchable": {
+                "type": "boolean"
+              },
+              "weight": {
+                "enum": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              },
+              "pii": {
+                "type": "boolean"
+              },
+              "hidden": {
+                "type": "boolean"
+              },
+              "deprecated": {
+                "type": [
+                  "boolean",
+                  "string"
+                ]
+              },
+              "label": {
+                "type": "string"
+              },
+              "help": {
+                "type": "string"
+              },
+              "rules": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z_]+(:.+)?$"
+                }
+              },
+              "read": {
+                "type": "string"
+              },
+              "write": {
+                "type": "string"
+              },
+              "translatable": {
+                "type": "boolean"
+              },
+              "renamed_from": {
+                "$ref": "#/$defs/fieldName"
+              },
+              "to": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*$"
+              },
+              "on_delete": {
+                "enum": [
+                  "restrict",
+                  "cascade",
+                  "set_null"
+                ]
+              }
+            },
+            "required": [
+              "to"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "refs"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "unique": {
+                "type": "boolean"
+              },
+              "index": {
+                "type": "boolean"
+              },
+              "searchable": {
+                "type": "boolean"
+              },
+              "weight": {
+                "enum": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              },
+              "pii": {
+                "type": "boolean"
+              },
+              "hidden": {
+                "type": "boolean"
+              },
+              "deprecated": {
+                "type": [
+                  "boolean",
+                  "string"
+                ]
+              },
+              "label": {
+                "type": "string"
+              },
+              "help": {
+                "type": "string"
+              },
+              "rules": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z_]+(:.+)?$"
+                }
+              },
+              "read": {
+                "type": "string"
+              },
+              "write": {
+                "type": "string"
+              },
+              "translatable": {
+                "type": "boolean"
+              },
+              "renamed_from": {
+                "$ref": "#/$defs/fieldName"
+              },
+              "to": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*$"
+              },
+              "ordered": {
+                "type": "boolean"
+              },
+              "max": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "to"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "user"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "unique": {
+                "type": "boolean"
+              },
+              "index": {
+                "type": "boolean"
+              },
+              "searchable": {
+                "type": "boolean"
+              },
+              "weight": {
+                "enum": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              },
+              "pii": {
+                "type": "boolean"
+              },
+              "hidden": {
+                "type": "boolean"
+              },
+              "deprecated": {
+                "type": [
+                  "boolean",
+                  "string"
+                ]
+              },
+              "label": {
+                "type": "string"
+              },
+              "help": {
+                "type": "string"
+              },
+              "rules": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z_]+(:.+)?$"
+                }
+              },
+              "read": {
+                "type": "string"
+              },
+              "write": {
+                "type": "string"
+              },
+              "translatable": {
+                "type": "boolean"
+              },
+              "renamed_from": {
+                "$ref": "#/$defs/fieldName"
+              },
+              "on_delete": {
+                "enum": [
+                  "restrict",
+                  "cascade",
+                  "set_null"
+                ]
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "terms"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "unique": {
+                "type": "boolean"
+              },
+              "index": {
+                "type": "boolean"
+              },
+              "searchable": {
+                "type": "boolean"
+              },
+              "weight": {
+                "enum": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              },
+              "pii": {
+                "type": "boolean"
+              },
+              "hidden": {
+                "type": "boolean"
+              },
+              "deprecated": {
+                "type": [
+                  "boolean",
+                  "string"
+                ]
+              },
+              "label": {
+                "type": "string"
+              },
+              "help": {
+                "type": "string"
+              },
+              "rules": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z_]+(:.+)?$"
+                }
+              },
+              "read": {
+                "type": "string"
+              },
+              "write": {
+                "type": "string"
+              },
+              "translatable": {
+                "type": "boolean"
+              },
+              "renamed_from": {
+                "$ref": "#/$defs/fieldName"
+              },
+              "taxonomy": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*$"
+              },
+              "max": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "taxonomy"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "json"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "unique": {
+                "type": "boolean"
+              },
+              "index": {
+                "type": "boolean"
+              },
+              "searchable": {
+                "type": "boolean"
+              },
+              "weight": {
+                "enum": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              },
+              "pii": {
+                "type": "boolean"
+              },
+              "hidden": {
+                "type": "boolean"
+              },
+              "deprecated": {
+                "type": [
+                  "boolean",
+                  "string"
+                ]
+              },
+              "label": {
+                "type": "string"
+              },
+              "help": {
+                "type": "string"
+              },
+              "rules": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z_]+(:.+)?$"
+                }
+              },
+              "read": {
+                "type": "string"
+              },
+              "write": {
+                "type": "string"
+              },
+              "translatable": {
+                "type": "boolean"
+              },
+              "renamed_from": {
+                "$ref": "#/$defs/fieldName"
+              },
+              "schema": {
+                "type": "object"
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          }
+        }
+      ]
+    },
+    "indexColumn": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/fieldName"
+        },
+        {
+          "enum": [
+            "status",
+            "locale",
+            "created_at",
+            "updated_at",
+            "published_at",
+            "author_id"
+          ]
+        }
+      ]
+    }
+  }
+}

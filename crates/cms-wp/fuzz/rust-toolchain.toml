@@ -1,0 +1,4 @@
+# libFuzzer needs -Zsanitizer: the fuzz targets build on a pinned nightly.
+[toolchain]
+channel = "nightly-2026-10-01"
+profile = "minimal"

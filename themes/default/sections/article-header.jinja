@@ -1,0 +1,26 @@
+{#- schema
+name = "Entry header"
+description = "The title of a post or page, its date, and its featured image."
+# Shows the page title or listing as its own h1, so not for page bodies.
+pages = false
+cache = "public"
+
+[settings]
+show_meta = { type = "bool", label = "Show the date", default = true }
+width = { type = "select", label = "Width", options = ["normal", "wide"], default = "normal" }
+-#}
+{% set o = page.object %}
+<header class="entry-header container{% if section.settings.width == "wide" %} wide{% endif %}" data-cms-id="{{ section.cms_id }}">
+  <h1>{{ o.title }}</h1>
+  {% if section.settings.show_meta and o.published_at %}
+  <p class="entry-meta"><time datetime="{{ o.published_at }}">{{ o.published_at | date }}</time></p>
+  {% endif %}
+  {% if page.featured_image %}
+  <figure class="featured">
+    {#- The header image is usually the LCP element: load it eagerly. sizes follows .container / .container.wide. -#}
+    {% set sizes = "(min-width: 75rem) 72rem, calc(100vw - 3rem)" if section.settings.width == "wide" else "(min-width: 48rem) 45rem, calc(100vw - 3rem)" %}
+    {{ picture(page.featured_image, sizes=sizes, loading="eager", fetchpriority="high") }}
+    {% if page.featured_image.caption %}<figcaption>{{ page.featured_image.caption }}</figcaption>{% endif %}
+  </figure>
+  {% endif %}
+</header>

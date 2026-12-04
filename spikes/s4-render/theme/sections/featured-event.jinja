@@ -1,0 +1,15 @@
+{#- schema
+name = "Featured event"
+cache = "public"
+
+[queries.events]
+name = "events.upcoming@1"
+args = { limit = { setting = "pool" } }
+
+[settings]
+pool = { type = "range", min = 1, max = 12, default = 6 }
+-#}
+<aside class="featured" data-cms-id="{{ section.cms_id }}">
+  {% set ev = queries.events.items | first %}
+  <p>Next up: <a href="{{ ev.url | url }}">{{ ev.title }}</a></p>
+</aside>

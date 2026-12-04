@@ -1,0 +1,21 @@
+Thank you for your order.
+
+Order {{ number }}
+{% for l in lines %}
+{{ l.qty }} × {{ l.title }}  {{ l.total }} {{ currency }}
+{%- endfor %}
+
+Subtotal: {{ subtotal }} {{ currency }}
+{%- if has_discount %}
+Discount: −{{ discount }} {{ currency }}{% endif %}
+Shipping: {{ shipping }} {{ currency }}
+Tax: {{ tax }} {{ currency }}
+Total: {{ total }} {{ currency }}
+{% if shipping_address %}
+We'll send it to:
+{{ shipping_address.name }}
+{{ shipping_address.line1 }}{% if shipping_address.line2 %}, {{ shipping_address.line2 }}{% endif %}
+{{ shipping_address.city }} {{ shipping_address.state }} {{ shipping_address.postcode }}
+{{ shipping_address.country }}
+{% endif %}
+See your order at any time: {{ url }}

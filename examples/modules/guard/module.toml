@@ -1,0 +1,16 @@
+# Test fixture for interceptors (E08-07). Never install this on a site.
+id = "guard"
+version = "0.1.0"
+contract = "cms@1"
+license = "Apache-2.0"
+description = "Intercepts event saves: vetoes, enriches, spins, fails and nests on purpose, for host tests."
+requires = { core = "^0.1" }
+capabilities = ["objects:events.event:rw"]
+
+[[subscribes.interceptors]]
+name = "content.before-save@1"
+types = ["events.event"]
+
+[[subscribes.interceptors]]
+name = "content.after-save@1"
+types = ["events.event"]

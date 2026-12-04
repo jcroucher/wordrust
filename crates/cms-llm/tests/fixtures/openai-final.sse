@@ -1,0 +1,8 @@
+data: {"id":"c2","model":"gpt-6.1-sol","choices":[{"index":0,"delta":{"role":"assistant","content":"The module has one command."}}]}
+
+data: {"id":"c2","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}
+
+data: {"id":"c2","choices":[],"usage":{"prompt_tokens":1100,"completion_tokens":8}}
+
+data: [DONE]
+

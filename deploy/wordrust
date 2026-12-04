@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+# Host-side operations for a compose install (docs/ops/persistence.md §7).
+# The `cms` container can't rebuild or upgrade itself, so these run on the host:
+#
+#   deploy/wordrust rebuild           pre-flight backup, then build --no-cache + up --force-recreate
+#   deploy/wordrust upgrade           pre-flight backup, then rebuild from this checkout + up
+#                                     (run `git pull` first to get the new version)
+#   deploy/wordrust import <bundle>   cms import, as the `ops` service (writes across the data root)
+#   deploy/wordrust restore <backup>  cms backup restore, likewise
+#   deploy/wordrust reset             cms reset (asks for the site's name; final backup first)
+#   deploy/wordrust <cms args…>       anything else: `cms <args>` in a one-off cms container
+#
+# rebuild and upgrade take the pre-flight backup (`cms backup create --kind
+# preflight`) first and stop if it fails: nothing is pulled, built or
+# recreated without a fresh backup (E09d-06).
+#
+# COMPOSE overrides the compose command (default: docker compose -f <this dir>/compose.yml).
+set -euo pipefail
+
+here="$(cd "$(dirname "$0")" && pwd)"
+read -r -a compose <<<"${COMPOSE:-docker compose -f $here/compose.yml}"
+
+preflight() {
+  echo "wordrust: pre-flight backup before $1" >&2
+  if ! "${compose[@]}" run --rm cms backup create --kind preflight --reason "$1"; then
+    echo "wordrust: the pre-flight backup failed; nothing was changed. Fix it (see the error above) and run again." >&2
+    exit 1
+  fi
+}
+
+cmd="${1:-}"
+case "$cmd" in
+  rebuild)
+    preflight rebuild
+    "${compose[@]}" build --no-cache
+    "${compose[@]}" up -d --force-recreate
+    ;;
+  upgrade)
+    shift
+    if [ "${1:-}" = "--postgres" ]; then
+      echo "wordrust: Postgres major upgrades are a separate procedure: docs/ops/persistence.md §7.6" >&2
+      exit 2
+    fi
+    preflight upgrade
+    # No wordrust images are published yet: pull only third-party images
+    # (Postgres) and rebuild ours from this checkout. A plain `pull` would
+    # look up the wordrust images in a registry.
+    "${compose[@]}" pull --ignore-buildable
+    "${compose[@]}" build --pull
+    "${compose[@]}" up -d
+    ;;
+  import)
+    shift
+    "${compose[@]}" --profile ops run --rm ops import "$@"
+    ;;
+  restore)
+    shift
+    "${compose[@]}" --profile ops run --rm ops backup restore "$@"
+    ;;
+  reset)
+    shift
+    "${compose[@]}" --profile ops run --rm ops reset "$@"
+    ;;
+  ""|-h|--help|help)
+    sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//'
+    ;;
+  *)
+    "${compose[@]}" run --rm cms "$@"
+    ;;
+esac

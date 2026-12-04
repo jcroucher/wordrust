@@ -1,0 +1,19 @@
+{#- schema
+name = "Hero"
+description = "A large heading with a short introduction and an optional button."
+cache = "public"
+
+[settings]
+heading = { type = "text", label = "Heading", default = "Welcome", max = 120 }
+text = { type = "text", label = "Introduction", default = "", max = 400 }
+button_label = { type = "text", label = "Button text (empty: no button)", default = "", max = 60 }
+button_link = { type = "url", label = "Button link", default = "/" }
+style = { type = "select", label = "Background", options = ["tinted", "plain"], default = "tinted" }
+-#}
+<section class="hero hero--{{ section.settings.style }}" data-cms-id="{{ section.cms_id }}" aria-labelledby="{{ section.id }}-title">
+  <div class="container">
+    <h2 id="{{ section.id }}-title" class="hero__title">{{ section.settings.heading }}</h2>
+    {% if section.settings.text %}<p class="hero__text">{{ section.settings.text }}</p>{% endif %}
+    {% if section.settings.button_label %}<p class="hero__action"><a class="button" href="{{ section.settings.button_link | url }}">{{ section.settings.button_label }}</a></p>{% endif %}
+  </div>
+</section>

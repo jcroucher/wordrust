@@ -1,0 +1,8 @@
+id = "phases.note"
+version = 1
+class = "record"
+label = { one = "Note", many = "Notes" }
+permissions = { read = "editor", write = "editor" }
+
+[fields]
+text = { type = "text", required = true, max = 200 }

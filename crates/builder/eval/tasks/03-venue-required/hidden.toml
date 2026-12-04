@@ -1,0 +1,15 @@
+# Hidden from the agent; added to its module for the `hidden` check.
+
+[[scenario]]
+name = "eval: no venue, no publishing"
+objects = [{ name = "evalhall", type = "events.venue", data = { name = "Town hall", status = "published" } }]
+
+[[scenario.steps]]
+create = { type = "events.event", data = { title = "No venue", starts_at = "2027-01-15T09:30:00Z", status = "published" } }
+expect = "venue_required"
+
+[[scenario.steps]]
+create = { type = "events.event", data = { title = "A draft", starts_at = "2027-01-15T09:30:00Z", status = "draft" } }
+
+[[scenario.steps]]
+create = { type = "events.event", data = { title = "With a venue", starts_at = "2027-01-15T09:30:00Z", status = "published", venue = "$evalhall" } }

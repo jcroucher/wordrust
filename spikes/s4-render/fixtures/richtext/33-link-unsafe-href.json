@@ -1,0 +1,38 @@
+{
+ "type": "doc",
+ "content": [
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "click",
+     "marks": [
+      {
+       "type": "link",
+       "attrs": {
+        "href": "javascript:alert(1)"
+       }
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": " and "
+    },
+    {
+     "type": "text",
+     "text": "data",
+     "marks": [
+      {
+       "type": "link",
+       "attrs": {
+        "href": "data:text/html,<b>x</b>"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

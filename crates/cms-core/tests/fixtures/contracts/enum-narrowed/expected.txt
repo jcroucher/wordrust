@@ -1,0 +1,2 @@
+BREAKING  events.rsvp@1: field `kind`: options `member` were removed (narrowing an enum needs a new major)
+result: breaking

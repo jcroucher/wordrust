@@ -1,0 +1,5 @@
+---
+source: crates/cms-richtext/tests/slice_nodes.rs
+expression: "render(&json!({\"type\":\"doc\",\"content\":[{\"type\":\"image\",\"attrs\":{\"src\":\"/media/ab/x.jpg\",\"alt\":\"A \\\"q\\\"\",\"title\":null,\"width\":640,\"height\":\"480\",\"mediaId\":\"m1\"}},\n    {\"type\":\"image\",\"attrs\":{\"src\":\"/media/ab/y.jpg\",\"alt\":\"\",\"caption\":\"Our <office>\"}}]}))"
+---
+<img src="/media/ab/x.jpg" alt="A &quot;q&quot;" width="640" height="480"><figure><img src="/media/ab/y.jpg" alt=""><figcaption>Our &lt;office&gt;</figcaption></figure>

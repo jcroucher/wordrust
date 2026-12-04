@@ -1,0 +1,18 @@
+[package]
+name = "cms-plugconv"
+description = "WordPress plugin conversion intake (M8): the licensing gate's licence detection, the static inventory and the tier proposal"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+anyhow.workspace = true
+regex.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+zip.workspace = true
+
+[dev-dependencies]
+zip.workspace = true

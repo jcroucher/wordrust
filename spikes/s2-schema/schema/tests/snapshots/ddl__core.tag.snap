@@ -1,0 +1,6 @@
+---
+source: schema/tests/ddl.rs
+expression: "ddl::render(&ddl::create_type(t))"
+---
+INSERT INTO taxonomies (id, hierarchical, label) VALUES ('core.tag', false, '{"one":"Tag","many":"Tags"}'::jsonb)
+  ON CONFLICT (id) DO UPDATE SET hierarchical = EXCLUDED.hierarchical, label = EXCLUDED.label;

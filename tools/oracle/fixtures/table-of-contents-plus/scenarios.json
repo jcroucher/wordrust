@@ -1,0 +1,30 @@
+[
+  {
+    "id": "long-page-gets-a-table",
+    "as": "anonymous",
+    "request": { "method": "GET", "path": "/long-page/" },
+    "select": "#toc_container",
+    "record": ["http", "db"]
+  },
+  {
+    "id": "short-page-has-none",
+    "as": "anonymous",
+    "request": { "method": "GET", "path": "/short-page/" },
+    "select": "#toc_container",
+    "record": ["http"]
+  },
+  {
+    "id": "first-heading-is-an-anchor",
+    "as": "anonymous",
+    "request": { "method": "GET", "path": "/long-page/" },
+    "select": "#getting-there",
+    "record": ["http"]
+  },
+  {
+    "id": "last-heading-is-an-anchor",
+    "as": "anonymous",
+    "request": { "method": "GET", "path": "/long-page/" },
+    "select": "#going-home",
+    "record": ["http"]
+  }
+]
