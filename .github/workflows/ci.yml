@@ -225,7 +225,8 @@ jobs:
   image:
     name: image (build cms, compose config)
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    # A cold run (empty cache) builds three images from scratch: ~45 min.
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: docker/setup-buildx-action@v3
@@ -240,8 +241,8 @@ jobs:
           file: deploy/Dockerfile
           tags: ghcr.io/jcroucher/wordrust/cms:ci
           load: true
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          cache-from: type=gha,scope=cms
+          cache-to: type=gha,mode=max,scope=cms
       - name: builder image builds
         uses: docker/build-push-action@v6
         with:
@@ -249,7 +250,10 @@ jobs:
           file: deploy/Dockerfile
           target: builder
           tags: ghcr.io/jcroucher/wordrust/builder:ci
-          cache-from: type=gha
+          cache-from: |
+            type=gha,scope=cms
+            type=gha,scope=builder
+          cache-to: type=gha,mode=max,scope=builder
       - name: sandbox image builds
         uses: docker/build-push-action@v6
         with:
@@ -257,7 +261,10 @@ jobs:
           file: deploy/Dockerfile
           target: sandbox
           tags: ghcr.io/jcroucher/wordrust/sandbox:ci
-          cache-from: type=gha
+          cache-from: |
+            type=gha,scope=cms
+            type=gha,scope=sandbox
+          cache-to: type=gha,mode=max,scope=sandbox
       - name: stack comes up healthy, containers are read-only
         run: |
           printf 'POSTGRES_PASSWORD=ci-%s\nPREVIEW_DB_PASSWORD=ci-%s\nCMS_IMAGE=ghcr.io/jcroucher/wordrust/cms:ci\n' "$(openssl rand -hex 16)" "$(openssl rand -hex 16)" > deploy/.env
